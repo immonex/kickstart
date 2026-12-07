@@ -136,7 +136,7 @@ immonex Kickstart is free software. Sources, development docs/support and issue 
 == Changelog ==
 
 = 1.20.0 =
-* Release date: 07.12.2026
+* Release date: 2026-12-07
 * Added an option for enabling/disabling the standard archive page for properties and related taxonomies.
 * Added clustering options for the property overview map.
 * Optimized schema.org markup for properties.
