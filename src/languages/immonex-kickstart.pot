@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: immonex Kickstart 1.19.0\n"
+"Project-Id-Version: immonex Kickstart 1.19.4-beta\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T11:45:33+00:00\n"
+"POT-Creation-Date: 2026-12-04T11:39:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.13.0-alpha-66e2e6f\n"
 "X-Domain: immonex-kickstart\n"
@@ -105,10 +105,11 @@ msgstr ""
 #. translators: %s = Cloudflare Turnstile privacy policy URL
 #: includes/class-install.php:77
 #, php-format
-msgid "Upon confirmation, a form security check is performed using <a href=\"%s\" target=\"_blank\">Cloudflare Turnstile</a>."
+msgid "<em>Cloudflare Turnstile<em> is used to protect this form from spam and bots. <a href=\"%s\" target=\"_blank\">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy]."
 msgstr ""
 
 #: includes/class-install.php:78
+#: includes/class-install.php:108
 #: includes/class-turnstile.php:67
 msgid "https://www.cloudflare.com/privacypolicy/"
 msgstr ""
@@ -138,7 +139,7 @@ msgid "Your withdrawal has been submitted. A confirmation of receipt has been se
 msgstr ""
 
 #: includes/class-install.php:86
-msgid "By submitting I consent to my data being processed and stored in accordance with the [privacy_policy] in order to process my withdrawal. This consent can be revoked at any time."
+msgid "The transmitted data will be processed and stored for specific purposes in accordance with the [privacy_policy]. The corresponding consent may be revoked at any time."
 msgstr ""
 
 #: includes/class-install.php:87
@@ -170,106 +171,116 @@ msgstr ""
 msgid "Kind regards,"
 msgstr ""
 
-#: includes/class-kickstart.php:450
-#: includes/class-kickstart.php:456
-#: includes/class-kickstart.php:470
-#: includes/class-kickstart.php:2232
-#: includes/class-kickstart.php:2346
+#. translators: %s = Cloudflare Turnstile privacy policy URL
+#: includes/class-install.php:107
+#, php-format
+msgid "Upon confirmation, a form security check is performed using <a href=\"%s\" target=\"_blank\">Cloudflare Turnstile</a>."
+msgstr ""
+
+#: includes/class-install.php:112
+msgid "By submitting I consent to the storage of my data in accordance with the [privacy_policy] for the purpose of processing my withdrawal. This consent may be withdrawn at any time."
+msgstr ""
+
+#: includes/class-kickstart.php:454
+#: includes/class-kickstart.php:460
+#: includes/class-kickstart.php:474
+#: includes/class-kickstart.php:2318
+#: includes/class-kickstart.php:2432
 msgid "none"
 msgstr ""
 
-#: includes/class-kickstart.php:457
-#: includes/class-kickstart.php:458
+#: includes/class-kickstart.php:461
 #: includes/class-kickstart.php:462
-#: includes/class-kickstart.php:471
-#: includes/class-kickstart.php:473
-#: includes/class-kickstart.php:478
-#: includes/class-kickstart.php:485
+#: includes/class-kickstart.php:466
+#: includes/class-kickstart.php:475
+#: includes/class-kickstart.php:477
+#: includes/class-kickstart.php:482
+#: includes/class-kickstart.php:489
 msgid "road map view"
 msgstr ""
 
-#: includes/class-kickstart.php:459
-#: includes/class-kickstart.php:475
+#: includes/class-kickstart.php:463
+#: includes/class-kickstart.php:479
 msgid "German Style"
 msgstr ""
 
-#: includes/class-kickstart.php:460
-#: includes/class-kickstart.php:476
+#: includes/class-kickstart.php:464
+#: includes/class-kickstart.php:480
 msgid "OSM-based topographic view"
 msgstr ""
 
-#: includes/class-kickstart.php:461
-#: includes/class-kickstart.php:464
-#: includes/class-kickstart.php:466
-#: includes/class-kickstart.php:488
+#: includes/class-kickstart.php:465
+#: includes/class-kickstart.php:468
+#: includes/class-kickstart.php:470
+#: includes/class-kickstart.php:492
 msgid "with road map layer"
 msgstr ""
 
-#: includes/class-kickstart.php:463
-#: includes/class-kickstart.php:480
+#: includes/class-kickstart.php:467
+#: includes/class-kickstart.php:484
 msgid "topographic view"
 msgstr ""
 
-#: includes/class-kickstart.php:465
-#: includes/class-kickstart.php:482
-#: includes/class-kickstart.php:487
+#: includes/class-kickstart.php:469
+#: includes/class-kickstart.php:486
+#: includes/class-kickstart.php:491
 msgid "satellite view"
 msgstr ""
 
-#: includes/class-kickstart.php:472
-#: includes/class-kickstart.php:474
-#: includes/class-kickstart.php:479
+#: includes/class-kickstart.php:476
+#: includes/class-kickstart.php:478
+#: includes/class-kickstart.php:483
 msgid "with property location marker"
 msgstr ""
 
-#: includes/class-kickstart.php:477
 #: includes/class-kickstart.php:481
-#: includes/class-kickstart.php:483
+#: includes/class-kickstart.php:485
+#: includes/class-kickstart.php:487
 msgid "with road map layer and property location marker"
 msgstr ""
 
-#: includes/class-kickstart.php:484
-#: includes/class-kickstart.php:486
+#: includes/class-kickstart.php:488
+#: includes/class-kickstart.php:490
 msgid "Google Area Map of property's neighborhood"
 msgstr ""
 
-#: includes/class-kickstart.php:698
+#: includes/class-kickstart.php:702
 #: includes/class-property-filters-sort.php:227
 msgid "Distance"
 msgstr ""
 
-#: includes/class-kickstart.php:707
+#: includes/class-kickstart.php:711
 msgid "Please refresh the page and try again."
 msgstr ""
 
 #. translators: %s = admin email address
-#: includes/class-kickstart.php:710
+#: includes/class-kickstart.php:714
 #, php-format
 msgid "Configuration error, please contact the <a href=\"mailto:%s\">website admin</a>."
 msgstr ""
 
-#: includes/class-kickstart.php:713
+#: includes/class-kickstart.php:717
 msgid "Security check failed. Please try refreshing or using a different browser."
 msgstr ""
 
 #. translators: %s = admin email address
-#: includes/class-kickstart.php:716
+#: includes/class-kickstart.php:720
 #, php-format
 msgid "An unexpected error occurred, please contact the <a href=\"mailto:%s\">website admin</a>."
 msgstr ""
 
-#: includes/class-kickstart.php:744
+#: includes/class-kickstart.php:748
 msgid "An <strong>OpenImmo import solution</strong> that supports <strong>immonex Kickstart</strong> is required to provide the real estate offers to be embedded:"
 msgstr ""
 
 #. translators: %s = immonex.dev full URL
-#: includes/class-kickstart.php:746
+#: includes/class-kickstart.php:750
 #, php-format
 msgid "<strong>immonex OpenImmo2WP</strong> and suitable OpenImmo demo data are available <strong>free of charge for testing and development purposes</strong> at <a href=\"%s\" target=\"_blank\">immonex.dev</a>."
 msgstr ""
 
 #. translators: %1$s, %2$s and %3$s are placeholders for URLs.
-#: includes/class-kickstart.php:813
+#: includes/class-kickstart.php:817
 #, php-format
 msgid ""
 "All mail <strong>subject, body and signature contents</strong> can be implemented based on\n"
@@ -299,7 +310,7 @@ msgid ""
 "</dl>"
 msgstr ""
 
-#: includes/class-kickstart.php:845
+#: includes/class-kickstart.php:849
 msgid ""
 "<strong>Withdrawal Form Data</strong>\n"
 "\n"
@@ -343,1340 +354,1395 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/class-kickstart.php:895
-#: includes/class-kickstart.php:1037
-#: includes/class-kickstart.php:1058
-#: includes/class-kickstart.php:1083
-#: includes/class-kickstart.php:1092
+#: includes/class-kickstart.php:899
+#: includes/class-kickstart.php:1041
+#: includes/class-kickstart.php:1062
+#: includes/class-kickstart.php:1087
+#: includes/class-kickstart.php:1096
 msgid "General"
 msgstr ""
 
-#: includes/class-kickstart.php:902
+#: includes/class-kickstart.php:906
 msgid "Lists"
 msgstr ""
 
-#: includes/class-kickstart.php:909
+#: includes/class-kickstart.php:913
 msgid "Detail View"
 msgstr ""
 
-#: includes/class-kickstart.php:916
+#: includes/class-kickstart.php:920
 msgid "Search"
 msgstr ""
 
-#: includes/class-kickstart.php:923
-#: includes/class-wp-bootstrap.php:514
+#: includes/class-kickstart.php:927
+#: includes/class-wp-bootstrap.php:523
 msgid "Withdrawal"
 msgstr ""
 
-#: includes/class-kickstart.php:930
+#: includes/class-kickstart.php:934
 msgid "Slugs"
 msgstr ""
 
-#: includes/class-kickstart.php:970
 #: includes/class-kickstart.php:974
+#: includes/class-kickstart.php:978
 msgid "none (use default template)"
 msgstr ""
 
-#: includes/class-kickstart.php:971
 #: includes/class-kickstart.php:975
+#: includes/class-kickstart.php:979
 msgid "none (use theme template)"
 msgstr ""
 
-#: includes/class-kickstart.php:984
+#: includes/class-kickstart.php:988
 msgid "Basic Settings"
 msgstr ""
 
-#: includes/class-kickstart.php:988
+#: includes/class-kickstart.php:992
 #: includes/class-property.php:2156
 #: includes/class-property.php:2162
 msgid "E-Mail"
 msgstr ""
 
 #. translators: %s = Withdrawal tab URL
-#: includes/class-kickstart.php:991
+#: includes/class-kickstart.php:995
 #, php-format
 msgid "The following <strong>default</strong> settings apply to form emails directly sent by the plugin (e.g. <a href=\"%s\">withdrawal</a> receipt confirmations and admin notifications)."
 msgstr ""
 
-#: includes/class-kickstart.php:994
+#: includes/class-kickstart.php:998
 msgid "Other immonex plugins – including Kickstart add-ons – may also include settings of this kind that apply to their related forms only."
 msgstr ""
 
-#: includes/class-kickstart.php:998
+#: includes/class-kickstart.php:1002
 msgid "Colors"
 msgstr ""
 
 #. translators: $1$s = colors (incl. link), %2$s = Tab URL
-#: includes/class-kickstart.php:1001
+#: includes/class-kickstart.php:1005
 #, php-format
 msgid "The following %1$s are being provided as <em>CSS custom properties</em> (variables). <strong>Whether and to what extent the color variables are used in the frontend depends on the active <a href=\"%2$s\">skin</a>.</strong>"
 msgstr ""
 
-#: includes/class-kickstart.php:1002
+#: includes/class-kickstart.php:1006
 msgid "colors"
 msgstr ""
 
-#: includes/class-kickstart.php:1008
+#: includes/class-kickstart.php:1012
 msgid "Reference Properties"
 msgstr ""
 
 #. translators: %s = Tab URL
-#: includes/class-kickstart.php:1011
+#: includes/class-kickstart.php:1015
 #, php-format
 msgid "If required, <strong>detail pages</strong> of reference properties can be <strong>disabled</strong> under <a href=\"%s\">Detail View → General</a>."
 msgstr ""
 
-#: includes/class-kickstart.php:1017
+#: includes/class-kickstart.php:1021
 msgid "User Consent"
 msgstr ""
 
-#: includes/class-kickstart.php:1018
+#: includes/class-kickstart.php:1022
 msgid "If third-party services are used in the website frontend that connect to remote servers (iFrame embedding or API requests), user consent can be obtained in advance. The following options can be disabled if another plugin is used for this purpose."
 msgstr ""
 
-#: includes/class-kickstart.php:1022
+#: includes/class-kickstart.php:1026
 msgid "Sharing"
 msgstr ""
 
-#: includes/class-kickstart.php:1023
+#: includes/class-kickstart.php:1027
 msgid "<em>Structured data</em> are provided in a consistent, predefined format to support search engines and AI systems in processing, analyzing and storing real estate property and agency information."
 msgstr ""
 
-#: includes/class-kickstart.php:1024
+#: includes/class-kickstart.php:1028
 msgid "To optimize the display of links in social networks, instant messaging services, etc. (Facebook, X, LinkedIn, Slack, WhatsApp…), special <em>meta tags</em> are embedded into property listing and detail pages, provided that the relevant options are activated."
 msgstr ""
 
-#: includes/class-kickstart.php:1028
+#: includes/class-kickstart.php:1032
 msgid "Integrations"
 msgstr ""
 
-#: includes/class-kickstart.php:1032
+#: includes/class-kickstart.php:1036
 msgid "Performance"
 msgstr ""
 
-#: includes/class-kickstart.php:1033
+#: includes/class-kickstart.php:1037
 msgid "Enabling the following options can improve the rendering times of property related frontend elements significantly, especially if an object cache solution like <em>Redis</em> or <em>Memcached</em> is in use."
 msgstr ""
 
-#: includes/class-kickstart.php:1041
+#: includes/class-kickstart.php:1045
 msgid "Pagination"
 msgstr ""
 
-#: includes/class-kickstart.php:1043
+#: includes/class-kickstart.php:1047
 msgid "The format and appearance of the page navigation are determined by the theme in most cases. The basic style and certain options for real estate listings can be adjusted below."
 msgstr ""
 
-#: includes/class-kickstart.php:1044
+#: includes/class-kickstart.php:1048
 msgid "In the case of empty fields or null values, the respective default settings are applied."
 msgstr ""
 
-#: includes/class-kickstart.php:1047
+#: includes/class-kickstart.php:1051
 msgid "Overview Maps"
 msgstr ""
 
 #. translators: %1$s = OpenStreetMap URL, %2$s = OpenTopoMap URL, %3$s = Google Maps API URL.
-#: includes/class-kickstart.php:1050
+#: includes/class-kickstart.php:1054
 #, php-format
 msgid "Dynamic maps on <strong>property list pages</strong> are rendered using <a href=\"%1$s\" target=\"_blank\">OpenStreetMap</a>/<a href=\"%2$s\" target=\"_blank\">OpenTopoMap</a> or <a href=\"%3$s\" target=\"_blank\">Google Maps</a>. Center and zoom level are usually determined automatically based on the property markers included. (Initial values can be entered in the following fields.)"
 msgstr ""
 
-#: includes/class-kickstart.php:1062
+#: includes/class-kickstart.php:1066
 msgid "Gallery"
 msgstr ""
 
 #. translators: %s = skin (incl. link)
-#: includes/class-kickstart.php:1065
+#: includes/class-kickstart.php:1069
 #, php-format
 msgid "If supported by the selected %s, the following options apply to the <strong>primary gallery</strong> (image slider + thumbnail navigation)."
 msgstr ""
 
-#: includes/class-kickstart.php:1066
-#: includes/class-kickstart.php:1154
+#: includes/class-kickstart.php:1070
+#: includes/class-kickstart.php:1162
 msgid "skin"
 msgstr ""
 
-#: includes/class-kickstart.php:1071
+#: includes/class-kickstart.php:1075
 msgid "Location Map"
 msgstr ""
 
 #. translators: %1$s = OpenStreetMap URL, %2$s = OpenTopoMap URL, %3$s = Google Maps API URL, %4$s = Google Maps Embed API URL.
-#: includes/class-kickstart.php:1074
+#: includes/class-kickstart.php:1078
 #, php-format
 msgid "This plugin currently supports two types of dynamic maps on the <strong>property detail pages</strong>: Marker based ones showing the property's (approximate) position (<a href=\"%1$s\" target=\"_blank\">OpenStreetMap</a>/<a href=\"%2$s\" target=\"_blank\">OpenTopoMap</a> or <a href=\"%3$s\" target=\"_blank\">Google Maps</a>) as well as iFrame-based variants provided by the <a href=\"%4$s\" target=\"_blank\">Google Maps Embed API</a> for highlighting the respective district/neighborhood."
 msgstr ""
 
-#: includes/class-kickstart.php:1087
+#: includes/class-kickstart.php:1091
 #: includes/class-property-search.php:992
 msgid "Distance Search"
 msgstr ""
 
-#: includes/class-kickstart.php:1088
+#: includes/class-kickstart.php:1092
 msgid "If enabled, the property search form includes a distance search feature."
 msgstr ""
 
-#: includes/class-kickstart.php:1092
+#: includes/class-kickstart.php:1096
 msgid "Form"
 msgstr ""
 
-#: includes/class-kickstart.php:1093
+#: includes/class-kickstart.php:1097
 msgid "The settings on this tab apply to the withdrawal form that can be embedded using the shortcode <code>[inx-withdrawal-form]</code>."
 msgstr ""
 
-#: includes/class-kickstart.php:1097
+#: includes/class-kickstart.php:1101
 msgid "Admin Notification"
 msgstr ""
 
-#: includes/class-kickstart.php:1102
+#: includes/class-kickstart.php:1106
 msgid "Receipt Confirmation"
 msgstr ""
 
-#: includes/class-kickstart.php:1107
-msgid "Post Type"
+#: includes/class-kickstart.php:1111
+msgid "Post Types"
 msgstr ""
 
 #. translators: %1$s = Polylang Pro URL, %2$s = WPML URL
-#: includes/class-kickstart.php:1110
+#: includes/class-kickstart.php:1114
 #, php-format
 msgid "The following <strong>rewrite slugs</strong> are used for creating \"SEO friendly\" permalinks for property/agency/agent archive and detail pages, e.g. <strong>domain.tld/properties/</strong> or <strong>domain.tld/properties/a-really-maniac-mansion/</strong>. In multilingual enviroments using <a href=\"%1$s\" target=\"_blank\">Polylang Pro</a> or <a href=\"%2$s\" target=\"_blank\">WPML</a>, these slugs can be translated with the corresponding <em>string translation</em> functionality."
 msgstr ""
 
-#: includes/class-kickstart.php:1117
+#: includes/class-kickstart.php:1121
 msgid "Taxonomies"
 msgstr ""
 
-#: includes/class-kickstart.php:1118
-msgid "Taxonomy archive pages have their own <strong>rewrite slugs</strong> that may contain slashes. In most cases a combination of the post type slug and the taxonomy name makes the most sense, e.g. <strong>properties/type</strong> will make the permalink URLs look like <strong>domain.tld/properties/type/flats/</strong>. The following slugs should be entered in the <strong>main language</strong> of the website, too."
+#. translators: %s = property list settings tab URL
+#: includes/class-kickstart.php:1124
+#, php-format
+msgid "If the <a href=\"%s\">standard archive for property posts</a> is enabled, related taxonomy archive pages have their own <strong>rewrite slugs</strong> that may contain slashes. In most cases a combination of the post type slug and the taxonomy name makes the most sense, e.g. <strong>properties/type</strong> will make the permalink URLs look like <strong>domain.tld/properties/type/flats/</strong>. The following slugs should be entered in the <strong>main language</strong> of the website, too."
 msgstr ""
 
-#: includes/class-kickstart.php:1142
+#: includes/class-kickstart.php:1150
 msgid "Design & Structure"
 msgstr ""
 
-#: includes/class-kickstart.php:1148
+#: includes/class-kickstart.php:1156
 msgid "Skin"
 msgstr ""
 
 #. translators: %s = skin (incl. link)
-#: includes/class-kickstart.php:1153
+#: includes/class-kickstart.php:1161
 #, php-format
 msgid "A %s is a folder that contains a set of templates for all immonex Kickstart related pages and elements."
 msgstr ""
 
-#: includes/class-kickstart.php:1163
+#: includes/class-kickstart.php:1171
 msgid "Heading Base Level"
 msgstr ""
 
-#: includes/class-kickstart.php:1166
-msgid "Level that immonex related headlines (e.g. on property list and detail pages) should start with."
+#: includes/class-kickstart.php:1174
+msgid "Level that immonex related headlines (e.g. on property list and detail pages) should start with"
 msgstr ""
 
-#: includes/class-kickstart.php:1177
+#: includes/class-kickstart.php:1185
 msgid "Standard Container Max. Width"
 msgstr ""
 
-#: includes/class-kickstart.php:1180
-msgid "Maximum width of the standard container class (<code>.inx-container</code>) for all Kickstart frontend elements (default: <em>80em</em>)"
+#: includes/class-kickstart.php:1188
+msgid "Maximum width of the standard container class (<code>.inx-container</code>) for all Kickstart frontend elements (default: <code>80em</code>)"
 msgstr ""
 
-#: includes/class-kickstart.php:1190
+#: includes/class-kickstart.php:1198
 msgid "Legal"
 msgstr ""
 
 #. translators: %s = Withdrawal tab URL
-#: includes/class-kickstart.php:1193
+#: includes/class-kickstart.php:1201
 #, php-format
 msgid "The following information can be used in certain form emails (e.g. <a href=\"%s\">withdrawal receipt confirmations</a>)."
 msgstr ""
 
-#: includes/class-kickstart.php:1201
+#: includes/class-kickstart.php:1209
 msgid "Company Name"
 msgstr ""
 
-#: includes/class-kickstart.php:1204
+#: includes/class-kickstart.php:1212
 msgid "Official firm including legal form"
 msgstr ""
 
-#: includes/class-kickstart.php:1210
+#: includes/class-kickstart.php:1218
 msgid "Company Address"
 msgstr ""
 
-#: includes/class-kickstart.php:1210
+#: includes/class-kickstart.php:1218
 msgid "Headquarters"
 msgstr ""
 
-#: includes/class-kickstart.php:1219
+#: includes/class-kickstart.php:1227
 msgid "Measuring Units & Currency"
 msgstr ""
 
-#: includes/class-kickstart.php:1225
+#: includes/class-kickstart.php:1233
 msgid "Area Measuring Unit"
 msgstr ""
 
-#: includes/class-kickstart.php:1237
+#: includes/class-kickstart.php:1245
 msgid "Currency Code"
 msgstr ""
 
-#: includes/class-kickstart.php:1249
+#: includes/class-kickstart.php:1257
 msgid "Currency Symbol"
 msgstr ""
 
-#: includes/class-kickstart.php:1263
-msgid "Form Spam Protection"
-msgstr ""
-
-#. translators: %s = Withdrawal tab URL
-#: includes/class-kickstart.php:1266
-#, php-format
-msgid "The following settings apply to the <a href=\"%s\">withdrawal form</a>."
-msgstr ""
-
-#: includes/class-kickstart.php:1274
-msgid "Honeypot"
-msgstr ""
-
-#: includes/class-kickstart.php:1281
-msgid "Time Threshold"
-msgstr ""
-
-#: includes/class-kickstart.php:1284
-msgid "Block form submissions that are \"too fast\", that is, within the stated number of seconds after the page has loaded (0 to disable)."
-msgstr ""
-
-#: includes/class-kickstart.php:1285
-msgid "Seconds"
-msgstr ""
-
-#. translators: %1$s = Turnstile product page URL, %2$s = Turnstile options tab URL
-#: includes/class-kickstart.php:1299
-#, php-format
-msgid "<a href=\"%1$s\" target=\"_blank\">Turnstile</a> is a <em>CAPTCHA</em> alternative to protect forms from spam and bots (see tab <a href=\"%2$s\">General → Integrations</a> for configuration options)."
-msgstr ""
-
-#. translators: %s = Turnstile options tab URL
-#: includes/class-kickstart.php:1315
-#, php-format
-msgid "To activate this option, the corresponding <strong>site and secret keys</strong> must be entered in the <em>Cloudflare Turnstile</em> section of the <a href=\"%s\">Integrations tab</a>."
-msgstr ""
-
-#: includes/class-kickstart.php:1326
+#: includes/class-kickstart.php:1269
 msgid "Admin Recipient Mail Addresses"
 msgstr ""
 
-#: includes/class-kickstart.php:1329
+#: includes/class-kickstart.php:1272
 msgid "comma-separated list of <strong>admin notification</strong> recipient addresses (default: main site admin address)"
 msgstr ""
 
-#: includes/class-kickstart.php:1335
+#: includes/class-kickstart.php:1278
 msgid "Sender Name"
 msgstr ""
 
-#: includes/class-kickstart.php:1338
+#: includes/class-kickstart.php:1281
 msgid "Sender <strong>name</strong> for form mails (default: <em>WordPress</em> – may be overridden by an SMTP plugin if installed)"
 msgstr ""
 
-#: includes/class-kickstart.php:1344
+#: includes/class-kickstart.php:1287
 msgid "Sender Email"
 msgstr ""
 
 #. translators: %s = default sender email address
-#: includes/class-kickstart.php:1349
+#: includes/class-kickstart.php:1292
 #, php-format
-msgid "Sender <strong>address</strong> for form mails (default: <em>%s</em> – may be overridden by an SMTP plugin if installed)"
+msgid "Sender <strong>address</strong> for form mails (default: <code>%s</code> – may be overridden by an SMTP plugin if installed)"
 msgstr ""
 
-#: includes/class-kickstart.php:1357
-#: includes/class-kickstart.php:1371
-#: includes/class-kickstart.php:1381
+#: includes/class-kickstart.php:1300
+#: includes/class-kickstart.php:1314
+#: includes/class-kickstart.php:1324
 msgid "HTML Mails"
 msgstr ""
 
 #. translators: %s = placeholder for the message type
-#: includes/class-kickstart.php:1362
+#: includes/class-kickstart.php:1305
 #, php-format
 msgid "Activate to send %s as <strong>HTML-formatted</strong> mails. (An alternative plain text version is generated automatically.)"
 msgstr ""
 
-#: includes/class-kickstart.php:1363
+#: includes/class-kickstart.php:1306
 msgid "withdrawal notifications"
 msgstr ""
 
-#: includes/class-kickstart.php:1370
+#: includes/class-kickstart.php:1313
 msgid "Logo"
 msgstr ""
 
-#: includes/class-kickstart.php:1374
+#: includes/class-kickstart.php:1317
 msgid "If the sending of HTML mails is activated, a logo can be inserted."
 msgstr ""
 
-#: includes/class-kickstart.php:1380
+#: includes/class-kickstart.php:1323
 msgid "Logo Position"
 msgstr ""
 
-#: includes/class-kickstart.php:1384
+#: includes/class-kickstart.php:1327
 msgid "If selected, you can specify where the logo should appear in the mail here."
 msgstr ""
 
-#: includes/class-kickstart.php:1386
-#: includes/class-kickstart.php:1388
-#: includes/class-kickstart.php:1390
-#: includes/class-kickstart.php:2397
+#: includes/class-kickstart.php:1329
+#: includes/class-kickstart.php:1331
+#: includes/class-kickstart.php:1333
+#: includes/class-kickstart.php:2483
 msgid "top"
 msgstr ""
 
-#: includes/class-kickstart.php:1387
-#: includes/class-kickstart.php:1393
-#: includes/class-kickstart.php:2396
+#: includes/class-kickstart.php:1330
+#: includes/class-kickstart.php:1336
+#: includes/class-kickstart.php:2482
 msgid "centered"
 msgstr ""
 
-#: includes/class-kickstart.php:1389
-#: includes/class-kickstart.php:1395
+#: includes/class-kickstart.php:1332
+#: includes/class-kickstart.php:1338
 msgid "left"
 msgstr ""
 
-#: includes/class-kickstart.php:1391
-#: includes/class-kickstart.php:1397
+#: includes/class-kickstart.php:1334
+#: includes/class-kickstart.php:1340
 msgid "right"
 msgstr ""
 
-#: includes/class-kickstart.php:1392
-#: includes/class-kickstart.php:1394
-#: includes/class-kickstart.php:1396
+#: includes/class-kickstart.php:1335
+#: includes/class-kickstart.php:1337
+#: includes/class-kickstart.php:1339
 msgid "bottom"
 msgstr ""
 
-#: includes/class-kickstart.php:1404
+#: includes/class-kickstart.php:1347
 msgid "Signature"
 msgstr ""
 
-#: includes/class-kickstart.php:1407
+#: includes/class-kickstart.php:1350
 msgid "The signature is added below the main content of certain emails sent to customers or prospects (e.g. receipt notifications)."
 msgstr ""
 
-#: includes/class-kickstart.php:1408
+#: includes/class-kickstart.php:1351
 msgid "Twig variables listed on the respective mail tabs can be used here, too (<code>{{ default_signature }}</code> for a combination of site title/URL and company name/address)."
 msgstr ""
 
-#: includes/class-kickstart.php:1420
+#: includes/class-kickstart.php:1363
 #: includes/class-property-search.php:1041
 #: includes/class-property-search.php:1050
 msgid "Labels"
 msgstr ""
 
-#: includes/class-kickstart.php:1421
-#: includes/class-kickstart.php:1512
-#: includes/class-kickstart.php:1561
+#: includes/class-kickstart.php:1364
+#: includes/class-kickstart.php:1455
+#: includes/class-kickstart.php:1504
 msgid "default"
 msgstr ""
 
-#: includes/class-kickstart.php:1426
+#: includes/class-kickstart.php:1369
 msgid "General base color for property label background gradients if none of the following specific colors matches."
 msgstr ""
 
-#: includes/class-kickstart.php:1427
-#: includes/class-kickstart.php:1442
-#: includes/class-kickstart.php:1457
-#: includes/class-kickstart.php:1472
-#: includes/class-kickstart.php:1487
-#: includes/class-kickstart.php:1502
-#: includes/class-kickstart.php:1518
-#: includes/class-kickstart.php:1533
-#: includes/class-kickstart.php:1567
+#: includes/class-kickstart.php:1370
+#: includes/class-kickstart.php:1385
+#: includes/class-kickstart.php:1400
+#: includes/class-kickstart.php:1415
+#: includes/class-kickstart.php:1430
+#: includes/class-kickstart.php:1445
+#: includes/class-kickstart.php:1461
+#: includes/class-kickstart.php:1476
+#: includes/class-kickstart.php:1510
 msgid "Default"
 msgstr ""
 
-#: includes/class-kickstart.php:1436
+#: includes/class-kickstart.php:1379
 msgid "Marketing Type Sale"
 msgstr ""
 
-#: includes/class-kickstart.php:1441
+#: includes/class-kickstart.php:1384
 msgid "Base color for list elements, labels etc. of properties for sale."
 msgstr ""
 
-#: includes/class-kickstart.php:1451
+#: includes/class-kickstart.php:1394
 msgid "Marketing Type Rent"
 msgstr ""
 
-#: includes/class-kickstart.php:1456
+#: includes/class-kickstart.php:1399
 msgid "Base color for list elements, labels etc. of properties for rent."
 msgstr ""
 
-#: includes/class-kickstart.php:1466
+#: includes/class-kickstart.php:1409
 msgid "Marketing Type Leasing"
 msgstr ""
 
-#: includes/class-kickstart.php:1471
+#: includes/class-kickstart.php:1414
 msgid "Base color for list elements, labels etc. of properties for lease."
 msgstr ""
 
-#: includes/class-kickstart.php:1481
+#: includes/class-kickstart.php:1424
 msgid "Action Elements"
 msgstr ""
 
-#: includes/class-kickstart.php:1486
+#: includes/class-kickstart.php:1429
 msgid "Base color for plugin-specific links and other navigation/action elements."
 msgstr ""
 
-#: includes/class-kickstart.php:1496
+#: includes/class-kickstart.php:1439
 msgid "Inverted Action Elements"
 msgstr ""
 
-#: includes/class-kickstart.php:1501
+#: includes/class-kickstart.php:1444
 msgid "Alternative light link/action element color for use on dark backgrounds."
 msgstr ""
 
-#: includes/class-kickstart.php:1511
+#: includes/class-kickstart.php:1454
 msgid "Inverted Text"
 msgstr ""
 
-#: includes/class-kickstart.php:1517
+#: includes/class-kickstart.php:1460
 msgid "Light base color for regular text in frontend elements with dark backgrounds."
 msgstr ""
 
-#: includes/class-kickstart.php:1527
+#: includes/class-kickstart.php:1470
 #: includes/class-property.php:2113
 msgid "Demo"
 msgstr ""
 
-#: includes/class-kickstart.php:1532
+#: includes/class-kickstart.php:1475
 msgid "Base color for demo elements (labels, notes etc.)."
 msgstr ""
 
-#: includes/class-kickstart.php:1542
+#: includes/class-kickstart.php:1485
 msgid "Enable Gradients"
 msgstr ""
 
-#: includes/class-kickstart.php:1545
+#: includes/class-kickstart.php:1488
 msgid "Subtle color gradients are used for label backgrounds, among other things."
 msgstr ""
 
-#: includes/class-kickstart.php:1553
+#: includes/class-kickstart.php:1496
 msgid "Muted Colors"
 msgstr ""
 
-#: includes/class-kickstart.php:1554
+#: includes/class-kickstart.php:1497
 msgid "These following (optionally) partly transparent colors are mainly used for backgrounds of certain frontend elements."
 msgstr ""
 
-#: includes/class-kickstart.php:1560
+#: includes/class-kickstart.php:1503
 msgid "Background"
 msgstr ""
 
-#: includes/class-kickstart.php:1566
+#: includes/class-kickstart.php:1509
 msgid "Default background color (e.g. extended search form, header/footer areas of standard property detail pages etc.)."
 msgstr ""
 
-#: includes/class-kickstart.php:1576
+#: includes/class-kickstart.php:1519
 msgid "Opacity"
 msgstr ""
 
-#: includes/class-kickstart.php:1579
+#: includes/class-kickstart.php:1522
 msgid "Opacity level of all muted colors."
 msgstr ""
 
-#: includes/class-kickstart.php:1589
+#: includes/class-kickstart.php:1532
 msgid "Show Reference Prices"
 msgstr ""
 
-#: includes/class-kickstart.php:1592
+#: includes/class-kickstart.php:1535
 msgid "Activate this option if the prices of reference properties should be displayed."
 msgstr ""
 
-#: includes/class-kickstart.php:1598
+#: includes/class-kickstart.php:1541
 msgid "Reference Price Text"
 msgstr ""
 
-#: includes/class-kickstart.php:1601
+#: includes/class-kickstart.php:1544
 msgid "This text is displayed if reference prices should <strong>not</strong> be published."
 msgstr ""
 
-#: includes/class-kickstart.php:1607
+#: includes/class-kickstart.php:1550
 msgid "Show Contact Section"
 msgstr ""
 
-#: includes/class-kickstart.php:1610
+#: includes/class-kickstart.php:1553
 msgid "Activate this option if the contact section (including agent information and form if the <a href=\"https://wordpress.org/plugins/immonex-kickstart-team/\" target=\"_blank\">Team Add-on</a> is installed) should be displayed on <strong>reference property detail pages</strong>."
 msgstr ""
 
 #. translators: %s = Schema.org URL
-#: includes/class-kickstart.php:1621
+#: includes/class-kickstart.php:1564
 #, php-format
 msgid "Enable embedding of <strong>structured data</strong> according to <a href=\"%s\" target=\"_blank\">Schema.org</a> vocabulary."
 msgstr ""
 
 #. translators: %s = Open Graph URL
-#: includes/class-kickstart.php:1634
+#: includes/class-kickstart.php:1577
 #, php-format
 msgid "Embed <a href=\"%s\" target=\"_blank\">Open Graph</a> meta tags to the head section of the property list/detail HTML documents."
 msgstr ""
 
 #. translators: %s = X Developer URL
-#: includes/class-kickstart.php:1647
+#: includes/class-kickstart.php:1590
 #, php-format
 msgid "Embed additional <a href=\"%s\" target=\"_blank\">X</a> meta tags."
 msgstr ""
 
-#: includes/class-kickstart.php:1655
+#: includes/class-kickstart.php:1598
 msgid "Max. Number of Images"
 msgstr ""
 
-#: includes/class-kickstart.php:1658
+#: includes/class-kickstart.php:1601
 msgid "The maximum number of property images supplied as meta tags can be limited for destination platforms that support the display of multiple images (<code>-1</code> = no limit)."
 msgstr ""
 
-#: includes/class-kickstart.php:1667
+#: includes/class-kickstart.php:1610
 msgid "Meta Tag Insert Mode"
 msgstr ""
 
-#: includes/class-kickstart.php:1670
+#: includes/class-kickstart.php:1613
 msgid "For cases where meta tags with the <strong>same name attributes</strong> have already been inserted by the theme or other plugins, these can either be retained or replaced. Further tags provided by Kickstart with other name attributes are always added. Alternatively, all tags generated by Kickstart can simply be appended, regardless of any existing tags of the same name."
 msgstr ""
 
-#: includes/class-kickstart.php:1672
+#: includes/class-kickstart.php:1615
 msgid "replace and supplement existing"
 msgstr ""
 
-#: includes/class-kickstart.php:1673
+#: includes/class-kickstart.php:1616
 msgid "keep and supplement existing"
 msgstr ""
 
-#: includes/class-kickstart.php:1674
+#: includes/class-kickstart.php:1617
 msgid "keep existing and append all"
 msgstr ""
 
-#: includes/class-kickstart.php:1684
+#: includes/class-kickstart.php:1627
 msgid "This plugin <strong>optionally</strong> uses the <strong>Google Maps JavaScript API (incl. Places library)</strong> as well as the <strong>Maps Embed API</strong> (maps, locality autocomplete). An appropriate API key is required in this case."
 msgstr ""
 
-#: includes/class-kickstart.php:1690
+#: includes/class-kickstart.php:1633
 msgid "Google Maps API Key"
 msgstr ""
 
 #. translators: %s = Google Developer Docs URL
-#: includes/class-kickstart.php:1695
+#: includes/class-kickstart.php:1638
 #, php-format
 msgid "Provide an key suitable for using the Google APIs mentioned abobe. You can find information about getting and configuring such a key on the respective <a href=\"%s\" target=\"_blank\">Google Developers page</a>. <strong>(Maps JavaScript, Places and Embed APIs have to be activated for the related project!)</strong>"
 msgstr ""
 
 #. translators: %s = Cloudflare Turnstile produce URL
-#: includes/class-kickstart.php:1710
+#: includes/class-kickstart.php:1653
 #, php-format
 msgid "<a href=\"%s\" target=\"_blank\">Cloudflare Turnstile</a> is a simple and free <em>CAPTCHA</em> replacement solution that helps to protect forms from spam and other forms of abuse."
 msgstr ""
 
-#: includes/class-kickstart.php:1711
+#: includes/class-kickstart.php:1654
 msgid "https://www.cloudflare.com/application-services/products/turnstile/"
 msgstr ""
 
-#. translators: %1$s = Cloudflare account creation URL, %2$s = Cloudflare Turnstile widget management dashboard URL.
-#: includes/class-kickstart.php:1716
-#, php-format
-msgid "This requires a <a href=\"%1$s\" target=\"_blank\">Cloudflare account</a> and the creation of a <a href=\"%2$s\" target=\"_blank\">Turnstile widget</a> <strong>explicitly for this website</strong> (<em>hostname</em>)."
-msgstr ""
-
 #. translators: %1$s = WP privacy policy options URL, %2$s = plugin documentation link ("corresponding paragraph"), %3$s = Cloudflare GDPR FAQ URL.
-#: includes/class-kickstart.php:1723
+#: includes/class-kickstart.php:1658
 #, php-format
-msgid "The service must be activated separately for each form <strong>that supports it</strong> in the options tab of the respective add-on. (The <a href=\"%1$s\">privacy policy</a> should be expanded by a %2$s in this case – see <a href=\"%3$s\" target=\"_blank\">Cloudflare's GDPR compliance infos and FAQ</a>.)"
+msgid "If used, the <a href=\"%1$s\">privacy policy</a> should be expanded by a %2$s – see <a href=\"%3$s\" target=\"_blank\">Cloudflare's GDPR compliance infos and FAQ</a>."
 msgstr ""
 
-#: includes/class-kickstart.php:1725
+#: includes/class-kickstart.php:1660
 msgctxt "… expanded by a corresponding paragraph in this case …"
 msgid "corresponding paragraph"
 msgstr ""
 
-#: includes/class-kickstart.php:1726
+#: includes/class-kickstart.php:1661
 msgid "https://www.cloudflare.com/trust-hub/gdpr/"
 msgstr ""
 
-#: includes/class-kickstart.php:1736
+#. translators: %1$s = Cloudflare account creation URL, %2$s = Cloudflare Turnstile widget management dashboard URL.
+#: includes/class-kickstart.php:1665
+#, php-format
+msgid "This requires a <a href=\"%1$s\" target=\"_blank\">Cloudflare account</a> and the creation of a <a href=\"%2$s\" target=\"_blank\">Turnstile widget</a> <strong>explicitly for this website</strong> (<em>hostname</em>)."
+msgstr ""
+
+#. translators: %1$s = plugin options tab URL, %2$s = additional options tab link
+#: includes/class-kickstart.php:1672
+#, php-format
+msgid "The service must be activated separately for each form <strong>that supports it</strong>: <a href=\"%1$s\">Withdrawal Form</a>%2$s"
+msgstr ""
+
+#. translators: %s = plugin options tab URL
+#: includes/class-kickstart.php:1676
+#, php-format
+msgid "<a href=\"%s\">Property Inquiry Form</a> (Team Add-on)"
+msgstr ""
+
+#: includes/class-kickstart.php:1688
 msgid "The sitekey is public and used to invoke the Turnstile widget on a form page."
 msgstr ""
 
-#: includes/class-kickstart.php:1745
+#: includes/class-kickstart.php:1697
 msgid "The secret key is used on the server side of the authentication process."
 msgstr ""
 
-#: includes/class-kickstart.php:1751
-msgid "Consent Note"
-msgstr ""
-
-#: includes/class-kickstart.php:1754
-msgid "This notice must be confirmed by the form user before the Turnstile API is loaded or the widget is embedded."
-msgstr ""
-
-#: includes/class-kickstart.php:1768
-#: includes/class-wp-bootstrap.php:486
-msgid "Properties"
-msgstr ""
-
-#: includes/class-kickstart.php:1771
-msgid "Enable extended caching of real estate object data."
-msgstr ""
-
-#: includes/class-kickstart.php:1777
-msgid "Map Markers"
-msgstr ""
-
+#: includes/class-kickstart.php:1703
 #: includes/class-kickstart.php:1780
-msgid "Enable extended caching of map marker data."
-msgstr ""
-
-#: includes/class-kickstart.php:1786
-msgid "Max. Cache Size"
-msgstr ""
-
-#: includes/class-kickstart.php:1789
-msgid "Maximum size of all cached data in the <strong>WP database</strong>. (Object cache entries stored only in the RAM are managed by the respective plugin.)"
-msgstr ""
-
-#: includes/class-kickstart.php:1804
-msgid "Enable Withdrawal Processing"
-msgstr ""
-
-#: includes/class-kickstart.php:1807
-msgid "Enable withdrawal form and related custom post type."
-msgstr ""
-
-#: includes/class-kickstart.php:1813
-msgid "Introductory Text"
-msgstr ""
-
-#: includes/class-kickstart.php:1816
-msgid "This text is displayed above the form."
-msgstr ""
-
-#: includes/class-kickstart.php:1828
 msgid "Privacy Note"
 msgstr ""
 
+#: includes/class-kickstart.php:1706
+msgid "This notice is automatically appended to the privacy information of the relevant forms."
+msgstr ""
+
+#: includes/class-kickstart.php:1720
+#: includes/class-wp-bootstrap.php:495
+msgid "Properties"
+msgstr ""
+
+#: includes/class-kickstart.php:1723
+msgid "Enable extended caching of real estate object data."
+msgstr ""
+
+#: includes/class-kickstart.php:1729
+msgid "Map Markers"
+msgstr ""
+
+#: includes/class-kickstart.php:1732
+msgid "Enable extended caching of map marker data."
+msgstr ""
+
+#: includes/class-kickstart.php:1738
+msgid "Max. Cache Size"
+msgstr ""
+
+#: includes/class-kickstart.php:1741
+msgid "Maximum size of all cached data in the <strong>WP database</strong>. (Object cache entries stored only in the RAM are managed by the respective plugin.)"
+msgstr ""
+
+#: includes/class-kickstart.php:1756
+msgid "Enable Withdrawal Processing"
+msgstr ""
+
+#: includes/class-kickstart.php:1759
+msgid "Enable withdrawal form and related custom post type."
+msgstr ""
+
+#: includes/class-kickstart.php:1765
+msgid "Introductory Text"
+msgstr ""
+
+#: includes/class-kickstart.php:1768
+msgid "This text is displayed above the form."
+msgstr ""
+
 #. translators: %s = privacy options page URL
-#: includes/class-kickstart.php:1833
+#: includes/class-kickstart.php:1785
 #, php-format
 msgid "This note is displayed below the form; explicit confirmation is not required here. (Insert <code>[privacy_policy]</code> to add a link to the privacy policy page defined in the <a href=\"%s\">site options</a>.)"
 msgstr ""
 
-#: includes/class-kickstart.php:1841
+#. translators: %s = options page URL
+#: includes/class-kickstart.php:1790
+#, php-format
+msgid "If <a href=\"%s\">Cloudflare Turnstile</a> is used for spam and bot protection, a corresponding notice is automatically appended."
+msgstr ""
+
+#: includes/class-kickstart.php:1798
 msgid "Confirmation Message"
 msgstr ""
 
-#: includes/class-kickstart.php:1844
+#: includes/class-kickstart.php:1801
 msgid "This message is being displayed when the form data have been successfully submitted."
 msgstr ""
 
-#: includes/class-kickstart.php:1845
+#: includes/class-kickstart.php:1802
 msgid "Embedding in a (local) confirmation page is possbile with the shortcode <code>[inx-withdrawal-form-confirmation-message]</code>."
 msgstr ""
 
-#: includes/class-kickstart.php:1852
+#: includes/class-kickstart.php:1809
 msgid "Confirmation Page ID/URL"
 msgstr ""
 
-#: includes/class-kickstart.php:1855
+#: includes/class-kickstart.php:1812
 msgid "Redirect to this page (<strong>ID</strong>) or full URL on successful form submissions."
 msgstr ""
 
-#: includes/class-kickstart.php:1856
+#: includes/class-kickstart.php:1813
 msgid "Enter the ID of the page in the <strong>primary language</strong> in multilingual sites."
 msgstr ""
 
-#: includes/class-kickstart.php:1862
-#: includes/class-kickstart.php:1892
+#: includes/class-kickstart.php:1821
+msgid "Form Spam Protection"
+msgstr ""
+
+#: includes/class-kickstart.php:1827
+msgid "Honeypot"
+msgstr ""
+
+#: includes/class-kickstart.php:1834
+msgid "Time Threshold"
+msgstr ""
+
+#: includes/class-kickstart.php:1837
+msgid "Block form submissions that are \"too fast\", that is, within the stated number of seconds after the page has loaded (<code>0</code> to disable)."
+msgstr ""
+
+#: includes/class-kickstart.php:1838
+msgid "Seconds"
+msgstr ""
+
+#. translators: %1$s = Turnstile product page URL, %2$s = Turnstile options tab URL
+#: includes/class-kickstart.php:1852
+#, php-format
+msgid "<a href=\"%1$s\" target=\"_blank\">Turnstile</a> is a <em>CAPTCHA</em> alternative to protect forms from spam and bots (see tab <a href=\"%2$s\">General → Integrations</a> for configuration options)."
+msgstr ""
+
+#. translators: %s = Turnstile options tab URL
+#: includes/class-kickstart.php:1868
+#, php-format
+msgid "To activate this option, the corresponding <strong>site and secret keys</strong> must be entered in the <em>Cloudflare Turnstile</em> section of the <a href=\"%s\">Integrations tab</a>."
+msgstr ""
+
+#: includes/class-kickstart.php:1879
+#: includes/class-kickstart.php:1909
 msgid "Subject"
 msgstr ""
 
-#: includes/class-kickstart.php:1865
-#: includes/class-kickstart.php:1895
+#: includes/class-kickstart.php:1882
+#: includes/class-kickstart.php:1912
 msgid "The Twig variables listed above can be used here and in the following field."
 msgstr ""
 
-#: includes/class-kickstart.php:1872
-#: includes/class-kickstart.php:1902
+#: includes/class-kickstart.php:1889
+#: includes/class-kickstart.php:1919
 msgid "Mail Body"
 msgstr ""
 
 #. translators: %s = URL placeholder
-#: includes/class-kickstart.php:1877
-#: includes/class-kickstart.php:1907
+#: includes/class-kickstart.php:1894
+#: includes/class-kickstart.php:1924
 #, php-format
 msgid "HTML and Twig 3 markup can be used here (see info section above and the <a href=\"%s\" target=\"_blank\">Twig documentation</a> for details)."
 msgstr ""
 
-#: includes/class-kickstart.php:1880
+#: includes/class-kickstart.php:1897
 msgid "The variable <code>{{ form_data }}</code> <strong>must</strong> be included."
 msgstr ""
 
-#: includes/class-kickstart.php:1921
+#: includes/class-kickstart.php:1938
 msgid "Embedded Maps"
 msgstr ""
 
-#: includes/class-kickstart.php:1924
+#: includes/class-kickstart.php:1941
 msgid "Request consent for embedding Google and OpenStreetMap/OpenTopoMap based maps on property list and detail pages."
 msgstr ""
 
-#: includes/class-kickstart.php:1930
+#: includes/class-kickstart.php:1947
 msgid "Location Autocompletion"
 msgstr ""
 
-#: includes/class-kickstart.php:1933
+#: includes/class-kickstart.php:1950
 msgid "Request consent for using location autocompletion services in the property search form (radius/distance search)."
 msgstr ""
 
-#: includes/class-kickstart.php:1939
+#: includes/class-kickstart.php:1956
 #: includes/class-property.php:1770
 msgid "Videos"
 msgstr ""
 
-#: includes/class-kickstart.php:1942
+#: includes/class-kickstart.php:1959
 msgid "Request user consent for embedding external video players like YouTube and Vimeo."
 msgstr ""
 
-#: includes/class-kickstart.php:1948
+#: includes/class-kickstart.php:1965
 #: includes/class-property-backend-form.php:750
 msgid "Virtual Tours"
 msgstr ""
 
-#: includes/class-kickstart.php:1951
+#: includes/class-kickstart.php:1968
 msgid "Request user consent before embedding external viewers for interactive 3D images, 360° views and virtual tours."
 msgstr ""
 
-#: includes/class-kickstart.php:1957
+#: includes/class-kickstart.php:1974
 msgid "Property Overview"
 msgstr ""
 
 #. translators: %s = property post type archive (incl. link)
-#: includes/class-kickstart.php:1962
+#: includes/class-kickstart.php:1979
 #, php-format
 msgid "Use the specified page as <strong>default</strong> property overview/list page (instead of the %s)."
 msgstr ""
 
-#: includes/class-kickstart.php:1963
+#: includes/class-kickstart.php:1980
 msgid "property post type archive"
 msgstr ""
 
-#: includes/class-kickstart.php:1972
+#: includes/class-kickstart.php:1989
+msgid "Archive"
+msgstr ""
+
+#. translators: %s = taxonomy settings tab URL
+#: includes/class-kickstart.php:1994
+#, php-format
+msgid "Enable the <i>standard archive</i> for the <strong>property post type</strong> and related <a href=\"%s\">taxonomies</a>."
+msgstr ""
+
+#: includes/class-kickstart.php:2002
 msgid "Properties per Page"
 msgstr ""
 
-#: includes/class-kickstart.php:1975
+#: includes/class-kickstart.php:2005
 msgid "<strong>Default</strong> number of properties to display <strong>per page</strong> in list views"
 msgstr ""
 
-#: includes/class-kickstart.php:1976
+#: includes/class-kickstart.php:2006
 msgid "(can be overridden per shortcode attribute, e.g. <code>[inx-property-list <strong>limit-page=\"6\"</strong>]</code>)"
 msgstr ""
 
-#: includes/class-kickstart.php:1985
+#: includes/class-kickstart.php:2015
 msgid "Style"
 msgstr ""
 
-#: includes/class-kickstart.php:1988
+#: includes/class-kickstart.php:2018
 msgid "An option other than \"<em>Theme</em>\" should be selected if the theme does <strong>not</strong> provide adequate formatting for the page navigation."
 msgstr ""
 
-#: includes/class-kickstart.php:1998
+#: includes/class-kickstart.php:2028
 msgid "Screen Reader Text"
 msgstr ""
 
 #. translators: %s = default text
-#: includes/class-kickstart.php:2003
+#: includes/class-kickstart.php:2033
 #, php-format
 msgid "<strong>Alternative</strong> creen reader text for the navigation element (default: <em>%s</em>)"
 msgstr ""
 
-#: includes/class-kickstart.php:2004
-#: includes/class-kickstart.php:2018
+#: includes/class-kickstart.php:2034
+#: includes/class-kickstart.php:2048
 msgctxt "default WP translation"
 msgid "Posts pagination"
 msgstr ""
 
-#: includes/class-kickstart.php:2012
+#: includes/class-kickstart.php:2042
 msgid "ARIA Label"
 msgstr ""
 
 #. translators: %s = default text
-#: includes/class-kickstart.php:2017
+#: includes/class-kickstart.php:2047
 #, php-format
 msgid "<strong>Alternative</strong> ARIA label text for the navigation element (default: <em>%s</em>)"
 msgstr ""
 
-#: includes/class-kickstart.php:2026
-#: includes/class-kickstart.php:2197
+#: includes/class-kickstart.php:2056
+#: includes/class-kickstart.php:2283
 msgid "Previous/Next Navigation"
 msgstr ""
 
-#: includes/class-kickstart.php:2029
+#: includes/class-kickstart.php:2059
 msgid "Enable previous and next page navigation links."
 msgstr ""
 
-#: includes/class-kickstart.php:2035
+#: includes/class-kickstart.php:2065
 msgctxt "previous page text in pagination links"
 msgid "Previous Term"
 msgstr ""
 
 #. translators: %s = default text
-#: includes/class-kickstart.php:2040
+#: includes/class-kickstart.php:2070
 #, php-format
 msgid "Text for the <em>previous page</em> link/button (default: <em>%s</em> or <strong>❮</strong> if the Kickstart Standard style is selected above)"
 msgstr ""
 
-#: includes/class-kickstart.php:2041
+#: includes/class-kickstart.php:2071
 msgctxt "default WP translation"
 msgid "Previous"
 msgstr ""
 
-#: includes/class-kickstart.php:2049
+#: includes/class-kickstart.php:2079
 msgctxt "next page text in pagination links"
 msgid "Next Term"
 msgstr ""
 
 #. translators: %s = default text
-#: includes/class-kickstart.php:2054
+#: includes/class-kickstart.php:2084
 #, php-format
 msgid "Text for the <em>next page</em> link/button (default: <em>%s</em> or <strong>❯</strong>)"
 msgstr ""
 
-#: includes/class-kickstart.php:2055
+#: includes/class-kickstart.php:2085
 msgctxt "default WP translation"
 msgid "Next"
 msgstr ""
 
-#: includes/class-kickstart.php:2063
+#: includes/class-kickstart.php:2093
 msgid "Show all Numbers"
 msgstr ""
 
-#: includes/class-kickstart.php:2070
+#: includes/class-kickstart.php:2100
 msgid "Numbers at Start/End"
 msgstr ""
 
-#: includes/class-kickstart.php:2073
+#: includes/class-kickstart.php:2103
 msgid "Numbers to display at the beginning and end of the page number list"
 msgstr ""
 
 #. translators: %d = default number
-#: includes/class-kickstart.php:2075
-#: includes/class-kickstart.php:2088
+#: includes/class-kickstart.php:2105
+#: includes/class-kickstart.php:2118
 #, php-format
 msgid "<code>0</code> = default, usually <code>%d</code>"
 msgstr ""
 
-#: includes/class-kickstart.php:2083
+#: includes/class-kickstart.php:2113
 msgid "Numbers before/after current Page"
 msgstr ""
 
-#: includes/class-kickstart.php:2086
+#: includes/class-kickstart.php:2116
 msgid "Numbers to display to either side of the current page number"
 msgstr ""
 
-#: includes/class-kickstart.php:2096
+#: includes/class-kickstart.php:2126
 msgid "Text before Page Number"
 msgstr ""
 
-#: includes/class-kickstart.php:2103
+#: includes/class-kickstart.php:2133
 msgid "Text after Page Number"
 msgstr ""
 
-#: includes/class-kickstart.php:2110
+#: includes/class-kickstart.php:2140
 msgid "URL Fragment"
 msgstr ""
 
-#: includes/class-kickstart.php:2113
+#: includes/class-kickstart.php:2143
 msgid "String to append to each link URL"
 msgstr ""
 
-#: includes/class-kickstart.php:2119
-#: includes/class-kickstart.php:2417
+#: includes/class-kickstart.php:2149
+#: includes/class-kickstart.php:2503
 msgid "Map Type"
 msgstr ""
 
-#: includes/class-kickstart.php:2122
+#: includes/class-kickstart.php:2152
 msgid "Select the type of map to be displayed on property <strong>list/archive pages</strong> (<em>none</em> to disable the map)."
 msgstr ""
 
 #. translators: %s = Tab/Section URL
-#: includes/class-kickstart.php:2125
+#: includes/class-kickstart.php:2155
 #, php-format
 msgid "For the <strong>Google Maps</strong> based variants, an appropriate API key is required (see tab <a href=\"%s\">General &rarr; External Services</a>). Otherwise, an OSM map is embedded as fallback solution."
 msgstr ""
 
-#: includes/class-kickstart.php:2136
+#: includes/class-kickstart.php:2166
 msgid "Default Latitude"
 msgstr ""
 
-#: includes/class-kickstart.php:2139
-msgid "Initial <strong>map center</strong> latitude (-90 to 90), e.g. 49.8587840."
+#: includes/class-kickstart.php:2169
+msgid "Initial <strong>map center</strong> latitude (<code>-90</code> to <code>90</code>), e.g. <code>49.8587840</code>"
 msgstr ""
 
-#: includes/class-kickstart.php:2148
+#: includes/class-kickstart.php:2178
 msgid "Default Longitude"
 msgstr ""
 
-#: includes/class-kickstart.php:2151
-msgid "Initial <strong>map center</strong> longitude (-180 to 180), e.g. 6.7854410."
+#: includes/class-kickstart.php:2181
+msgid "Initial <strong>map center</strong> longitude (<code>-180</code> to <code>180</code>), e.g. <code>6.7854410</code>"
 msgstr ""
 
-#: includes/class-kickstart.php:2160
-#: includes/class-kickstart.php:2433
+#: includes/class-kickstart.php:2190
+#: includes/class-kickstart.php:2519
 msgid "Default Zoom Level"
 msgstr ""
 
-#: includes/class-kickstart.php:2166
-#: includes/class-kickstart.php:2439
+#: includes/class-kickstart.php:2196
+#: includes/class-kickstart.php:2240
+#: includes/class-kickstart.php:2260
+#: includes/class-kickstart.php:2525
 msgid "to"
 msgstr ""
 
-#: includes/class-kickstart.php:2177
+#: includes/class-kickstart.php:2207
 msgid "Auto-Fit Map Bounds"
 msgstr ""
 
-#: includes/class-kickstart.php:2180
+#: includes/class-kickstart.php:2210
 msgid "Automatically set map bounds and zoom level to include all property location markers."
 msgstr ""
 
-#: includes/class-kickstart.php:2186
+#: includes/class-kickstart.php:2218
+msgid "Clustering"
+msgstr ""
+
+#: includes/class-kickstart.php:2224
+msgid "Enable Clustering"
+msgstr ""
+
+#: includes/class-kickstart.php:2227
+msgid "Group map markers based on the current zoom level if the distance between them is less than or equal to the pixel value specified below."
+msgstr ""
+
+#: includes/class-kickstart.php:2233
+msgid "Cluster Distance"
+msgstr ""
+
+#. translators: %1$s / %3$s / %4$s  = min/max/default values, %2$s = "to"
+#: includes/class-kickstart.php:2238
+#, php-format
+msgid "Distance in pixels within markers will be clustered together (<code>%1$s</code> %2$s <code>%3$s</code>, default: <code>%4$s</code>)"
+msgstr ""
+
+#: includes/class-kickstart.php:2253
+msgid "Cluster Minimum Distance"
+msgstr ""
+
+#. translators: %1$s / %3$s = min/max values, %2$s = "to"
+#: includes/class-kickstart.php:2258
+#, php-format
+msgid "Minimum distance between clusters to avoid overlapping marker icons (<code>%1$s</code> %2$s <code>%3$s</code>, default: <code>%1$s</code>)"
+msgstr ""
+
+#: includes/class-kickstart.php:2272
 msgid "Property Details Page"
 msgstr ""
 
-#: includes/class-kickstart.php:2189
+#: includes/class-kickstart.php:2275
 msgid "Use the specified page as base for displaying the property details (instead of the default template)."
 msgstr ""
 
 #. translators: %s = documentation URL
-#: includes/class-kickstart.php:2202
+#: includes/class-kickstart.php:2288
 #, php-format
 msgid "The previous/next navigation is available in the <a href=\"%s\" target=\"_blank\">footer section</a> by default if the property is part of a selection based on certain search criteria. Alternatively, it can be generally enabled (optionally including first/last property links) or disabled (overview link only)."
 msgstr ""
 
-#: includes/class-kickstart.php:2206
+#: includes/class-kickstart.php:2292
 msgid "never"
 msgstr ""
 
-#: includes/class-kickstart.php:2207
-#: includes/class-kickstart.php:2208
+#: includes/class-kickstart.php:2293
+#: includes/class-kickstart.php:2294
 msgid "in search results"
 msgstr ""
 
-#: includes/class-kickstart.php:2208
-#: includes/class-kickstart.php:2210
+#: includes/class-kickstart.php:2294
+#: includes/class-kickstart.php:2296
 msgid "incl. first/last property"
 msgstr ""
 
-#: includes/class-kickstart.php:2209
-#: includes/class-kickstart.php:2210
+#: includes/class-kickstart.php:2295
+#: includes/class-kickstart.php:2296
 msgid "always"
 msgstr ""
 
-#: includes/class-kickstart.php:2218
+#: includes/class-kickstart.php:2304
 msgid "Apply wpautop"
 msgstr ""
 
-#: includes/class-kickstart.php:2221
+#: includes/class-kickstart.php:2307
 msgid "Activate to add new lines and paragraphs in description texts on detail pages automatically (<em>wpautop</em>)."
 msgstr ""
 
-#: includes/class-kickstart.php:2227
+#: includes/class-kickstart.php:2313
 msgid "Link Conversion"
 msgstr ""
 
-#: includes/class-kickstart.php:2230
+#: includes/class-kickstart.php:2316
 msgid "Convert URLs and/or email addresses in description texts into links."
 msgstr ""
 
-#: includes/class-kickstart.php:2233
+#: includes/class-kickstart.php:2319
 msgid "yes, including email addresses and video URLs"
 msgstr ""
 
-#: includes/class-kickstart.php:2234
+#: includes/class-kickstart.php:2320
 msgid "yes, including email adresses"
 msgstr ""
 
-#: includes/class-kickstart.php:2235
+#: includes/class-kickstart.php:2321
 msgid "yes, including video URLs"
 msgstr ""
 
-#: includes/class-kickstart.php:2242
+#: includes/class-kickstart.php:2328
 msgid "Show Seller/Internal Commission"
 msgstr ""
 
-#: includes/class-kickstart.php:2245
+#: includes/class-kickstart.php:2331
 msgid "Seller commission (inner commission) display in property detail pages is disabled by default, but can be enabled using this option if required."
 msgstr ""
 
-#: includes/class-kickstart.php:2251
+#: includes/class-kickstart.php:2337
 msgid "Disable Detail View for…"
 msgstr ""
 
-#: includes/class-kickstart.php:2254
+#: includes/class-kickstart.php:2340
 msgid "Detail pages and related links in list views will be disabled for properties with the selected states."
 msgstr ""
 
-#: includes/class-kickstart.php:2256
+#: includes/class-kickstart.php:2342
 msgid "sold/rented properties"
 msgstr ""
 
-#: includes/class-kickstart.php:2257
+#: includes/class-kickstart.php:2343
 msgid "reserved properties"
 msgstr ""
 
-#: includes/class-kickstart.php:2258
+#: includes/class-kickstart.php:2344
 msgid "reference properties"
 msgstr ""
 
-#: includes/class-kickstart.php:2265
+#: includes/class-kickstart.php:2351
 msgid "Image Links"
 msgstr ""
 
-#: includes/class-kickstart.php:2268
+#: includes/class-kickstart.php:2354
 msgid "Enable full size/lightbox link for the currently displayed image (see the Lightbox section below)."
 msgstr ""
 
-#: includes/class-kickstart.php:2274
+#: includes/class-kickstart.php:2360
 msgid "Lazy Loading"
 msgstr ""
 
-#: includes/class-kickstart.php:2277
+#: includes/class-kickstart.php:2363
 msgid "Enable <em>lazy loading</em> for the images in the slider."
 msgstr ""
 
-#: includes/class-kickstart.php:2283
+#: includes/class-kickstart.php:2369
 msgid "Image Slider Background Color"
 msgstr ""
 
-#: includes/class-kickstart.php:2290
+#: includes/class-kickstart.php:2376
 msgid "Image Slider Minimum Height"
 msgstr ""
 
-#: includes/class-kickstart.php:2293
-msgid "Minimum height of the <strong>container element</strong> that holds the image slider of the gallery (in pixels)."
+#: includes/class-kickstart.php:2379
+msgid "Minimum height of the <strong>container element</strong> that holds the image slider of the gallery (in pixels)"
 msgstr ""
 
-#: includes/class-kickstart.php:2303
+#: includes/class-kickstart.php:2389
 msgid "Maximum Image Height"
 msgstr ""
 
-#: includes/class-kickstart.php:2306
-msgid "Maximum <strong>display height</strong> of the slider images (can be overwritten with the constant <code>INX_SKIN_MAX_IMAGE_HEIGHT</code>)."
+#: includes/class-kickstart.php:2392
+msgid "Maximum <strong>display height</strong> of the slider images (can be overwritten with the constant <code>INX_SKIN_MAX_IMAGE_HEIGHT</code>)"
 msgstr ""
 
-#: includes/class-kickstart.php:2319
+#: includes/class-kickstart.php:2405
 msgid "The Kickstart lightbox (images only) is <strong>disabled by default</strong> to avoid conflicts with the corresponding theme functionality. Select an animation type to enable it."
 msgstr ""
 
-#: includes/class-kickstart.php:2325
+#: includes/class-kickstart.php:2411
 msgid "Animation"
 msgstr ""
 
-#: includes/class-kickstart.php:2329
+#: includes/class-kickstart.php:2415
 msgid "none (use theme lightbox)"
 msgstr ""
 
-#: includes/class-kickstart.php:2339
+#: includes/class-kickstart.php:2425
 msgid "Navigation"
 msgstr ""
 
-#: includes/class-kickstart.php:2343
+#: includes/class-kickstart.php:2429
 msgid "Previous/Next Icons"
 msgstr ""
 
-#: includes/class-kickstart.php:2345
+#: includes/class-kickstart.php:2431
 msgid "Dots"
 msgstr ""
 
-#: includes/class-kickstart.php:2353
+#: includes/class-kickstart.php:2439
 msgid "Counter"
 msgstr ""
 
-#: includes/class-kickstart.php:2356
+#: includes/class-kickstart.php:2442
 msgid "Display a counter with the current and the total number of images."
 msgstr ""
 
-#: includes/class-kickstart.php:2362
+#: includes/class-kickstart.php:2448
 msgid "Image Captions"
 msgstr ""
 
-#: includes/class-kickstart.php:2371
-#: includes/class-kickstart.php:2375
+#: includes/class-kickstart.php:2457
+#: includes/class-kickstart.php:2461
 msgid "Ken Burns Effect"
 msgstr ""
 
 #. translators: %1$s = Ken Burns Effect incl. Wikipedia link
-#: includes/class-kickstart.php:2374
+#: includes/class-kickstart.php:2460
 #, php-format
 msgid "The %1$s is a panning and zooming animation from non-consecutive still images that comes from film and video production."
 msgstr ""
 
-#: includes/class-kickstart.php:2375
+#: includes/class-kickstart.php:2461
 msgid "https://en.wikipedia.org/wiki/Ken_Burns_effect"
 msgstr ""
 
-#: includes/class-kickstart.php:2382
+#: includes/class-kickstart.php:2468
 msgid "Enable KBE"
 msgstr ""
 
-#: includes/class-kickstart.php:2389
+#: includes/class-kickstart.php:2475
 msgid "KBE Display Mode"
 msgstr ""
 
-#: includes/class-kickstart.php:2392
+#: includes/class-kickstart.php:2478
 msgid "Covering the entire area of the container element usually looks better, but some images may be displayed \"cropped\" horizontally after the animation (depending on the different aspect ratios of the gallery images)."
 msgstr ""
 
-#: includes/class-kickstart.php:2393
+#: includes/class-kickstart.php:2479
 msgid "In return, always displaying the images in full may result in empty areas at the top and/or bottom of the container element."
 msgstr ""
 
-#: includes/class-kickstart.php:2395
+#: includes/class-kickstart.php:2481
 msgid "cover the entire container element"
 msgstr ""
 
-#: includes/class-kickstart.php:2396
-#: includes/class-kickstart.php:2397
+#: includes/class-kickstart.php:2482
+#: includes/class-kickstart.php:2483
 msgid "show full images"
 msgstr ""
 
-#: includes/class-kickstart.php:2404
+#: includes/class-kickstart.php:2490
 msgid "KBE Minimum Image Width"
 msgstr ""
 
-#: includes/class-kickstart.php:2407
+#: includes/class-kickstart.php:2493
 msgid "Minimum width of images to be animated (can be overwritten with the constant <code>INX_SKIN_KEN_BURNS_MIN_IMAGE_WIDTH</code>)."
 msgstr ""
 
-#: includes/class-kickstart.php:2420
+#: includes/class-kickstart.php:2506
 msgid "Select the type of map to be displayed on property <strong>detail pages</strong> (none = disable map)."
 msgstr ""
 
 #. translators: %s = Tab/Section URL
-#: includes/class-kickstart.php:2423
+#: includes/class-kickstart.php:2509
 #, php-format
 msgid "For the <strong>Google Maps</strong> based variants, an appropriate API key is required (see tab <a href=\"%s\">General &rarr; External Services</a>)."
 msgstr ""
 
-#: includes/class-kickstart.php:2450
+#: includes/class-kickstart.php:2536
 msgid "Info Window Note"
 msgstr ""
 
-#: includes/class-kickstart.php:2453
+#: includes/class-kickstart.php:2539
 msgid "If stated, this note gets displayed within a map info window above the property location marker."
 msgstr ""
 
-#: includes/class-kickstart.php:2460
+#: includes/class-kickstart.php:2546
 msgid "Marker Map Note"
 msgstr ""
 
-#: includes/class-kickstart.php:2463
+#: includes/class-kickstart.php:2549
 msgid "This note gets displayed below <strong>marker based</strong> maps."
 msgstr ""
 
-#: includes/class-kickstart.php:2470
+#: includes/class-kickstart.php:2556
 msgid "Neighborhood Map Note"
 msgstr ""
 
-#: includes/class-kickstart.php:2473
+#: includes/class-kickstart.php:2559
 msgid "This note gets displayed below <strong>neighborhood based</strong> maps."
 msgstr ""
 
-#: includes/class-kickstart.php:2480
+#: includes/class-kickstart.php:2566
 msgid "Dynamic Update"
 msgstr ""
 
-#: includes/class-kickstart.php:2483
+#: includes/class-kickstart.php:2569
 msgid "If activated, property lists and overview maps on the same page are dynamically updated when the search parameters change."
 msgstr ""
 
-#: includes/class-kickstart.php:2489
+#: includes/class-kickstart.php:2575
 msgid "No Results Message"
 msgstr ""
 
-#: includes/class-kickstart.php:2492
+#: includes/class-kickstart.php:2578
 msgid "This message is displayed when a property search returns no results."
 msgstr ""
 
-#: includes/class-kickstart.php:2505
+#: includes/class-kickstart.php:2591
 msgid "Autocompletion"
 msgstr ""
 
-#: includes/class-kickstart.php:2508
+#: includes/class-kickstart.php:2594
 msgid "Select the autocomplete solution to use for the distance search in property search forms (none = disable distance search)."
 msgstr ""
 
 #. translators: %s = Tab/Section URL
-#: includes/class-kickstart.php:2511
+#: includes/class-kickstart.php:2597
 #, php-format
 msgid "For the <strong>Google Places</strong> based variant, an appropriate API key is required (see tab <a href=\"%s\">General &rarr; External Services</a>)."
 msgstr ""
 
-#: includes/class-kickstart.php:2520
-#: includes/class-wp-bootstrap.php:487
+#: includes/class-kickstart.php:2606
+#: includes/class-wp-bootstrap.php:496
 #: skins/default/single-property/footer.php:67
 msgid "Property"
 msgstr ""
 
-#: includes/class-kickstart.php:2523
-msgid "This should be a single term in its plural form and in the site's <strong>main language</strong> (usually <strong>properties</strong>). If empty, <em>inx_property</em> will be used as base slug."
+#: includes/class-kickstart.php:2609
+msgid "This should be a single term in its plural form and in the site's <strong>main language</strong> (usually <code>properties</code>). If empty, <code>inx_property</code> will be used as base slug."
 msgstr ""
 
-#: includes/class-kickstart.php:2529
+#: includes/class-kickstart.php:2615
 #: includes/class-property-search.php:852
 #: includes/class-property-search.php:861
 msgid "Locality"
 msgstr ""
 
-#: includes/class-kickstart.php:2532
-msgid "<strong>properties/location</strong> by default, <em>inx_location</em> if empty"
+#: includes/class-kickstart.php:2618
+msgid "<code>properties/location</code> by default, <code>inx_location</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2538
+#: includes/class-kickstart.php:2624
 #: includes/class-property-search.php:806
 msgid "Type of Use"
 msgstr ""
 
-#: includes/class-kickstart.php:2541
-msgid "<strong>properties/type-of-use</strong> by default, <em>inx_type_of_use</em> if empty"
+#: includes/class-kickstart.php:2627
+msgid "<code>properties/type-of-use</code> by default, <code>inx_type_of_use</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2547
+#: includes/class-kickstart.php:2633
 #: includes/class-property-search.php:823
 msgid "Property Type"
 msgstr ""
 
-#: includes/class-kickstart.php:2550
-msgid "<strong>properties/type</strong> by default, <em>inx_property_type</em> if empty"
+#: includes/class-kickstart.php:2636
+msgid "<code>properties/type</code> by default, <code>inx_property_type</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2556
+#: includes/class-kickstart.php:2642
 #: includes/class-property-search.php:842
 msgid "Marketing Type"
 msgstr ""
 
-#: includes/class-kickstart.php:2559
-msgid "<strong>properties/buy-rent</strong> by default, <em>inx_marketing_type</em> if empty"
+#: includes/class-kickstart.php:2645
+msgid "<code>properties/buy-rent</code> by default, <code>inx_marketing_type</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2565
+#: includes/class-kickstart.php:2651
 msgid "Feature"
 msgstr ""
 
-#: includes/class-kickstart.php:2568
-msgid "<strong>properties/feature</strong> by default, <em>inx_feature</em> if empty"
+#: includes/class-kickstart.php:2654
+msgid "<code>properties/feature</code> by default, <code>inx_feature</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2574
+#: includes/class-kickstart.php:2660
 msgid "Label"
 msgstr ""
 
-#: includes/class-kickstart.php:2577
-msgid "<strong>properties/label</strong> by default, <em>inx_label</em> if empty"
+#: includes/class-kickstart.php:2663
+msgid "<code>properties/label</code> by default, <code>inx_label</code> if empty"
 msgstr ""
 
-#: includes/class-kickstart.php:2583
+#: includes/class-kickstart.php:2669
 #: includes/class-property-search.php:869
 #: includes/class-property-search.php:878
 msgid "Project"
 msgstr ""
 
-#: includes/class-kickstart.php:2586
-msgid "<strong>properties/project</strong> by default, <em>inx_project</em> if empty"
+#: includes/class-kickstart.php:2672
+msgid "<code>properties/project</code> by default, <code>inx_project</code> if empty"
 msgstr ""
 
 #: includes/class-property-backend-form.php:78
@@ -1750,7 +1816,7 @@ msgid "Sold/Rented"
 msgstr ""
 
 #: includes/class-property-backend-form.php:194
-#: includes/class-wp-bootstrap.php:728
+#: includes/class-wp-bootstrap.php:737
 msgid "Reference Property"
 msgstr ""
 
@@ -1828,7 +1894,7 @@ msgstr ""
 
 #. translators: %s = Wikipedia URL.
 #: includes/class-property-backend-form.php:342
-#: includes/class-wp-bootstrap.php:845
+#: includes/class-wp-bootstrap.php:854
 #, php-format
 msgid "see <a href=\"%s\" target=\"_blank\">ISO-3166-1 ALPHA-3</a>"
 msgstr ""
@@ -2096,34 +2162,34 @@ msgstr ""
 msgid "Tenant"
 msgstr ""
 
-#: includes/class-property-list-hooks.php:195
+#: includes/class-property-list-hooks.php:196
 msgid "Successfully marketed properties"
 msgstr ""
 
-#: includes/class-property-list-hooks.php:197
+#: includes/class-property-list-hooks.php:198
 msgid "Our current property offers"
 msgstr ""
 
-#: includes/class-property-list-hooks.php:210
+#: includes/class-property-list-hooks.php:211
 msgid "Properties in"
 msgstr ""
 
-#: includes/class-property-list-hooks.php:212
+#: includes/class-property-list-hooks.php:213
 msgid "Properties with"
 msgstr ""
 
-#: includes/class-property-map.php:217
+#: includes/class-property-map.php:241
 #: includes/class-property.php:894
 msgid "Data from <a href=\"https://www.openstreetmap.org/\">OpenStreetMap</a> - Published under <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a>"
 msgstr ""
 
-#: includes/class-property-map.php:224
+#: includes/class-property-map.php:248
 #: includes/class-property.php:901
 msgid "map data: © <a href=\"https://openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> contributors, <a href=\"https://viewfinderpanoramas.org/\" target=\"_blank\">SRTM</a> | map style: © <a href=\"https://opentopomap.org\" target=\"_blank\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\"\">CC-BY-SA</a>)"
 msgstr ""
 
 #. translators: %s = property title.
-#: includes/class-property-schema.php:435
+#: includes/class-property-schema.php:430
 #, php-format
 msgid "Video about the property \"%s\""
 msgstr ""
@@ -2170,7 +2236,7 @@ msgid "Property type"
 msgstr ""
 
 #: includes/class-property-search.php:826
-#: includes/class-wp-bootstrap.php:192
+#: includes/class-wp-bootstrap.php:196
 msgid "All Property Types"
 msgstr ""
 
@@ -2191,7 +2257,7 @@ msgid "All Localities"
 msgstr ""
 
 #: includes/class-property-search.php:879
-#: includes/class-wp-bootstrap.php:244
+#: includes/class-wp-bootstrap.php:250
 msgid "All Projects"
 msgstr ""
 
@@ -2207,7 +2273,7 @@ msgstr ""
 
 #: includes/class-property-search.php:897
 #: includes/class-property-search.php:917
-#: includes/class-withdrawal-form.php:455
+#: includes/class-withdrawal-form.php:459
 msgid "not specified"
 msgstr ""
 
@@ -2376,8 +2442,8 @@ msgstr ""
 #: includes/class-property.php:2169
 #: includes/class-property.php:2181
 #: includes/class-withdrawal-backend-form.php:105
-#: includes/class-withdrawal-form.php:505
-#: includes/class-withdrawal-form.php:506
+#: includes/class-withdrawal-form.php:509
+#: includes/class-withdrawal-form.php:510
 msgid "Phone"
 msgstr ""
 
@@ -2580,37 +2646,37 @@ msgid "Contact/Contract Data"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:69
-#: includes/class-withdrawal-form.php:453
+#: includes/class-withdrawal-form.php:457
 msgid "Salutation"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:75
-#: includes/class-withdrawal-form.php:465
-#: includes/class-withdrawal-form.php:466
+#: includes/class-withdrawal-form.php:469
+#: includes/class-withdrawal-form.php:470
 msgid "First Name"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:81
-#: includes/class-withdrawal-form.php:473
-#: includes/class-withdrawal-form.php:474
+#: includes/class-withdrawal-form.php:477
+#: includes/class-withdrawal-form.php:478
 msgid "Last Name"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:87
-#: includes/class-withdrawal-form.php:481
-#: includes/class-withdrawal-form.php:482
+#: includes/class-withdrawal-form.php:485
+#: includes/class-withdrawal-form.php:486
 msgid "Street"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:93
-#: includes/class-withdrawal-form.php:489
-#: includes/class-withdrawal-form.php:490
+#: includes/class-withdrawal-form.php:493
+#: includes/class-withdrawal-form.php:494
 msgid "Postal Code"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:99
-#: includes/class-withdrawal-form.php:497
-#: includes/class-withdrawal-form.php:498
+#: includes/class-withdrawal-form.php:501
+#: includes/class-withdrawal-form.php:502
 msgid "City"
 msgstr ""
 
@@ -2619,7 +2685,7 @@ msgid "Email"
 msgstr ""
 
 #: includes/class-withdrawal-backend-form.php:117
-#: includes/class-withdrawal-form.php:522
+#: includes/class-withdrawal-form.php:526
 msgid "Reference Number"
 msgstr ""
 
@@ -2643,88 +2709,88 @@ msgstr ""
 msgid "Uh-oh! A problem occured while processing your inquiry data. Please try again later!"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:350
+#: includes/class-withdrawal-form.php:354
 msgid "Uh-oh! A problem occured while sending your withdrawal. Please try again later!"
 msgstr ""
 
 #. translators: %1$s = date, %2$s = time
-#: includes/class-withdrawal-form.php:394
+#: includes/class-withdrawal-form.php:398
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:395
+#: includes/class-withdrawal-form.php:399
 msgid "Y/m/d"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:396
+#: includes/class-withdrawal-form.php:400
 msgid "g:i a"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:456
+#: includes/class-withdrawal-form.php:460
 msgid "Ms."
 msgstr ""
 
-#: includes/class-withdrawal-form.php:457
+#: includes/class-withdrawal-form.php:461
 msgid "Mr."
 msgstr ""
 
-#: includes/class-withdrawal-form.php:513
-#: includes/class-withdrawal-form.php:514
+#: includes/class-withdrawal-form.php:517
+#: includes/class-withdrawal-form.php:518
 msgid "Email Address"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:521
-#: includes/class-withdrawal-form.php:523
+#: includes/class-withdrawal-form.php:525
+#: includes/class-withdrawal-form.php:527
 msgid "Contract, Customer or Property Number"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:530
-#: includes/class-withdrawal-form.php:531
+#: includes/class-withdrawal-form.php:534
+#: includes/class-withdrawal-form.php:535
 msgid "Date of contract conclusion"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:538
-#: includes/class-withdrawal-form.php:539
+#: includes/class-withdrawal-form.php:542
+#: includes/class-withdrawal-form.php:543
 msgid "Additional Details"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:540
+#: includes/class-withdrawal-form.php:544
 msgid "optional – e.g., services included in the contract to be withdrawn"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:554
+#: includes/class-withdrawal-form.php:558
 msgid "Time of Receipt"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:602
+#: includes/class-withdrawal-form.php:606
 msgid "Confirmation of receipt of your withdrawal"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:632
+#: includes/class-withdrawal-form.php:636
 msgid "Your withdrawal has been received."
 msgstr ""
 
-#: includes/class-withdrawal-form.php:712
+#: includes/class-withdrawal-form.php:716
 msgid "This is a required field!"
 msgstr ""
 
 #. translators: %s = caption of an alternative required field
-#: includes/class-withdrawal-form.php:720
+#: includes/class-withdrawal-form.php:724
 #, php-format
 msgid "Please fill out this or the alternative field <strong>%s</strong>."
 msgstr ""
 
-#: includes/class-withdrawal-form.php:729
+#: includes/class-withdrawal-form.php:733
 msgid "Please check the inputs!"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:735
+#: includes/class-withdrawal-form.php:739
 msgid "Your data could not be submitted. Please reload the page and try again!"
 msgstr ""
 
-#: includes/class-withdrawal-form.php:939
-#: includes/class-withdrawal-form.php:942
+#: includes/class-withdrawal-form.php:943
+#: includes/class-withdrawal-form.php:946
 #: skins/default/single-property/gallery.php:345
 #: skins/default/single-property/gallery.php:382
 #: skins/default/single-property/video-gallery.php:53
@@ -2732,465 +2798,465 @@ msgstr ""
 msgid "Privacy Policy"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:138
+#: includes/class-wp-bootstrap.php:140
 msgctxt "taxonomy general name"
 msgid "Locations"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:139
+#: includes/class-wp-bootstrap.php:141
 msgctxt "taxonomy singular name"
 msgid "Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:140
+#: includes/class-wp-bootstrap.php:142
 msgid "All Locations"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:141
+#: includes/class-wp-bootstrap.php:143
 msgid "Edit Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:142
+#: includes/class-wp-bootstrap.php:144
 msgid "View Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:143
+#: includes/class-wp-bootstrap.php:145
 msgid "Update Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:144
+#: includes/class-wp-bootstrap.php:146
 msgid "Add New Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:145
+#: includes/class-wp-bootstrap.php:147
 msgid "New Location Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:146
+#: includes/class-wp-bootstrap.php:148
 msgid "Parent Location"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:147
+#: includes/class-wp-bootstrap.php:149
 msgid "Parent Location:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:148
+#: includes/class-wp-bootstrap.php:150
 msgid "Search Locations"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:149
+#: includes/class-wp-bootstrap.php:151
 msgid "Popular Locations"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:150
+#: includes/class-wp-bootstrap.php:152
 msgid "No Locations found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:164
+#: includes/class-wp-bootstrap.php:167
 msgctxt "taxonomy general name"
 msgid "Types Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:165
+#: includes/class-wp-bootstrap.php:168
 msgctxt "taxonomy singular name"
 msgid "Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:166
+#: includes/class-wp-bootstrap.php:169
 msgid "All Types Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:167
+#: includes/class-wp-bootstrap.php:170
 msgid "Edit Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:168
+#: includes/class-wp-bootstrap.php:171
 msgid "View Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:169
+#: includes/class-wp-bootstrap.php:172
 msgid "Update Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:170
+#: includes/class-wp-bootstrap.php:173
 msgid "Add New Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:171
+#: includes/class-wp-bootstrap.php:174
 msgid "New Type Of Use Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:172
+#: includes/class-wp-bootstrap.php:175
 msgid "Parent Type Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:173
+#: includes/class-wp-bootstrap.php:176
 msgid "Parent Type Of Use:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:174
+#: includes/class-wp-bootstrap.php:177
 msgid "Search Types Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:175
+#: includes/class-wp-bootstrap.php:178
 msgid "Popular Types Of Use"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:176
+#: includes/class-wp-bootstrap.php:179
 msgid "No Types Of Use found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:190
+#: includes/class-wp-bootstrap.php:194
 msgctxt "taxonomy general name"
 msgid "Property Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:191
+#: includes/class-wp-bootstrap.php:195
 msgctxt "taxonomy singular name"
 msgid "Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:193
+#: includes/class-wp-bootstrap.php:197
 msgid "Edit Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:194
+#: includes/class-wp-bootstrap.php:198
 msgid "View Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:195
+#: includes/class-wp-bootstrap.php:199
 msgid "Update Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:196
+#: includes/class-wp-bootstrap.php:200
 msgid "Add New Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:197
+#: includes/class-wp-bootstrap.php:201
 msgid "New Property Type Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:198
+#: includes/class-wp-bootstrap.php:202
 msgid "Parent Property Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:199
+#: includes/class-wp-bootstrap.php:203
 msgid "Parent Property Type:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:200
+#: includes/class-wp-bootstrap.php:204
 msgid "Search Property Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:201
+#: includes/class-wp-bootstrap.php:205
 msgid "Popular Property Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:202
+#: includes/class-wp-bootstrap.php:206
 msgid "No Property Types found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:216
+#: includes/class-wp-bootstrap.php:221
 msgctxt "taxonomy general name"
 msgid "Marketing Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:217
+#: includes/class-wp-bootstrap.php:222
 msgctxt "taxonomy singular name"
 msgid "Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:218
+#: includes/class-wp-bootstrap.php:223
 msgid "All Marketing Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:219
+#: includes/class-wp-bootstrap.php:224
 msgid "Edit Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:220
+#: includes/class-wp-bootstrap.php:225
 msgid "View Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:221
+#: includes/class-wp-bootstrap.php:226
 msgid "Update Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:222
+#: includes/class-wp-bootstrap.php:227
 msgid "Add New Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:223
+#: includes/class-wp-bootstrap.php:228
 msgid "New Marketing Type Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:224
+#: includes/class-wp-bootstrap.php:229
 msgid "Parent Marketing Type"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:225
+#: includes/class-wp-bootstrap.php:230
 msgid "Parent Marketing Type:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:226
+#: includes/class-wp-bootstrap.php:231
 msgid "Search Marketing Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:227
+#: includes/class-wp-bootstrap.php:232
 msgid "Popular Marketing Types"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:228
+#: includes/class-wp-bootstrap.php:233
 msgid "No Marketing Types found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:242
+#: includes/class-wp-bootstrap.php:248
 msgctxt "taxonomy general name"
 msgid "Projects"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:243
+#: includes/class-wp-bootstrap.php:249
 msgctxt "taxonomy singular name"
 msgid "Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:245
+#: includes/class-wp-bootstrap.php:251
 msgid "Edit Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:246
+#: includes/class-wp-bootstrap.php:252
 msgid "View Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:247
+#: includes/class-wp-bootstrap.php:253
 msgid "Update Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:248
+#: includes/class-wp-bootstrap.php:254
 msgid "Add New Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:249
+#: includes/class-wp-bootstrap.php:255
 msgid "New Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:250
+#: includes/class-wp-bootstrap.php:256
 msgid "Parent Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:251
+#: includes/class-wp-bootstrap.php:257
 msgid "Parent Project:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:252
+#: includes/class-wp-bootstrap.php:258
 msgid "Search Project"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:253
+#: includes/class-wp-bootstrap.php:259
 msgid "Popular Projects"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:254
+#: includes/class-wp-bootstrap.php:260
 msgid "No Projects found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:268
+#: includes/class-wp-bootstrap.php:275
 msgctxt "taxonomy general name"
 msgid "Features"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:269
+#: includes/class-wp-bootstrap.php:276
 msgctxt "taxonomy singular name"
 msgid "Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:270
+#: includes/class-wp-bootstrap.php:277
 msgid "All Features"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:271
+#: includes/class-wp-bootstrap.php:278
 msgid "Edit Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:272
+#: includes/class-wp-bootstrap.php:279
 msgid "View Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:273
+#: includes/class-wp-bootstrap.php:280
 msgid "Update Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:274
+#: includes/class-wp-bootstrap.php:281
 msgid "Add New Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:275
+#: includes/class-wp-bootstrap.php:282
 msgid "New Feature Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:276
+#: includes/class-wp-bootstrap.php:283
 msgid "Parent Feature"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:277
+#: includes/class-wp-bootstrap.php:284
 msgid "Parent Feature:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:278
+#: includes/class-wp-bootstrap.php:285
 msgid "Search Features"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:279
+#: includes/class-wp-bootstrap.php:286
 msgid "Popular Features"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:280
+#: includes/class-wp-bootstrap.php:287
 msgid "No Features found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:294
+#: includes/class-wp-bootstrap.php:302
 msgctxt "taxonomy general name"
 msgid "Labels"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:295
+#: includes/class-wp-bootstrap.php:303
 msgctxt "taxonomy singular name"
 msgid "Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:296
+#: includes/class-wp-bootstrap.php:304
 msgid "All Labels"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:297
+#: includes/class-wp-bootstrap.php:305
 msgid "Edit Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:298
+#: includes/class-wp-bootstrap.php:306
 msgid "View Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:299
+#: includes/class-wp-bootstrap.php:307
 msgid "Update Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:300
+#: includes/class-wp-bootstrap.php:308
 msgid "Add New Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:301
+#: includes/class-wp-bootstrap.php:309
 msgid "New Label Name"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:302
+#: includes/class-wp-bootstrap.php:310
 msgid "Parent Label"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:303
+#: includes/class-wp-bootstrap.php:311
 msgid "Parent Label:"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:304
+#: includes/class-wp-bootstrap.php:312
 msgid "Search Labels"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:305
+#: includes/class-wp-bootstrap.php:313
 msgid "Popular Labels"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:306
+#: includes/class-wp-bootstrap.php:314
 msgid "No Labels found."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:488
+#: includes/class-wp-bootstrap.php:497
 msgid "Add New Property"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:489
+#: includes/class-wp-bootstrap.php:498
 msgid "Edit Property"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:490
+#: includes/class-wp-bootstrap.php:499
 msgid "New Property"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:491
+#: includes/class-wp-bootstrap.php:500
 msgid "View Property"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:492
+#: includes/class-wp-bootstrap.php:501
 msgid "Search Properties"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:493
+#: includes/class-wp-bootstrap.php:502
 msgid "No properties found"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:494
+#: includes/class-wp-bootstrap.php:503
 msgid "No properties found in Trash"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:513
+#: includes/class-wp-bootstrap.php:522
 msgid "Withdrawals"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:515
+#: includes/class-wp-bootstrap.php:524
 msgid "Add New Withdrawal"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:516
+#: includes/class-wp-bootstrap.php:525
 msgid "Edit Withdrawal"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:517
+#: includes/class-wp-bootstrap.php:526
 msgid "New Withdrawal"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:518
+#: includes/class-wp-bootstrap.php:527
 msgid "View Withdrawal"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:519
+#: includes/class-wp-bootstrap.php:528
 msgid "Search Withdrawals"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:520
+#: includes/class-wp-bootstrap.php:529
 msgid "No withdrawal found"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:521
+#: includes/class-wp-bootstrap.php:530
 msgid "No withdrawal found in Trash"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:631
+#: includes/class-wp-bootstrap.php:640
 msgid "Property Archive Page"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:633
+#: includes/class-wp-bootstrap.php:642
 msgid "Widgets in this area will be shown on property archive pages."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:644
+#: includes/class-wp-bootstrap.php:653
 msgid "Property Detail Page"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:646
+#: includes/class-wp-bootstrap.php:655
 msgid "Widgets in this area will be shown on property detail pages."
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:727
+#: includes/class-wp-bootstrap.php:736
 msgid "Object Number"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:842
+#: includes/class-wp-bootstrap.php:851
 msgid "Country Code (ISO3)"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:851
+#: includes/class-wp-bootstrap.php:860
 msgid "State/Region"
 msgstr ""
 
-#: includes/class-wp-bootstrap.php:852
+#: includes/class-wp-bootstrap.php:861
 msgid "State or region in which this city or village is located."
 msgstr ""
 

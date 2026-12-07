@@ -10,26 +10,26 @@ namespace immonex\Kickstart;
 /**
  * Main plugin class.
  */
-class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
+class Kickstart extends \immonex\WordPressFreePluginCore\V2_15_0\Base {
 
 	const PLUGIN_NAME                = 'immonex Kickstart';
 	const PLUGIN_PREFIX              = 'inx_';
 	const PUBLIC_PREFIX              = 'inx-';
-	const PLUGIN_VERSION             = '1.19.1';
+	const PLUGIN_VERSION             = '1.20.0';
 	const PLUGIN_HOME_URL            = 'https://de.wordpress.org/plugins/immonex-kickstart/';
-	const PLUGIN_DOC_URLS            = array(
+	const PLUGIN_DOC_URLS            = [
 		'de' => 'https://docs.immonex.de/kickstart/',
-	);
-	const PLUGIN_SUPPORT_URLS        = array(
+	];
+	const PLUGIN_SUPPORT_URLS        = [
 		'de' => 'https://wordpress.org/support/plugin/immonex-kickstart/',
-	);
-	const PLUGIN_DEV_URLS            = array(
+	];
+	const PLUGIN_DEV_URLS            = [
 		'de' => 'https://github.com/immonex/kickstart',
-	);
+	];
 	const OPTIONS_LINK_MENU_LOCATION = 'inx_menu';
 	const PROPERTY_POST_TYPE_NAME    = 'inx_property';
-	const SHARING_PROTOCOLS          = array( 'generic', 'open_graph', 'x' );
-	const DEFAULT_COLORS             = array(
+	const SHARING_PROTOCOLS          = [ 'generic', 'open_graph', 'x' ];
+	const DEFAULT_COLORS             = [
 		'label_default'           => '#d1ab78',
 		'marketing_type_sale'     => '#584990',
 		'marketing_type_rent'     => '#ba5a3d',
@@ -39,7 +39,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'text_inverted_default'   => '#f8f8f8',
 		'demo'                    => '#6d115f',
 		'bg_muted_default'        => '#dcdcdc',
-	);
+	];
 
 	/**
 	 * List of variable names to be excluded from being retrieved via GET query
@@ -52,7 +52,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 *
 	 * @var mixed[]
 	 */
-	protected $plugin_options = array(
+	protected $plugin_options = [
 		'plugin_version'                               => self::PLUGIN_VERSION,
 		'skin'                                         => 'default',
 		'heading_base_level'                           => 1,
@@ -69,9 +69,6 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'default_mail_logo_id'                         => '',
 		'default_mail_logo_position'                   => 'top_center',
 		'default_mail_signature'                       => '{{ default_signature }}',
-		'spam_prot_enable_honeypot'                    => true,
-		'spam_prot_time_threshold'                     => Withdrawal_Form::TS_CHECK_THRESHOLD,
-		'spam_prot_enable_turnstile'                   => false,
 		'color_label_default'                          => self::DEFAULT_COLORS['label_default'],
 		'color_marketing_type_sale'                    => self::DEFAULT_COLORS['marketing_type_sale'],
 		'color_marketing_type_rent'                    => self::DEFAULT_COLORS['marketing_type_rent'],
@@ -91,7 +88,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'apply_wpautop_details_page'                   => false,
 		'details_link_conversion'                      => 'incl_email',
 		'show_seller_commission'                       => false,
-		'disable_detail_view_states'                   => array(),
+		'disable_detail_view_states'                   => [],
 		'enable_gallery_image_links'                   => true,
 		'enable_gallery_lazy_loading'                  => true,
 		'gallery_image_slider_bg_color'                => '#F0F0F0',
@@ -124,6 +121,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'videos_require_consent'                       => true,
 		'virtual_tours_require_consent'                => true,
 		'property_list_page_id'                        => 0,
+		'enable_property_archive'                      => true,
 		'properties_per_page'                          => 0,
 		'pagination_style'                             => '',
 		'pagination_screen_reader_text'                => 'INSERT_TRANSLATED_DEFAULT_VALUE',
@@ -142,6 +140,9 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'property_list_map_lng'                        => 6.7854410,
 		'property_list_map_zoom'                       => Property_Map::LIST_MAP_ZOOM[2],
 		'property_list_map_auto_fit'                   => true,
+		'property_list_map_enable_clustering'          => true,
+		'property_list_map_cluster_distance'           => Property_Map::LIST_MAP_CLUSTER_DISTANCE[2],
+		'property_list_map_cluster_min_distance'       => 0,
 		'property_details_map_type'                    => 'ol_osm_map_german',
 		'property_details_map_zoom'                    => Property::LOCATION_MAP_ZOOM[2],
 		'property_details_map_infowindow_contents'     => 'INSERT_TRANSLATED_DEFAULT_VALUE',
@@ -160,12 +161,15 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'withdrawal_form_privacy_consent_text'         => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'withdrawal_form_submission_conf_msg'          => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'withdrawal_form_confirmation_page'            => '',
+		'spam_prot_enable_honeypot'                    => true,
+		'spam_prot_time_threshold'                     => Withdrawal_Form::TS_CHECK_THRESHOLD,
+		'spam_prot_enable_turnstile'                   => false,
 		'withdrawal_admin_notif_subject'               => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'withdrawal_admin_notif_template'              => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'withdrawal_rcpt_conf_subject'                 => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'withdrawal_rcpt_conf_template'                => 'INSERT_TRANSLATED_DEFAULT_VALUE',
-		'deferred_tasks'                               => array(),
-	);
+		'deferred_tasks'                               => [],
+	];
 
 	/**
 	 * Distance Search Autocomplete Types
@@ -179,14 +183,14 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 *
 	 * @var mixed[]
 	 */
-	private $property_list_map_types = array();
+	private $property_list_map_types = [];
 
 	/**
 	 * List of available Property Location Map Types (key => name)
 	 *
 	 * @var mixed[]
 	 */
-	private $property_details_map_types = array();
+	private $property_details_map_types = [];
 
 	/**
 	 * Property Search Hooks Instance
@@ -243,7 +247,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 *
 	 * @var mixed[]
 	 */
-	private $required_property_custom_field_defaults = array(
+	private $required_property_custom_field_defaults = [
 		'_immonex_is_available'        => 1,
 		'_immonex_is_reserved'         => 0,
 		'_immonex_is_sold'             => 0,
@@ -252,7 +256,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		'_immonex_is_featured'         => 0,
 		'_immonex_is_front_page_offer' => 0,
 		'_immonex_group_master'        => '',
-	);
+	];
 
 	/**
 	 * Here we go!
@@ -262,17 +266,17 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 * @param string $plugin_slug Plugin name slug.
 	 */
 	public function __construct( $plugin_slug ) {
-		add_filter( 'inx_special_query_vars', array( $this, 'add_special_query_vars' ), 10, 2 );
+		add_filter( 'inx_special_query_vars', [ $this, 'add_special_query_vars' ], 10, 2 );
 
-		$this->bootstrap_data = array(
+		$this->bootstrap_data = [
 			'property_post_type_name'     => self::PROPERTY_POST_TYPE_NAME,
 			'exclude_var_names_sec'       => self::EXCLUDE_VAR_NAMES_SEC,
-			'auto_applied_rendering_atts' => array(
+			'auto_applied_rendering_atts' => [
 				self::PUBLIC_PREFIX . 'ref',
 				self::PUBLIC_PREFIX . 'force-lang',
-			),
+			],
 			'required_prop_cf_defaults'   => $this->required_property_custom_field_defaults,
-		);
+		];
 
 		parent::__construct( $plugin_slug );
 
@@ -283,8 +287,8 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		new Property_Backend_Form( $this->bootstrap_data );
 
 		// Add filters for common rendering attributes and special purposes.
-		add_filter( 'inx_auto_applied_rendering_atts', array( $this, 'get_auto_applied_rendering_atts' ) );
-		add_filter( 'inx_apply_auto_rendering_atts', array( $this, 'apply_auto_rendering_atts' ) );
+		add_filter( 'inx_auto_applied_rendering_atts', [ $this, 'get_auto_applied_rendering_atts' ] );
+		add_filter( 'inx_apply_auto_rendering_atts', [ $this, 'apply_auto_rendering_atts' ] );
 
 		// Add compatibility layers for older versions of this and related plugins.
 		$this->legacy_compat = new Legacy_Compat( $this->bootstrap_data );
@@ -446,13 +450,13 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		$dynamic_css = new Dynamic_CSS( $this->plugin_slug, $this->plugin_options, $this->utils );
 		$dynamic_css->init();
 
-		$this->distance_search_autocomplete_types = array(
+		$this->distance_search_autocomplete_types = [
 			''              => __( 'none', 'immonex-kickstart' ),
 			'photon'        => 'Photon (OpenStreetMap)',
 			'google-places' => 'Google Places',
-		);
+		];
 
-		$this->property_list_map_types = array(
+		$this->property_list_map_types = [
 			''             => __( 'none', 'immonex-kickstart' ),
 			'osm'          => 'OpenStreetMap (' . __( 'road map view', 'immonex-kickstart' ) . ')',
 			'osm_german'   => 'OpenStreetMap (' . __( 'road map view', 'immonex-kickstart' )
@@ -464,9 +468,9 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 				. ' ' . __( 'with road map layer', 'immonex-kickstart' ) . ')',
 			'gmap_hybrid'  => 'Google Map Hybrid (' . __( 'satellite view', 'immonex-kickstart' )
 				. ' ' . __( 'with road map layer', 'immonex-kickstart' ) . ')',
-		);
+		];
 
-		$this->property_details_map_types = array(
+		$this->property_details_map_types = [
 			''                  => __( 'none', 'immonex-kickstart' ),
 			'ol_osm_map_marker' => 'OpenStreetMap (' . __( 'road map view', 'immonex-kickstart' )
 				. ' ' . __( 'with property location marker', 'immonex-kickstart' ) . ')',
@@ -486,26 +490,26 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 			'gmap_embed_sat'    => __( "Google Area Map of property's neighborhood", 'immonex-kickstart' )
 				. ' (' . __( 'satellite view', 'immonex-kickstart' )
 				. ' ' . __( 'with road map layer', 'immonex-kickstart' ) . ')',
-		);
+		];
 
 		$component_config = array_merge(
 			$this->bootstrap_data,
 			$this->plugin_options,
-			array(
+			[
 				'plugin_home_url'                         => self::PLUGIN_HOME_URL,
 				'required_property_custom_field_defaults' => $this->required_property_custom_field_defaults,
-			)
+			]
 		);
 
 		// Plugin-specific helper/util objects.
 		$this->utils = array_merge(
 			$this->utils,
-			array(
+			[
 				'data'   => new Data_Access_Helper( $this->plugin_options, $this->bootstrap_data, $this->utils ),
 				'format' => new Format_Helper( $component_config, $this->utils ),
 				'query'  => new Query_Helper( $this->plugin_options ),
 				'cache'  => new Cache( $component_config, $this->utils ),
-			)
+			]
 		);
 
 		// Enable public methods for third-party developments.
@@ -553,7 +557,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 			new WPML_Compat( $component_config, $this->utils );
 		}
 
-		add_filter( "pre_update_option_{$this->plugin_options_name}", array( $this, 'do_before_options_update' ), 10, 2 );
+		add_filter( "pre_update_option_{$this->plugin_options_name}", [ $this, 'do_before_options_update' ], 10, 2 );
 
 		// Internal hook.
 		$sharing_protocols = apply_filters( 'inx_sharing_protocols', self::SHARING_PROTOCOLS );
@@ -605,7 +609,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 */
 	public function add_special_query_vars( $special_query_vars, $prefix ) {
 		if ( ! is_array( $special_query_vars ) ) {
-			$special_query_vars = array();
+			$special_query_vars = [];
 		}
 
 		if ( self::PUBLIC_PREFIX !== $prefix ) {
@@ -614,7 +618,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 
 		return array_merge(
 			$special_query_vars,
-			array(
+			[
 				"{$prefix}limit",
 				"{$prefix}limit-page",
 				"{$prefix}sort",
@@ -633,7 +637,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 				"{$prefix}ref",
 				"{$prefix}force-lang",
 				"{$prefix}disable-cache",
-			)
+			]
 		);
 	} // add_special_query_vars
 
@@ -650,11 +654,11 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		wp_localize_script(
 			$this->backend_js_handle,
 			'inx_state',
-			array(
+			[
 				'site_url'      => get_site_url(),
 				'rest_base_url' => get_rest_url(),
 				'rest_nonce'    => wp_create_nonce( 'wp_rest' ),
-			)
+			]
 		);
 	} // admin_scripts_and_styles
 
@@ -667,7 +671,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 		$dynamic_css_file_url = apply_filters( 'inx_dynamic_css_file_url', '' );
 
 		if ( $dynamic_css_file_url ) {
-			wp_enqueue_style( 'inx-dynamic', $dynamic_css_file_url, array(), $this->plugin_version );
+			wp_enqueue_style( 'inx-dynamic', $dynamic_css_file_url, [], $this->plugin_version );
 		}
 
 		parent::frontend_scripts_and_styles();
@@ -678,28 +682,28 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 
 		$inx_state = apply_filters(
 			'inx_js_state_vars',
-			array(
-				'core'          => array(
+			[
+				'core'          => [
 					'site_url'      => get_site_url(),
 					'rest_base_url' => get_rest_url(),
 					'public_prefix' => $this->bootstrap_data['public_prefix'],
 					'locale'        => get_locale(),
-				),
+				],
 				'search'        => (object) array_merge(
-					array(
+					[
 						/**
 						 * DEPRECATED: The number of matches is also included in forms sub array
 						 * (allows multiple forms), but remains as copy (containing the value of
 						 * the first form) for compatibility reasons.
 						 */
 						'number_of_matches'   => '',
-						'forms'               => array(),
+						'forms'               => [],
 						'form_debounce_delay' => (int) apply_filters( 'inx_search_form_debounce_delay', Property_Search::DEFAULT_SEARCH_FORM_DEBOUNCE_DELAY ),
 						'distance_sort_term'  => __( 'Distance', 'immonex-kickstart' ),
-					),
+					],
 					$search_query_vars
 				),
-				'withdrawal'    => array(
+				'withdrawal'    => [
 					'enable_ts'               => $this->plugin_options['spam_prot_enable_turnstile']
 						&& $ts_sitekey
 						&& $ts_secret_key,
@@ -716,9 +720,9 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 						__( 'An unexpected error occurred, please contact the <a href="mailto:%s">website admin</a>.', 'immonex-kickstart' ),
 						get_bloginfo( 'admin_email' )
 					),
-				),
-				'vue_instances' => (object) array(),
-			),
+				],
+				'vue_instances' => (object) [],
+			],
 			'frontend'
 		);
 
@@ -764,7 +768,7 @@ class Kickstart extends \immonex\WordPressFreePluginCore\V2_14_4\Base {
 	 */
 	public function do_before_options_update( $new_values, $old_values ) {
 		if ( ! is_array( $new_values ) || ! is_array( $old_values ) ) {
-			return array();
+			return [];
 		}
 
 		foreach ( $new_values as $key => $value ) {
@@ -890,67 +894,67 @@ in the related input fields:<br><br>
 		$tabs = apply_filters(
 			// phpcs:ignore
 			$this->plugin_slug . '_option_tabs',
-			array(
-				'tab_general'          => array(
+			[
+				'tab_general'          => [
 					'title'      => __( 'General', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-				'tab_property_lists'   => array(
+					],
+				],
+				'tab_property_lists'   => [
 					'title'      => __( 'Lists', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-				'tab_property_details' => array(
+					],
+				],
+				'tab_property_details' => [
 					'title'      => __( 'Detail View', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-				'tab_property_search'  => array(
+					],
+				],
+				'tab_property_search'  => [
 					'title'      => __( 'Search', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-				'tab_withdrawal'       => array(
+					],
+				],
+				'tab_withdrawal'       => [
 					'title'      => __( 'Withdrawal', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-				'tab_slugs'            => array(
+					],
+				],
+				'tab_slugs'            => [
 					'title'      => __( 'Slugs', 'immonex-kickstart' ),
 					'content'    => '',
-					'attributes' => array(
+					'attributes' => [
 						'tabbed_sections' => true,
-					),
-				),
-			)
+					],
+				],
+			]
 		);
 		foreach ( $tabs as $id => $tab ) {
 			$this->settings_helper->add_tab(
 				$id,
 				$tab['title'],
 				isset( $tab['content'] ) ? $tab['content'] : '',
-				isset( $tab['attributes'] ) ? $tab['attributes'] : array()
+				isset( $tab['attributes'] ) ? $tab['attributes'] : []
 			);
 		}
 
 		$pages = apply_filters(
 			'inx_page_list_all_languages',
 			$this->utils['template']->get_page_list(
-				array(
-					'post_status' => array( 'publish', 'private' ),
+				[
+					'post_status' => [ 'publish', 'private' ],
 					'lang'        => '',
-				)
+				]
 			)
 		);
 
@@ -966,25 +970,25 @@ in the related input fields:<br><br>
 				);
 			}
 		}
-		$pages_list    = array(
+		$pages_list    = [
 			0  => __( 'none (use default template)', 'immonex-kickstart' ),
 			-1 => __( 'none (use theme template)', 'immonex-kickstart' ),
-		) + $pages;
-		$pages_details = array(
+		] + $pages;
+		$pages_details = [
 			0  => __( 'none (use default template)', 'immonex-kickstart' ),
 			-1 => __( 'none (use theme template)', 'immonex-kickstart' ),
-		) + $pages;
+		] + $pages;
 
 		// Sections (extendable by filter function).
 		$sections = apply_filters(
 			// phpcs:ignore
 			$this->plugin_slug . '_option_sections',
-			array(
-				'basic'                        => array(
+			[
+				'basic'                        => [
 					'title' => __( 'Basic Settings', 'immonex-kickstart' ),
 					'tab'   => 'tab_general',
-				),
-				'email'                        => array(
+				],
+				'email'                        => [
 					'title'       => __( 'E-Mail', 'immonex-kickstart' ),
 					'description' => '<p>' . wp_sprintf(
 							/* translators: %s = Withdrawal tab URL */
@@ -993,8 +997,8 @@ in the related input fields:<br><br>
 					) .
 						'<p>' . __( 'Other immonex plugins – including Kickstart add-ons – may also include settings of this kind that apply to their related forms only.', 'immonex-kickstart' ) . '</p>',
 					'tab'         => 'tab_general',
-				),
-				'colors'                       => array(
+				],
+				'colors'                       => [
 					'title'       => __( 'Colors', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 						/* translators: $1$s = colors (incl. link), %2$s = Tab URL */
@@ -1003,8 +1007,8 @@ in the related input fields:<br><br>
 						admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=1' )
 					),
 					'tab'         => 'tab_general',
-				),
-				'references'                   => array(
+				],
+				'references'                   => [
 					'title'       => __( 'Reference Properties', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 						/* translators: %s = Tab URL */
@@ -1012,38 +1016,38 @@ in the related input fields:<br><br>
 						admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_property_details' )
 					),
 					'tab'         => 'tab_general',
-				),
-				'user_consent'                 => array(
+				],
+				'user_consent'                 => [
 					'title'       => __( 'User Consent', 'immonex-kickstart' ),
 					'description' => __( 'If third-party services are used in the website frontend that connect to remote servers (iFrame embedding or API requests), user consent can be obtained in advance. The following options can be disabled if another plugin is used for this purpose.', 'immonex-kickstart' ),
 					'tab'         => 'tab_general',
-				),
-				'seo_geo_sharing'              => array(
+				],
+				'seo_geo_sharing'              => [
 					'title'       => 'SEO/GEO/' . __( 'Sharing', 'immonex-kickstart' ),
 					'description' => '<p>' . __( '<em>Structured data</em> are provided in a consistent, predefined format to support search engines and AI systems in processing, analyzing and storing real estate property and agency information.', 'immonex-kickstart' ) . '</p><p>' .
 						__( 'To optimize the display of links in social networks, instant messaging services, etc. (Facebook, X, LinkedIn, Slack, WhatsApp…), special <em>meta tags</em> are embedded into property listing and detail pages, provided that the relevant options are activated.', 'immonex-kickstart' ) . '</p>',
 					'tab'         => 'tab_general',
-				),
-				'ext_services'                 => array(
+				],
+				'ext_services'                 => [
 					'title' => __( 'Integrations', 'immonex-kickstart' ),
 					'tab'   => 'tab_general',
-				),
-				'performance'                  => array(
+				],
+				'performance'                  => [
 					'title'       => __( 'Performance', 'immonex-kickstart' ),
 					'description' => __( 'Enabling the following options can improve the rendering times of property related frontend elements significantly, especially if an object cache solution like <em>Redis</em> or <em>Memcached</em> is in use.', 'immonex-kickstart' ),
 					'tab'         => 'tab_general',
-				),
-				'property_lists_general'       => array(
+				],
+				'property_lists_general'       => [
 					'title' => __( 'General', 'immonex-kickstart' ),
 					'tab'   => 'tab_property_lists',
-				),
-				'property_lists_pagination'    => array(
+				],
+				'property_lists_pagination'    => [
 					'title'       => __( 'Pagination', 'immonex-kickstart' ),
 					'tab'         => 'tab_property_lists',
 					'description' => __( 'The format and appearance of the page navigation are determined by the theme in most cases. The basic style and certain options for real estate listings can be adjusted below.', 'immonex-kickstart' )
 						. '<br><br>' . __( 'In the case of empty fields or null values, the respective default settings are applied.', 'immonex-kickstart' ),
-				),
-				'property_list_maps'           => array(
+				],
+				'property_list_maps'           => [
 					'title'       => __( 'Overview Maps', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 						/* translators: %1$s = OpenStreetMap URL, %2$s = OpenTopoMap URL, %3$s = Google Maps API URL. */
@@ -1053,12 +1057,12 @@ in the related input fields:<br><br>
 						'https://developers.google.com/maps/documentation/javascript/overview'
 					),
 					'tab'         => 'tab_property_lists',
-				),
-				'property_details_general'     => array(
+				],
+				'property_details_general'     => [
 					'title' => __( 'General', 'immonex-kickstart' ),
 					'tab'   => 'tab_property_details',
-				),
-				'property_details_gallery'     => array(
+				],
+				'property_details_gallery'     => [
 					'title'       => __( 'Gallery', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 							/* translators: %s = skin (incl. link) */
@@ -1066,8 +1070,8 @@ in the related input fields:<br><br>
 						$this->string_utils->doc_link( 'https://docs.immonex.de/kickstart/#/anpassung-erweiterung/skins', __( 'skin', 'immonex-kickstart' ) )
 					),
 					'tab'         => 'tab_property_details',
-				),
-				'property_detail_maps'         => array(
+				],
+				'property_detail_maps'         => [
 					'title'       => __( 'Location Map', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 						/* translators: %1$s = OpenStreetMap URL, %2$s = OpenTopoMap URL, %3$s = Google Maps API URL, %4$s = Google Maps Embed API URL. */
@@ -1078,33 +1082,33 @@ in the related input fields:<br><br>
 						'https://developers.google.com/maps/documentation/embed/get-started'
 					),
 					'tab'         => 'tab_property_details',
-				),
-				'property_search'              => array(
+				],
+				'property_search'              => [
 					'title' => __( 'General', 'immonex-kickstart' ),
 					'tab'   => 'tab_property_search',
-				),
-				'distance_search'              => array(
+				],
+				'distance_search'              => [
 					'title'       => __( 'Distance Search', 'immonex-kickstart' ),
 					'description' => __( 'If enabled, the property search form includes a distance search feature.', 'immonex-kickstart' ),
 					'tab'         => 'tab_property_search',
-				),
-				'withdrawal_form_general'      => array(
+				],
+				'withdrawal_form_general'      => [
 					'title'       => __( 'Form', 'immonex-kickstart' ) . '/' . __( 'General', 'immonex-kickstart' ),
 					'description' => __( 'The settings on this tab apply to the withdrawal form that can be embedded using the shortcode <code>[inx-withdrawal-form]</code>.', 'immonex-kickstart' ),
 					'tab'         => 'tab_withdrawal',
-				),
-				'withdrawal_admin_notif_mails' => array(
+				],
+				'withdrawal_admin_notif_mails' => [
 					'title'       => __( 'Admin Notification', 'immonex-kickstart' ),
-					'description' => array( $templating_info, $ext_templating_info ),
+					'description' => [ $templating_info, $ext_templating_info ],
 					'tab'         => 'tab_withdrawal',
-				),
-				'withdrawal_rcpt_conf_mails'   => array(
+				],
+				'withdrawal_rcpt_conf_mails'   => [
 					'title'       => __( 'Receipt Confirmation', 'immonex-kickstart' ),
-					'description' => array( $templating_info, $ext_templating_info ),
+					'description' => [ $templating_info, $ext_templating_info ],
 					'tab'         => 'tab_withdrawal',
-				),
-				'section_post_type_slugs'      => array(
-					'title'       => __( 'Post Type', 'immonex-kickstart' ),
+				],
+				'section_post_type_slugs'      => [
+					'title'       => __( 'Post Types', 'immonex-kickstart' ),
 					'description' => wp_sprintf(
 						/* translators: %1$s = Polylang Pro URL, %2$s = WPML URL */
 						__( 'The following <strong>rewrite slugs</strong> are used for creating "SEO friendly" permalinks for property/agency/agent archive and detail pages, e.g. <strong>domain.tld/properties/</strong> or <strong>domain.tld/properties/a-really-maniac-mansion/</strong>. In multilingual enviroments using <a href="%1$s" target="_blank">Polylang Pro</a> or <a href="%2$s" target="_blank">WPML</a>, these slugs can be translated with the corresponding <em>string translation</em> functionality.', 'immonex-kickstart' ),
@@ -1112,13 +1116,17 @@ in the related input fields:<br><br>
 						'https://wpml.org/'
 					),
 					'tab'         => 'tab_slugs',
-				),
-				'taxonomy_slugs'               => array(
+				],
+				'taxonomy_slugs'               => [
 					'title'       => __( 'Taxonomies', 'immonex-kickstart' ),
-					'description' => __( 'Taxonomy archive pages have their own <strong>rewrite slugs</strong> that may contain slashes. In most cases a combination of the post type slug and the taxonomy name makes the most sense, e.g. <strong>properties/type</strong> will make the permalink URLs look like <strong>domain.tld/properties/type/flats/</strong>. The following slugs should be entered in the <strong>main language</strong> of the website, too.', 'immonex-kickstart' ),
+					'description' => wp_sprintf(
+						/* translators: %s = property list settings tab URL */
+						__( 'If the <a href="%s">standard archive for property posts</a> is enabled, related taxonomy archive pages have their own <strong>rewrite slugs</strong> that may contain slashes. In most cases a combination of the post type slug and the taxonomy name makes the most sense, e.g. <strong>properties/type</strong> will make the permalink URLs look like <strong>domain.tld/properties/type/flats/</strong>. The following slugs should be entered in the <strong>main language</strong> of the website, too.', 'immonex-kickstart' ),
+						admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_property_lists' )
+					),
 					'tab'         => 'tab_slugs',
-				),
-			)
+				],
+			]
 		);
 		foreach ( $sections as $id => $section ) {
 			$this->settings_helper->add_section(
@@ -1133,21 +1141,21 @@ in the related input fields:<br><br>
 		$fields = apply_filters(
 			// phpcs:ignore
 			$this->plugin_slug . '_option_fields',
-			array(
-				array(
+			[
+				[
 					'name'    => 'title_design_structure',
 					'type'    => 'subsection_header',
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'title' => __( 'Design & Structure', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'skin',
 					'type'    => 'select',
 					'label'   => __( 'Skin', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = skin (incl. link) */
 							__( 'A %s is a folder that contains a set of templates for all immonex Kickstart related pages and elements.', 'immonex-kickstart' ),
@@ -1155,234 +1163,169 @@ in the related input fields:<br><br>
 						),
 						'options'     => $this->utils['template']->get_frontend_skins(),
 						'doc_url'     => 'https://docs.immonex.de/kickstart/#/anpassung-erweiterung/skins',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'heading_base_level',
 					'type'    => 'select',
 					'label'   => __( 'Heading Base Level', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
-						'description' => __( 'Level that immonex related headlines (e.g. on property list and detail pages) should start with.', 'immonex-kickstart' ),
-						'options'     => array(
+					'args'    => [
+						'description' => __( 'Level that immonex related headlines (e.g. on property list and detail pages) should start with', 'immonex-kickstart' ),
+						'options'     => [
 							1 => 'H1',
 							2 => 'H2',
 							3 => 'H3',
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'standard_container_max_width',
 					'type'    => 'text',
 					'label'   => __( 'Standard Container Max. Width', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
-						'description'      => __( 'Maximum width of the standard container class (<code>.inx-container</code>) for all Kickstart frontend elements (default: <em>80em</em>)', 'immonex-kickstart' ),
+					'args'    => [
+						'description'      => __( 'Maximum width of the standard container class (<code>.inx-container</code>) for all Kickstart frontend elements (default: <code>80em</code>)', 'immonex-kickstart' ),
 						'class'            => 'text-small',
 						'default_if_empty' => '100%',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'title_legal',
 					'type'    => 'subsection_header',
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'title'       => __( 'Legal', 'immonex-kickstart' ),
 						'description' => wp_sprintf(
 							/* translators: %s = Withdrawal tab URL */
 							__( 'The following information can be used in certain form emails (e.g. <a href="%s">withdrawal receipt confirmations</a>).', 'immonex-kickstart' ),
 							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_withdrawal&section_tab=3' )
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'company_name',
 					'type'    => 'text',
 					'label'   => __( 'Company Name', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Official firm including legal form', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'company_address',
 					'type'    => 'textarea',
 					'label'   => __( 'Company Address', 'immonex-kickstart' ) . ' (' . __( 'Headquarters', 'immonex-kickstart' ) . ')',
 					'section' => 'basic',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'title_units',
 					'type'    => 'subsection_header',
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'title' => __( 'Measuring Units & Currency', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'area_unit',
 					'type'    => 'text',
 					'label'   => __( 'Area Measuring Unit', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'description'      => '',
 						'class'            => 'small-text',
 						'max_length'       => 8,
 						'default_if_empty' => 'm²',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'currency',
 					'type'    => 'text',
 					'label'   => __( 'Currency Code', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'description'      => '',
 						'class'            => 'small-text',
 						'max_length'       => 3,
 						'default_if_empty' => 'EUR',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'currency_symbol',
 					'type'    => 'text',
 					'label'   => __( 'Currency Symbol', 'immonex-kickstart' ),
 					'section' => 'basic',
-					'args'    => array(
+					'args'    => [
 						'description'      => '',
 						'class'            => 'small-text',
 						'max_length'       => 1,
 						'default_if_empty' => '€',
-					),
-				),
-				array(
-					'name'    => 'title_form_spam_protection',
-					'type'    => 'subsection_header',
-					'section' => 'basic',
-					'args'    => array(
-						'title'       => __( 'Form Spam Protection', 'immonex-kickstart' ),
-						'description' => wp_sprintf(
-							/* translators: %s = Withdrawal tab URL */
-							__( 'The following settings apply to the <a href="%s">withdrawal form</a>.', 'immonex-kickstart' ),
-							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_withdrawal' )
-						),
-					),
-				),
-				array(
-					'name'    => 'spam_prot_enable_honeypot',
-					'type'    => 'checkbox',
-					'label'   => wp_sprintf( __( 'Honeypot', 'immonex-kickstart' ) ),
-					'section' => 'basic',
-					'args'    => array(),
-				),
-				array(
-					'name'    => 'spam_prot_time_threshold',
-					'type'    => 'number',
-					'label'   => __( 'Time Threshold', 'immonex-kickstart' ),
-					'section' => 'basic',
-					'args'    => array(
-						'description'  => __( 'Block form submissions that are "too fast", that is, within the stated number of seconds after the page has loaded (0 to disable).', 'immonex-kickstart' ),
-						'field_suffix' => __( 'Seconds', 'immonex-kickstart' ),
-						'class'        => 'small-text',
-						'min'          => 0,
-						'max'          => 20,
-					),
-				),
-				array(
-					'name'    => 'spam_prot_enable_turnstile',
-					'type'    => 'checkbox',
-					'label'   => 'Cloudflare Turnstile',
-					'section' => 'basic',
-					'args'    => array(
-						'description' => wp_sprintf(
-							/* translators: %1$s = Turnstile product page URL, %2$s = Turnstile options tab URL */
-							__( '<a href="%1$s" target="_blank">Turnstile</a> is a <em>CAPTCHA</em> alternative to protect forms from spam and bots (see tab <a href="%2$s">General → Integrations</a> for configuration options).', 'immonex-kickstart' ),
-							'https://www.cloudflare.com/application-services/products/turnstile/',
-							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
-						),
-						'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile',
-						'condition'   => function () {
-							$options   = apply_filters( 'inx_options', array(), 'core' );
-							$is_active = ! empty( $options['turnstile_sitekey'] )
-								&& strlen( $options['turnstile_sitekey'] ) >= 20
-								&& ! empty( $options['turnstile_secret_key'] )
-								&& strlen( $options['turnstile_secret_key'] ) >= 24;
-
-							return array(
-								'is_active' => $is_active,
-								'info'      => wp_sprintf(
-									/* translators: %s = Turnstile options tab URL */
-									__( 'To activate this option, the corresponding <strong>site and secret keys</strong> must be entered in the <em>Cloudflare Turnstile</em> section of the <a href="%s">Integrations tab</a>.', 'immonex-kickstart' ),
-									admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
-								),
-								'value'     => 0,
-							);
-						},
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_admin_recipients',
 					'type'    => 'email_list',
 					'label'   => __( 'Admin Recipient Mail Addresses', 'immonex-kickstart' ),
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'comma-separated list of <strong>admin notification</strong> recipient addresses (default: main site admin address)', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_sender_name',
 					'type'    => 'text',
 					'label'   => __( 'Sender Name', 'immonex-kickstart' ),
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Sender <strong>name</strong> for form mails (default: <em>WordPress</em> – may be overridden by an SMTP plugin if installed)', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_sender_email',
 					'type'    => 'email',
 					'label'   => __( 'Sender Email', 'immonex-kickstart' ),
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = default sender email address */
-							__( 'Sender <strong>address</strong> for form mails (default: <em>%s</em> – may be overridden by an SMTP plugin if installed)', 'immonex-kickstart' ),
+							__( 'Sender <strong>address</strong> for form mails (default: <code>%s</code> – may be overridden by an SMTP plugin if installed)', 'immonex-kickstart' ),
 							get_option( 'admin_email' )
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_as_html',
 					'type'    => 'checkbox',
 					'label'   => __( 'HTML Mails', 'immonex-kickstart' ),
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = placeholder for the message type */
 							__( 'Activate to send %s as <strong>HTML-formatted</strong> mails. (An alternative plain text version is generated automatically.)', 'immonex-kickstart' ),
 							__( 'withdrawal notifications', 'immonex-kickstart' )
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_logo_id',
 					'type'    => 'media_image_select',
 					'label'   => __( 'Logo', 'immonex-kickstart' ) .
 						' (' . __( 'HTML Mails', 'immonex-kickstart' ) . ')',
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'If the sending of HTML mails is activated, a logo can be inserted.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'default_mail_logo_position',
 					'type'    => 'select',
 					'label'   => __( 'Logo Position', 'immonex-kickstart' ) .
 						' (' . __( 'HTML Mails', 'immonex-kickstart' ) . ')',
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'If selected, you can specify where the logo should appear in the mail here.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							'top_center'    => __( 'top', 'immonex-kickstart' ) . ' ' .
 								__( 'centered', 'immonex-kickstart' ),
 							'top_left'      => __( 'top', 'immonex-kickstart' ) . ' ' .
@@ -1395,32 +1338,32 @@ in the related input fields:<br><br>
 								__( 'left', 'immonex-kickstart' ),
 							'footer_right'  => __( 'bottom', 'immonex-kickstart' ) . ' ' .
 								__( 'right', 'immonex-kickstart' ),
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'default_mail_signature',
 					'type'    => 'wysiwyg',
 					'label'   => __( 'Signature', 'immonex-kickstart' ),
 					'section' => 'email',
-					'args'    => array(
+					'args'    => [
 						'description'     => __( 'The signature is added below the main content of certain emails sent to customers or prospects (e.g. receipt notifications).', 'immonex-kickstart' ) . ' ' .
 							__( 'Twig variables listed on the respective mail tabs can be used here, too (<code>{{ default_signature }}</code> for a combination of site title/URL and company name/address).', 'immonex-kickstart' ),
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'color_label_default',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Labels', 'immonex-kickstart' )
 						. ' (' . __( 'default', 'immonex-kickstart' ) . ')',
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'General base color for property label background gradients if none of the following specific colors matches.', 'immonex-kickstart' ),
@@ -1428,14 +1371,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['label_default']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['label_default'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_marketing_type_sale',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Marketing Type Sale', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'Base color for list elements, labels etc. of properties for sale.', 'immonex-kickstart' ),
@@ -1443,14 +1386,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['marketing_type_sale']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['marketing_type_sale'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_marketing_type_rent',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Marketing Type Rent', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'Base color for list elements, labels etc. of properties for rent.', 'immonex-kickstart' ),
@@ -1458,14 +1401,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['marketing_type_rent']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['marketing_type_rent'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_marketing_type_leasing',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Marketing Type Leasing', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'Base color for list elements, labels etc. of properties for lease.', 'immonex-kickstart' ),
@@ -1473,14 +1416,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['marketing_type_leasing']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['marketing_type_leasing'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_action_element',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Action Elements', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'Base color for plugin-specific links and other navigation/action elements.', 'immonex-kickstart' ),
@@ -1488,14 +1431,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['action_element']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['action_element'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_action_element_inverted',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Inverted Action Elements', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#1d2327; background-color:%3$s">%3$s</code>',
 							__( 'Alternative light link/action element color for use on dark backgrounds.', 'immonex-kickstart' ),
@@ -1503,15 +1446,15 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['action_element_inverted']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['action_element_inverted'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_text_inverted_default',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Inverted Text', 'immonex-kickstart' )
 						. ' (' . __( 'default', 'immonex-kickstart' ) . ')',
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#1d2327; background-color:%3$s">%3$s</code>',
 							__( 'Light base color for regular text in frontend elements with dark backgrounds.', 'immonex-kickstart' ),
@@ -1519,14 +1462,14 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['text_inverted_default']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['text_inverted_default'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_demo',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Demo', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#f0f0f1; background-color:%3$s">%3$s</code>',
 							__( 'Base color for demo elements (labels, notes etc.).', 'immonex-kickstart' ),
@@ -1534,33 +1477,33 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['demo']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['demo'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_gradients',
 					'type'    => 'checkbox',
 					'label'   => __( 'Enable Gradients', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Subtle color gradients are used for label backgrounds, among other things.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'title_muted_colors',
 					'type'    => 'subsection_header',
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'title'       => __( 'Muted Colors', 'immonex-kickstart' ),
 						'description' => __( 'These following (optionally) partly transparent colors are mainly used for backgrounds of certain frontend elements.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'color_bg_muted_default',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Background', 'immonex-kickstart' )
 						. ' (' . __( 'default', 'immonex-kickstart' ) . ')',
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'      => wp_sprintf(
 							'%1$s %2$s: <code style="color:#1d2327; background-color:%3$s">%3$s</code>',
 							__( 'Default background color (e.g. extended search form, header/footer areas of standard property detail pages etc.).', 'immonex-kickstart' ),
@@ -1568,149 +1511,155 @@ in the related input fields:<br><br>
 							self::DEFAULT_COLORS['bg_muted_default']
 						),
 						'default_if_empty' => self::DEFAULT_COLORS['bg_muted_default'],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'muted_color_opacity_pct',
 					'type'    => 'number',
 					'label'   => __( 'Opacity', 'immonex-kickstart' ),
 					'section' => 'colors',
-					'args'    => array(
+					'args'    => [
 						'description'  => __( 'Opacity level of all muted colors.', 'immonex-kickstart' ),
 						'field_suffix' => '%',
 						'class'        => 'small-text',
 						'min'          => 0,
 						'max'          => 100,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'show_reference_prices',
 					'type'    => 'checkbox',
 					'label'   => __( 'Show Reference Prices', 'immonex-kickstart' ),
 					'section' => 'references',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Activate this option if the prices of reference properties should be displayed.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'reference_price_text',
 					'type'    => 'text',
 					'label'   => __( 'Reference Price Text', 'immonex-kickstart' ),
 					'section' => 'references',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'This text is displayed if reference prices should <strong>not</strong> be published.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'enable_contact_section_for_references',
 					'type'    => 'checkbox',
 					'label'   => __( 'Show Contact Section', 'immonex-kickstart' ),
 					'section' => 'references',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Activate this option if the contact section (including agent information and form if the <a href="https://wordpress.org/plugins/immonex-kickstart-team/" target="_blank">Team Add-on</a> is installed) should be displayed on <strong>reference property detail pages</strong>.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'seo_schema_org',
 					'type'    => 'checkbox',
 					'label'   => 'Schema.org',
 					'section' => 'seo_geo_sharing',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = Schema.org URL */
 							__( 'Enable embedding of <strong>structured data</strong> according to <a href="%s" target="_blank">Schema.org</a> vocabulary.', 'immonex-kickstart' ),
 							'https://schema.org/'
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'sharing_open_graph',
 					'type'    => 'checkbox',
 					'label'   => 'Open Graph',
 					'section' => 'seo_geo_sharing',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = Open Graph URL */
 							__( 'Embed <a href="%s" target="_blank">Open Graph</a> meta tags to the head section of the property list/detail HTML documents.', 'immonex-kickstart' ),
 							'https://ogp.me/'
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'sharing_x',
 					'type'    => 'checkbox',
 					'label'   => 'X',
 					'section' => 'seo_geo_sharing',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = X Developer URL */
 							__( 'Embed additional <a href="%s" target="_blank">X</a> meta tags.', 'immonex-kickstart' ),
 							'https://developer.x.com/en/docs/x-for-websites/cards/guides/getting-started'
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'sharing_max_images',
 					'type'    => 'number',
 					'label'   => __( 'Max. Number of Images', 'immonex-kickstart' ),
 					'section' => 'seo_geo_sharing',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'The maximum number of property images supplied as meta tags can be limited for destination platforms that support the display of multiple images (<code>-1</code> = no limit).', 'immonex-kickstart' ),
 						'class'       => 'small-text',
 						'min'         => -1,
 						'max'         => 50,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'sharing_tag_insert_mode',
 					'type'    => 'select',
 					'label'   => __( 'Meta Tag Insert Mode', 'immonex-kickstart' ),
 					'section' => 'seo_geo_sharing',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'For cases where meta tags with the <strong>same name attributes</strong> have already been inserted by the theme or other plugins, these can either be retained or replaced. Further tags provided by Kickstart with other name attributes are always added. Alternatively, all tags generated by Kickstart can simply be appended, regardless of any existing tags of the same name.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							'replace' => __( 'replace and supplement existing', 'immonex-kickstart' ),
 							'extend'  => __( 'keep and supplement existing', 'immonex-kickstart' ),
 							'append'  => __( 'keep existing and append all', 'immonex-kickstart' ),
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'title_google_int',
 					'type'    => 'subsection_header',
 					'section' => 'ext_services',
-					'args'    => array(
+					'args'    => [
 						'title'       => 'Google',
 						'description' => __( 'This plugin <strong>optionally</strong> uses the <strong>Google Maps JavaScript API (incl. Places library)</strong> as well as the <strong>Maps Embed API</strong> (maps, locality autocomplete). An appropriate API key is required in this case.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'google_api_key',
 					'type'    => 'text',
 					'label'   => __( 'Google Maps API Key', 'immonex-kickstart' ),
 					'section' => 'ext_services',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = Google Developer Docs URL */
 							__( 'Provide an key suitable for using the Google APIs mentioned abobe. You can find information about getting and configuring such a key on the respective <a href="%s" target="_blank">Google Developers page</a>. <strong>(Maps JavaScript, Places and Embed APIs have to be activated for the related project!)</strong>', 'immonex-kickstart' ),
 							'https://developers.google.com/maps/documentation/javascript/get-api-key'
 						),
 						'doc_url'     => 'https://developers.google.com/maps/documentation/javascript/get-api-key',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'title_turnstile',
 					'type'    => 'subsection_header',
 					'section' => 'ext_services',
-					'args'    => array(
+					'args'    => [
 						'title'       => 'Cloudflare Turnstile',
 						'description' =>
 							wp_sprintf(
 								/* translators: %s = Cloudflare Turnstile produce URL */
 								__( '<a href="%s" target="_blank">Cloudflare Turnstile</a> is a simple and free <em>CAPTCHA</em> replacement solution that helps to protect forms from spam and other forms of abuse.', 'immonex-kickstart' ),
 								__( 'https://www.cloudflare.com/application-services/products/turnstile/', 'immonex-kickstart' )
-							) .
-							'<br><br>' .
+							) . ' ' .
+							wp_sprintf(
+								/* translators: %1$s = WP privacy policy options URL, %2$s = plugin documentation link ("corresponding paragraph"), %3$s = Cloudflare GDPR FAQ URL. */
+								__( 'If used, the <a href="%1$s">privacy policy</a> should be expanded by a %2$s – see <a href="%3$s" target="_blank">Cloudflare\'s GDPR compliance infos and FAQ</a>.', 'immonex-kickstart' ),
+								admin_url( 'options-privacy.php' ),
+								$this->string_utils->doc_link( 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile', _x( 'corresponding paragraph', '… expanded by a corresponding paragraph in this case …', 'immonex-kickstart' ) ),
+								__( 'https://www.cloudflare.com/trust-hub/gdpr/', 'immonex-kickstart' )
+							) . '<br><br>' .
 							wp_sprintf(
 								/* translators: %1$s = Cloudflare account creation URL, %2$s = Cloudflare Turnstile widget management dashboard URL. */
 								__( 'This requires a <a href="%1$s" target="_blank">Cloudflare account</a> and the creation of a <a href="%2$s" target="_blank">Turnstile widget</a> <strong>explicitly for this website</strong> (<em>hostname</em>).', 'immonex-kickstart' ),
@@ -1719,75 +1668,78 @@ in the related input fields:<br><br>
 							) .
 							'<br><br>' .
 							wp_sprintf(
-								/* translators: %1$s = WP privacy policy options URL, %2$s = plugin documentation link ("corresponding paragraph"), %3$s = Cloudflare GDPR FAQ URL. */
-								__( 'The service must be activated separately for each form <strong>that supports it</strong> in the options tab of the respective add-on. (The <a href="%1$s">privacy policy</a> should be expanded by a %2$s in this case – see <a href="%3$s" target="_blank">Cloudflare\'s GDPR compliance infos and FAQ</a>.)', 'immonex-kickstart' ),
-								admin_url( 'options-privacy.php' ),
-								$this->string_utils->doc_link( 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile', _x( 'corresponding paragraph', '… expanded by a corresponding paragraph in this case …', 'immonex-kickstart' ) ),
-								__( 'https://www.cloudflare.com/trust-hub/gdpr/', 'immonex-kickstart' )
+								/* translators: %1$s = plugin options tab URL, %2$s = additional options tab link */
+								__( 'The service must be activated separately for each form <strong>that supports it</strong>: <a href="%1$s">Withdrawal Form</a>%2$s', 'immonex-kickstart' ),
+								admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=1#immonex-kickstart_spam_prot_enable_honeypot' ),
+								is_plugin_active( 'immonex-kickstart-team/immonex-kickstart-team.php' ) ? wp_sprintf(
+									/* translators: %s = plugin options tab URL */
+									', ' . __( '<a href="%s">Property Inquiry Form</a> (Team Add-on)', 'immonex-kickstart' ),
+									admin_url( 'admin.php?page=immonex-kickstart_settings&tab=addon_team&section_tab=5#immonex-kickstart-team_spam_prot_enable_turnstile' )
+								) : ''
 							),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'turnstile_sitekey',
 					'type'    => 'text',
 					'label'   => 'Sitekey',
 					'section' => 'ext_services',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'The sitekey is public and used to invoke the Turnstile widget on a form page.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'turnstile_secret_key',
 					'type'    => 'text',
 					'label'   => 'Secret Key',
 					'section' => 'ext_services',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'The secret key is used on the server side of the authentication process.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'turnstile_consent_note',
 					'type'    => 'wysiwyg',
-					'label'   => __( 'Consent Note', 'immonex-kickstart' ),
+					'label'   => __( 'Privacy Note', 'immonex-kickstart' ),
 					'section' => 'ext_services',
-					'args'    => array(
-						'description'     => __( 'This notice must be confirmed by the form user before the Turnstile API is loaded or the widget is embedded.', 'immonex-kickstart' ),
+					'args'    => [
+						'description'     => __( 'This notice is automatically appended to the privacy information of the relevant forms.', 'immonex-kickstart' ),
 						'class'           => 'large-text',
 						'required'        => true,
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'performance_enable_property_cache',
 					'type'    => 'checkbox',
 					'label'   => __( 'Properties', 'immonex-kickstart' ),
 					'section' => 'performance',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable extended caching of real estate object data.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'performance_enable_map_marker_cache',
 					'type'    => 'checkbox',
 					'label'   => __( 'Map Markers', 'immonex-kickstart' ),
 					'section' => 'performance',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable extended caching of map marker data.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'performance_max_db_cache_size',
 					'type'    => 'select',
 					'label'   => __( 'Max. Cache Size', 'immonex-kickstart' ),
 					'section' => 'performance',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Maximum size of all cached data in the <strong>WP database</strong>. (Object cache entries stored only in the RAM are managed by the respective plugin.)', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							8   => '8 MB',
 							16  => '16 MB',
 							32  => '32 MB',
@@ -1795,168 +1747,233 @@ in the related input fields:<br><br>
 							128 => '128 MB',
 							256 => '256 MB',
 							512 => '512 MB',
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'enable_withdrawal_processing',
 					'type'    => 'checkbox',
 					'label'   => __( 'Enable Withdrawal Processing', 'immonex-kickstart' ),
 					'section' => 'withdrawal_form_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable withdrawal form and related custom post type.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'withdrawal_form_introtext',
 					'type'    => 'wysiwyg',
 					'label'   => __( 'Introductory Text', 'immonex-kickstart' ),
 					'section' => 'withdrawal_form_general',
-					'args'    => array(
+					'args'    => [
 						'description'     => __( 'This text is displayed above the form.', 'immonex-kickstart' ),
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'withdrawal_form_privacy_consent_text',
 					'type'    => 'textarea',
 					'label'   => __( 'Privacy Note', 'immonex-kickstart' ),
 					'section' => 'withdrawal_form_general',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = privacy options page URL */
 							__( 'This note is displayed below the form; explicit confirmation is not required here. (Insert <code>[privacy_policy]</code> to add a link to the privacy policy page defined in the <a href="%s">site options</a>.)', 'immonex-kickstart' ),
 							admin_url( 'options-privacy.php' )
+						) . '<br>' . PHP_EOL .
+						wp_sprintf(
+							/* translators: %s = options page URL */
+							__( 'If <a href="%s">Cloudflare Turnstile</a> is used for spam and bot protection, a corresponding notice is automatically appended.', 'immonex-kickstart' ),
+							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'withdrawal_form_submission_conf_msg',
 					'type'    => 'text',
 					'label'   => __( 'Confirmation Message', 'immonex-kickstart' ),
 					'section' => 'withdrawal_form_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'This message is being displayed when the form data have been successfully submitted.', 'immonex-kickstart' ) . ' ' .
 							__( 'Embedding in a (local) confirmation page is possbile with the shortcode <code>[inx-withdrawal-form-confirmation-message]</code>.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'withdrawal_form_confirmation_page',
 					'type'    => 'text',
 					'label'   => __( 'Confirmation Page ID/URL', 'immonex-kickstart' ),
 					'section' => 'withdrawal_form_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Redirect to this page (<strong>ID</strong>) or full URL on successful form submissions.', 'immonex-kickstart' ) .
 							' (' . __( 'Enter the ID of the page in the <strong>primary language</strong> in multilingual sites.', 'immonex-kickstart' ) . ')',
-					),
-				),
-				array(
+					],
+				],
+				[
+					'name'    => 'title_form_spam_protection',
+					'type'    => 'subsection_header',
+					'section' => 'withdrawal_form_general',
+					'args'    => [
+						'title' => __( 'Form Spam Protection', 'immonex-kickstart' ),
+					],
+				],
+				[
+					'name'    => 'spam_prot_enable_honeypot',
+					'type'    => 'checkbox',
+					'label'   => wp_sprintf( __( 'Honeypot', 'immonex-kickstart' ) ),
+					'section' => 'withdrawal_form_general',
+					'args'    => [],
+				],
+				[
+					'name'    => 'spam_prot_time_threshold',
+					'type'    => 'number',
+					'label'   => __( 'Time Threshold', 'immonex-kickstart' ),
+					'section' => 'withdrawal_form_general',
+					'args'    => [
+						'description'  => __( 'Block form submissions that are "too fast", that is, within the stated number of seconds after the page has loaded (<code>0</code> to disable).', 'immonex-kickstart' ),
+						'field_suffix' => __( 'Seconds', 'immonex-kickstart' ),
+						'class'        => 'small-text',
+						'min'          => 0,
+						'max'          => 20,
+					],
+				],
+				[
+					'name'    => 'spam_prot_enable_turnstile',
+					'type'    => 'checkbox',
+					'label'   => 'Cloudflare Turnstile',
+					'section' => 'withdrawal_form_general',
+					'args'    => [
+						'description' => wp_sprintf(
+							/* translators: %1$s = Turnstile product page URL, %2$s = Turnstile options tab URL */
+							__( '<a href="%1$s" target="_blank">Turnstile</a> is a <em>CAPTCHA</em> alternative to protect forms from spam and bots (see tab <a href="%2$s">General → Integrations</a> for configuration options).', 'immonex-kickstart' ),
+							'https://www.cloudflare.com/application-services/products/turnstile/',
+							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
+						),
+						'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile',
+						'condition'   => function () {
+							$options   = apply_filters( 'inx_options', [], 'core' );
+							$is_active = ! empty( $options['turnstile_sitekey'] )
+								&& strlen( $options['turnstile_sitekey'] ) >= 20
+								&& ! empty( $options['turnstile_secret_key'] )
+								&& strlen( $options['turnstile_secret_key'] ) >= 24;
+
+							return [
+								'is_active' => $is_active,
+								'info'      => wp_sprintf(
+									/* translators: %s = Turnstile options tab URL */
+									__( 'To activate this option, the corresponding <strong>site and secret keys</strong> must be entered in the <em>Cloudflare Turnstile</em> section of the <a href="%s">Integrations tab</a>.', 'immonex-kickstart' ),
+									admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
+								),
+								'value'     => 0,
+							];
+						},
+					],
+				],
+				[
 					'name'    => 'withdrawal_admin_notif_subject',
 					'type'    => 'text',
 					'label'   => __( 'Subject', 'immonex-kickstart' ),
 					'section' => 'withdrawal_admin_notif_mails',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'The Twig variables listed above can be used here and in the following field.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'withdrawal_admin_notif_template',
 					'type'    => 'wysiwyg',
 					'label'   => __( 'Mail Body', 'immonex-kickstart' ),
 					'section' => 'withdrawal_admin_notif_mails',
-					'args'    => array(
+					'args'    => [
 						'description'     => wp_sprintf(
 							/* translators: %s = URL placeholder */
 							__( 'HTML and Twig 3 markup can be used here (see info section above and the <a href="%s" target="_blank">Twig documentation</a> for details).', 'immonex-kickstart' ),
 							'https://twig.symfony.com/doc/3.x/templates.html'
 						) . ' ' .
 							__( 'The variable <code>{{ form_data }}</code> <strong>must</strong> be included.', 'immonex-kickstart' ),
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'withdrawal_rcpt_conf_subject',
 					'type'    => 'text',
 					'label'   => __( 'Subject', 'immonex-kickstart' ),
 					'section' => 'withdrawal_rcpt_conf_mails',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'The Twig variables listed above can be used here and in the following field.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'withdrawal_rcpt_conf_template',
 					'type'    => 'wysiwyg',
 					'label'   => __( 'Mail Body', 'immonex-kickstart' ),
 					'section' => 'withdrawal_rcpt_conf_mails',
-					'args'    => array(
+					'args'    => [
 						'description'     => wp_sprintf(
 							/* translators: %s = URL placeholder */
 							__( 'HTML and Twig 3 markup can be used here (see info section above and the <a href="%s" target="_blank">Twig documentation</a> for details).', 'immonex-kickstart' ),
 							'https://twig.symfony.com/doc/3.x/templates.html'
 						),
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'maps_require_consent',
 					'type'    => 'checkbox',
 					'label'   => __( 'Embedded Maps', 'immonex-kickstart' ),
 					'section' => 'user_consent',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Request consent for embedding Google and OpenStreetMap/OpenTopoMap based maps on property list and detail pages.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'distance_search_autocomplete_require_consent',
 					'type'    => 'checkbox',
 					'label'   => __( 'Location Autocompletion', 'immonex-kickstart' ),
 					'section' => 'user_consent',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Request consent for using location autocompletion services in the property search form (radius/distance search).', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'videos_require_consent',
 					'type'    => 'checkbox',
 					'label'   => __( 'Videos', 'immonex-kickstart' ),
 					'section' => 'user_consent',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Request user consent for embedding external video players like YouTube and Vimeo.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'virtual_tours_require_consent',
 					'type'    => 'checkbox',
 					'label'   => __( 'Virtual Tours', 'immonex-kickstart' ),
 					'section' => 'user_consent',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Request user consent before embedding external viewers for interactive 3D images, 360° views and virtual tours.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_page_id',
 					'type'    => 'select',
 					'label'   => __( 'Property Overview', 'immonex-kickstart' ),
 					'section' => 'property_lists_general',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = property post type archive (incl. link) */
 							__( 'Use the specified page as <strong>default</strong> property overview/list page (instead of the %s).', 'immonex-kickstart' ),
@@ -1964,161 +1981,174 @@ in the related input fields:<br><br>
 						),
 						'options'     => $pages_list,
 						'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=immobilien-Übersicht',
-					),
-				),
-				array(
+					],
+				],
+				[
+					'name'    => 'enable_property_archive',
+					'type'    => 'checkbox',
+					'label'   => __( 'Archive', 'immonex-kickstart' ),
+					'section' => 'property_lists_general',
+					'args'    => [
+						'description' => wp_sprintf(
+							/* translators: %s = taxonomy settings tab URL */
+							__( 'Enable the <i>standard archive</i> for the <strong>property post type</strong> and related <a href="%s">taxonomies</a>.', 'immonex-kickstart' ),
+							admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_slugs&section_tab=2' )
+						),
+					],
+				],
+				[
 					'name'    => 'properties_per_page',
 					'type'    => 'number',
 					'label'   => __( 'Properties per Page', 'immonex-kickstart' ),
 					'section' => 'property_lists_general',
-					'args'    => array(
+					'args'    => [
 						'description'      => __( '<strong>Default</strong> number of properties to display <strong>per page</strong> in list views', 'immonex-kickstart' ) . ' '
 							. __( '(can be overridden per shortcode attribute, e.g. <code>[inx-property-list <strong>limit-page="6"</strong>]</code>)', 'immonex-kickstart' ),
 						'class'            => 'small-text',
 						'min'              => 1,
 						'default_if_empty' => get_option( 'posts_per_page' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_style',
 					'type'    => 'select',
 					'label'   => __( 'Style', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'An option other than "<em>Theme</em>" should be selected if the theme does <strong>not</strong> provide adequate formatting for the page navigation.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							''         => 'Theme',
 							'standard' => 'Kickstart (Standard)',
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'pagination_screen_reader_text',
 					'type'    => 'text',
 					'label'   => __( 'Screen Reader Text', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = default text */
 							__( '<strong>Alternative</strong> creen reader text for the navigation element (default: <em>%s</em>)', 'immonex-kickstart' ),
 							_x( 'Posts pagination', 'default WP translation', 'immonex-kickstart' )
 						),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_aria_label',
 					'type'    => 'text',
 					'label'   => __( 'ARIA Label', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = default text */
 							__( '<strong>Alternative</strong> ARIA label text for the navigation element (default: <em>%s</em>)', 'immonex-kickstart' ),
 							_x( 'Posts pagination', 'default WP translation', 'immonex-kickstart' )
 						),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_prev_next',
 					'type'    => 'checkbox',
 					'label'   => __( 'Previous/Next Navigation', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable previous and next page navigation links.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_prev_text',
 					'type'    => 'text',
 					'label'   => _x( 'Previous Term', 'previous page text in pagination links', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = default text */
 							__( 'Text for the <em>previous page</em> link/button (default: <em>%s</em> or <strong>❮</strong> if the Kickstart Standard style is selected above)', 'immonex-kickstart' ),
 							_x( 'Previous', 'default WP translation', 'immonex-kickstart' )
 						),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_next_text',
 					'type'    => 'text',
 					'label'   => _x( 'Next Term', 'next page text in pagination links', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = default text */
 							__( 'Text for the <em>next page</em> link/button (default: <em>%s</em> or <strong>❯</strong>)', 'immonex-kickstart' ),
 							_x( 'Next', 'default WP translation', 'immonex-kickstart' )
 						),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_show_all',
 					'type'    => 'checkbox',
 					'label'   => __( 'Show all Numbers', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'pagination_end_size',
 					'type'    => 'number',
 					'label'   => __( 'Numbers at Start/End', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Numbers to display at the beginning and end of the page number list', 'immonex-kickstart' ) .
 							/* translators: %d = default number */
 							' (' . wp_sprintf( __( '<code>0</code> = default, usually <code>%d</code>', 'immonex-kickstart' ), 1 ) . ')',
 						'class'       => 'small-text',
 						'max'         => 10,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_mid_size',
 					'type'    => 'number',
 					'label'   => __( 'Numbers before/after current Page', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Numbers to display to either side of the current page number', 'immonex-kickstart' ) .
 							/* translators: %d = default number */
 							' (' . wp_sprintf( __( '<code>0</code> = default, usually <code>%d</code>', 'immonex-kickstart' ), 2 ) . ')',
 						'class'       => 'small-text',
 						'max'         => 10,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'pagination_before_page_number',
 					'type'    => 'text',
 					'label'   => __( 'Text before Page Number', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'pagination_after_page_number',
 					'type'    => 'text',
 					'label'   => __( 'Text after Page Number', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'pagination_add_fragment',
 					'type'    => 'text',
 					'label'   => __( 'URL Fragment', 'immonex-kickstart' ),
 					'section' => 'property_lists_pagination',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'String to append to each link URL', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_map_type',
 					'type'    => 'select',
 					'label'   => __( 'Map Type', 'immonex-kickstart' ),
 					'section' => 'property_list_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Select the type of map to be displayed on property <strong>list/archive pages</strong> (<em>none</em> to disable the map).', 'immonex-kickstart' ) . '<br>' .
 							wp_sprintf(
 								/* translators: %s = Tab/Section URL */
@@ -2128,40 +2158,40 @@ in the related input fields:<br><br>
 						'class'       => 'large-select',
 						'options'     => $this->property_list_map_types,
 						'doc_url'     => 'https://docs.immonex.de/kickstart/#/komponenten/karte',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_map_lat',
 					'type'    => 'text',
 					'label'   => __( 'Default Latitude', 'immonex-kickstart' ),
 					'section' => 'property_list_maps',
-					'args'    => array(
-						'description' => __( 'Initial <strong>map center</strong> latitude (-90 to 90), e.g. 49.8587840.', 'immonex-kickstart' ),
+					'args'    => [
+						'description' => __( 'Initial <strong>map center</strong> latitude (<code>-90</code> to <code>90</code>), e.g. <code>49.8587840</code>', 'immonex-kickstart' ),
 						'class'       => 'medium-text',
 						'min'         => -90.0,
 						'max'         => 90.0,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_map_lng',
 					'type'    => 'text',
 					'label'   => __( 'Default Longitude', 'immonex-kickstart' ),
 					'section' => 'property_list_maps',
-					'args'    => array(
-						'description' => __( 'Initial <strong>map center</strong> longitude (-180 to 180), e.g. 6.7854410.', 'immonex-kickstart' ),
+					'args'    => [
+						'description' => __( 'Initial <strong>map center</strong> longitude (<code>-180</code> to <code>180</code>), e.g. <code>6.7854410</code>', 'immonex-kickstart' ),
 						'class'       => 'medium-text',
 						'min'         => -180.0,
 						'max'         => 180.0,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_map_zoom',
 					'type'    => 'number',
 					'label'   => __( 'Default Zoom Level', 'immonex-kickstart' ),
 					'section' => 'property_list_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
-							'%1$s %2$s %3$s',
+							'<code>%1$s</code> %2$s <code>%3$s</code>',
 							Property_Map::LIST_MAP_ZOOM[0],
 							__( 'to', 'immonex-kickstart' ),
 							Property_Map::LIST_MAP_ZOOM[1]
@@ -2169,254 +2199,310 @@ in the related input fields:<br><br>
 						'class'       => 'small-text',
 						'min'         => Property_Map::LIST_MAP_ZOOM[0],
 						'max'         => Property_Map::LIST_MAP_ZOOM[1],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_list_map_auto_fit',
 					'type'    => 'checkbox',
 					'label'   => __( 'Auto-Fit Map Bounds', 'immonex-kickstart' ),
 					'section' => 'property_list_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Automatically set map bounds and zoom level to include all property location markers.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
+					'name'    => 'title_map_clustering',
+					'type'    => 'subsection_header',
+					'section' => 'property_list_maps',
+					'args'    => [
+						'title' => __( 'Clustering', 'immonex-kickstart' ),
+					],
+				],
+				[
+					'name'    => 'property_list_map_enable_clustering',
+					'type'    => 'checkbox',
+					'label'   => __( 'Enable Clustering', 'immonex-kickstart' ),
+					'section' => 'property_list_maps',
+					'args'    => [
+						'description' => __( 'Group map markers based on the current zoom level if the distance between them is less than or equal to the pixel value specified below.', 'immonex-kickstart' ),
+					],
+				],
+				[
+					'name'    => 'property_list_map_cluster_distance',
+					'type'    => 'number',
+					'label'   => __( 'Cluster Distance', 'immonex-kickstart' ),
+					'section' => 'property_list_maps',
+					'args'    => [
+						'description'  => wp_sprintf(
+							/* translators: %1$s / %3$s / %4$s  = min/max/default values, %2$s = "to" */
+							__( 'Distance in pixels within markers will be clustered together (<code>%1$s</code> %2$s <code>%3$s</code>, default: <code>%4$s</code>)', 'immonex-kickstart' ),
+							Property_Map::LIST_MAP_CLUSTER_DISTANCE[0],
+							__( 'to', 'immonex-kickstart' ),
+							Property_Map::LIST_MAP_CLUSTER_DISTANCE[1],
+							Property_Map::LIST_MAP_CLUSTER_DISTANCE[2]
+						),
+						'class'        => 'small-text',
+						'field_suffix' => 'px',
+						'min'          => Property_Map::LIST_MAP_CLUSTER_DISTANCE[0],
+						'max'          => Property_Map::LIST_MAP_CLUSTER_DISTANCE[1],
+					],
+				],
+				[
+					'name'    => 'property_list_map_cluster_min_distance',
+					'type'    => 'number',
+					'label'   => __( 'Cluster Minimum Distance', 'immonex-kickstart' ),
+					'section' => 'property_list_maps',
+					'args'    => [
+						'description'  => wp_sprintf(
+							/* translators: %1$s / %3$s = min/max values, %2$s = "to" */
+							__( 'Minimum distance between clusters to avoid overlapping marker icons (<code>%1$s</code> %2$s <code>%3$s</code>, default: <code>%1$s</code>)', 'immonex-kickstart' ),
+							0,
+							__( 'to', 'immonex-kickstart' ),
+							Property_Map::LIST_MAP_CLUSTER_DISTANCE[1],
+						),
+						'class'        => 'small-text',
+						'field_suffix' => 'px',
+						'min'          => 0,
+						'max'          => Property_Map::LIST_MAP_CLUSTER_DISTANCE[1],
+					],
+				],
+				[
 					'name'    => 'property_details_page_id',
 					'type'    => 'select',
 					'label'   => __( 'Property Details Page', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Use the specified page as base for displaying the property details (instead of the default template).', 'immonex-kickstart' ),
 						'options'     => $pages_details,
 						'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=immobilien-detailseite',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'post_nav',
 					'type'    => 'select',
 					'label'   => __( 'Previous/Next Navigation', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
 							/* translators: %s = documentation URL */
 							__( 'The previous/next navigation is available in the <a href="%s" target="_blank">footer section</a> by default if the property is part of a selection based on certain search criteria. Alternatively, it can be generally enabled (optionally including first/last property links) or disabled (overview link only).', 'immonex-kickstart' ),
 							'https://docs.immonex.de/kickstart/#/komponenten/detailansicht?id=footer'
 						),
-						'options'     => array(
+						'options'     => [
 							'never'                     => __( 'never', 'immonex-kickstart' ),
 							'selection'                 => __( 'in search results', 'immonex-kickstart' ),
 							'selection_incl_first_last' => __( 'in search results', 'immonex-kickstart' ) . ' (' . __( 'incl. first/last property', 'immonex-kickstart' ) . ')',
 							'always'                    => __( 'always', 'immonex-kickstart' ),
 							'always_incl_first_last'    => __( 'always', 'immonex-kickstart' ) . ' (' . __( 'incl. first/last property', 'immonex-kickstart' ) . ')',
-						),
+						],
 						'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=vorzur%c3%bcck-navigation',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'apply_wpautop_details_page',
 					'type'    => 'checkbox',
 					'label'   => __( 'Apply wpautop', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Activate to add new lines and paragraphs in description texts on detail pages automatically (<em>wpautop</em>).', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'details_link_conversion',
 					'type'    => 'select',
 					'label'   => __( 'Link Conversion', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Convert URLs and/or email addresses in description texts into links.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							''           => __( 'none', 'immonex-kickstart' ),
 							'full'       => __( 'yes, including email addresses and video URLs', 'immonex-kickstart' ),
 							'incl_email' => __( 'yes, including email adresses', 'immonex-kickstart' ),
 							'incl_video' => __( 'yes, including video URLs', 'immonex-kickstart' ),
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'show_seller_commission',
 					'type'    => 'checkbox',
 					'label'   => __( 'Show Seller/Internal Commission', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Seller commission (inner commission) display in property detail pages is disabled by default, but can be enabled using this option if required.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'disable_detail_view_states',
 					'type'    => 'checkbox_group',
 					'label'   => __( 'Disable Detail View for…', 'immonex-kickstart' ),
 					'section' => 'property_details_general',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Detail pages and related links in list views will be disabled for properties with the selected states.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							'is_sold'      => __( 'sold/rented properties', 'immonex-kickstart' ),
 							'is_reserved'  => __( 'reserved properties', 'immonex-kickstart' ),
 							'is_reference' => __( 'reference properties', 'immonex-kickstart' ),
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'enable_gallery_image_links',
 					'type'    => 'checkbox',
 					'label'   => __( 'Image Links', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable full size/lightbox link for the currently displayed image (see the Lightbox section below).', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'enable_gallery_lazy_loading',
 					'type'    => 'checkbox',
 					'label'   => __( 'Lazy Loading', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Enable <em>lazy loading</em> for the images in the slider.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'gallery_image_slider_bg_color',
 					'type'    => 'colorpicker',
 					'label'   => __( 'Image Slider Background Color', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'gallery_image_slider_min_height',
 					'type'    => 'number',
 					'label'   => __( 'Image Slider Minimum Height', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
-						'description'  => __( 'Minimum height of the <strong>container element</strong> that holds the image slider of the gallery (in pixels).', 'immonex-kickstart' ),
+					'args'    => [
+						'description'  => __( 'Minimum height of the <strong>container element</strong> that holds the image slider of the gallery (in pixels)', 'immonex-kickstart' ),
 						'class'        => 'small-text',
 						'min'          => 0,
 						'max'          => 800,
 						'field_suffix' => 'px',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'gallery_image_max_height',
 					'type'    => 'number',
 					'label'   => __( 'Maximum Image Height', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
-						'description'  => __( 'Maximum <strong>display height</strong> of the slider images (can be overwritten with the constant <code>INX_SKIN_MAX_IMAGE_HEIGHT</code>).', 'immonex-kickstart' ),
+					'args'    => [
+						'description'  => __( 'Maximum <strong>display height</strong> of the slider images (can be overwritten with the constant <code>INX_SKIN_MAX_IMAGE_HEIGHT</code>)', 'immonex-kickstart' ),
 						'class'        => 'small-text',
 						'min'          => 600,
 						'max'          => 3200,
 						'field_suffix' => 'px',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'title_lightbox',
 					'type'    => 'subsection_header',
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'title'       => 'Lightbox',
 						'description' => __( 'The Kickstart lightbox (images only) is <strong>disabled by default</strong> to avoid conflicts with the corresponding theme functionality. Select an animation type to enable it.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'lightbox_animation',
 					'type'    => 'select',
 					'label'   => __( 'Animation', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
-						'options' => array(
+					'args'    => [
+						'options' => [
 							''      => __( 'none (use theme lightbox)', 'immonex-kickstart' ),
 							'slide' => 'Slide',
 							'fade'  => 'Fade',
 							'scale' => 'Scale',
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'lightbox_nav',
 					'type'    => 'select',
 					'label'   => __( 'Navigation', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
-						'options' => array(
+					'args'    => [
+						'options' => [
 							''         => __( 'Previous/Next Icons', 'immonex-kickstart' ),
 							'thumbnav' => 'Thumbnails',
 							'dotnav'   => __( 'Dots', 'immonex-kickstart' ),
 							'false'    => __( 'none', 'immonex-kickstart' ),
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'enable_lightbox_counter',
 					'type'    => 'checkbox',
 					'label'   => __( 'Counter', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Display a counter with the current and the total number of images.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'enable_lightbox_caption',
 					'type'    => 'checkbox',
 					'label'   => __( 'Image Captions', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'title_kbe',
 					'type'    => 'subsection_header',
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'title'       => __( 'Ken Burns Effect', 'immonex-kickstart' ) . ' (KBE)',
 						'description' => wp_sprintf(
 							/* translators: %1$s = Ken Burns Effect incl. Wikipedia link */
 							__( 'The %1$s is a panning and zooming animation from non-consecutive still images that comes from film and video production.', 'immonex-kickstart' ),
 							$this->string_utils->doc_link( __( 'https://en.wikipedia.org/wiki/Ken_Burns_effect', 'immonex-kickstart' ), __( 'Ken Burns Effect', 'immonex-kickstart' ) ),
 						),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'enable_ken_burns_effect',
 					'type'    => 'checkbox',
 					'label'   => __( 'Enable KBE', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(),
-				),
-				array(
+					'args'    => [],
+				],
+				[
 					'name'    => 'ken_burns_effect_display_mode',
 					'type'    => 'select',
 					'label'   => __( 'KBE Display Mode', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Covering the entire area of the container element usually looks better, but some images may be displayed "cropped" horizontally after the animation (depending on the different aspect ratios of the gallery images).', 'immonex-kickstart' ) .
 							' ' . __( 'In return, always displaying the images in full may result in empty areas at the top and/or bottom of the container element.', 'immonex-kickstart' ),
-						'options'     => array(
+						'options'     => [
 							'cover'       => __( 'cover the entire container element', 'immonex-kickstart' ),
 							'full_center' => __( 'show full images', 'immonex-kickstart' ) . ' (' . __( 'centered', 'immonex-kickstart' ) . ')',
 							'full_top'    => __( 'show full images', 'immonex-kickstart' ) . ' (' . __( 'top', 'immonex-kickstart' ) . ')',
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'ken_burns_effect_min_image_width',
 					'type'    => 'number',
 					'label'   => __( 'KBE Minimum Image Width', 'immonex-kickstart' ),
 					'section' => 'property_details_gallery',
-					'args'    => array(
+					'args'    => [
 						'description'  => __( 'Minimum width of images to be animated (can be overwritten with the constant <code>INX_SKIN_KEN_BURNS_MIN_IMAGE_WIDTH</code>).', 'immonex-kickstart' ),
 						'class'        => 'small-text',
 						'min'          => 600,
 						'max'          => 3200,
 						'field_suffix' => 'px',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_details_map_type',
 					'type'    => 'select',
 					'label'   => __( 'Map Type', 'immonex-kickstart' ),
 					'section' => 'property_detail_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Select the type of map to be displayed on property <strong>detail pages</strong> (none = disable map).', 'immonex-kickstart' ) . '<br>' .
 							wp_sprintf(
 								/* translators: %s = Tab/Section URL */
@@ -2425,16 +2511,16 @@ in the related input fields:<br><br>
 							),
 						'class'       => 'large-select',
 						'options'     => $this->property_details_map_types,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_details_map_zoom',
 					'type'    => 'number',
 					'label'   => __( 'Default Zoom Level', 'immonex-kickstart' ),
 					'section' => 'property_detail_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => wp_sprintf(
-							'%1$s %2$s %3$s',
+							'<code>%1$s</code> %2$s <code>%3$s</code>',
 							Property::LOCATION_MAP_ZOOM[0],
 							__( 'to', 'immonex-kickstart' ),
 							Property::LOCATION_MAP_ZOOM[1]
@@ -2442,69 +2528,69 @@ in the related input fields:<br><br>
 						'class'       => 'small-text',
 						'min'         => Property::LOCATION_MAP_ZOOM[0],
 						'max'         => Property::LOCATION_MAP_ZOOM[1],
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_details_map_infowindow_contents',
 					'type'    => 'text',
 					'label'   => __( 'Info Window Note', 'immonex-kickstart' ),
 					'section' => 'property_detail_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'If stated, this note gets displayed within a map info window above the property location marker.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_details_map_note_map_marker',
 					'type'    => 'text',
 					'label'   => __( 'Marker Map Note', 'immonex-kickstart' ),
 					'section' => 'property_detail_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'This note gets displayed below <strong>marker based</strong> maps.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_details_map_note_map_embed',
 					'type'    => 'text',
 					'label'   => __( 'Neighborhood Map Note', 'immonex-kickstart' ),
 					'section' => 'property_detail_maps',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'This note gets displayed below <strong>neighborhood based</strong> maps.', 'immonex-kickstart' ),
 						'class'       => 'large-text',
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_search_dynamic_update',
 					'type'    => 'checkbox',
 					'label'   => __( 'Dynamic Update', 'immonex-kickstart' ),
 					'section' => 'property_search',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'If activated, property lists and overview maps on the same page are dynamically updated when the search parameters change.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_search_no_results_text',
 					'type'    => 'wysiwyg',
 					'label'   => __( 'No Results Message', 'immonex-kickstart' ),
 					'section' => 'property_search',
-					'args'    => array(
+					'args'    => [
 						'description'     => __( 'This message is displayed when a property search returns no results.', 'immonex-kickstart' ),
 						'class'           => 'large-text',
-						'editor_settings' => array(
+						'editor_settings' => [
 							'default_editor' => 'tinymce',
 							'teeny'          => true,
-							'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+							'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 							'tinymce'        => true,
-						),
-					),
-				),
-				array(
+						],
+					],
+				],
+				[
 					'name'    => 'distance_search_autocomplete_type',
 					'type'    => 'select',
 					'label'   => __( 'Autocompletion', 'immonex-kickstart' ),
 					'section' => 'distance_search',
-					'args'    => array(
+					'args'    => [
 						'description' => __( 'Select the autocomplete solution to use for the distance search in property search forms (none = disable distance search).', 'immonex-kickstart' ) . '<br>' .
 							wp_sprintf(
 								/* translators: %s = Tab/Section URL */
@@ -2512,87 +2598,87 @@ in the related input fields:<br><br>
 								admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7' )
 							),
 						'options'     => $this->distance_search_autocomplete_types,
-					),
-				),
-				array(
+					],
+				],
+				[
 					'name'    => 'property_post_type_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Property', 'immonex-kickstart' ),
 					'section' => 'section_post_type_slugs',
-					'args'    => array(
-						'description' => __( 'This should be a single term in its plural form and in the site\'s <strong>main language</strong> (usually <strong>properties</strong>). If empty, <em>inx_property</em> will be used as base slug.', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( 'This should be a single term in its plural form and in the site\'s <strong>main language</strong> (usually <code>properties</code>). If empty, <code>inx_property</code> will be used as base slug.', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_location_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Locality', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/location</strong> by default, <em>inx_location</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/location</code> by default, <code>inx_location</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_type_of_use_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Type of Use', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/type-of-use</strong> by default, <em>inx_type_of_use</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/type-of-use</code> by default, <code>inx_type_of_use</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_property_type_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Property Type', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/type</strong> by default, <em>inx_property_type</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/type</code> by default, <code>inx_property_type</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_marketing_type_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Marketing Type', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/buy-rent</strong> by default, <em>inx_marketing_type</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/buy-rent</code> by default, <code>inx_marketing_type</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_feature_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Feature', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/feature</strong> by default, <em>inx_feature</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/feature</code> by default, <code>inx_feature</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_label_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Label', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/label</strong> by default, <em>inx_label</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-				array(
+					'args'    => [
+						'description' => __( '<code>properties/label</code> by default, <code>inx_label</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+				[
 					'name'    => 'tax_project_slug_rewrite',
 					'type'    => 'text',
 					'label'   => __( 'Project', 'immonex-kickstart' ),
 					'section' => 'taxonomy_slugs',
-					'args'    => array(
-						'description' => __( '<strong>properties/project</strong> by default, <em>inx_project</em> if empty', 'immonex-kickstart' ),
-					),
-				),
-			)
+					'args'    => [
+						'description' => __( '<code>properties/project</code> by default, <code>inx_project</code> if empty', 'immonex-kickstart' ),
+					],
+				],
+			]
 		);
 
 		foreach ( $fields as $field ) {
-			$args = array(
+			$args = [
 				'value' => isset( $this->plugin_options[ $field['name'] ] ) ? $this->plugin_options[ $field['name'] ] : '',
-			);
+			];
 			if ( isset( $field['args'] ) ) {
 				$args = array_merge( $args, $field['args'] );
 			}
@@ -2632,12 +2718,12 @@ in the related input fields:<br><br>
 	 *
 	 * @return mixed[] Possibly extended attribute array.
 	 */
-	public function apply_auto_rendering_atts( $atts = array() ) {
+	public function apply_auto_rendering_atts( $atts = [] ) {
 		if ( ! is_array( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
-		$auto_atts = apply_filters( 'inx_auto_applied_rendering_atts', array() );
+		$auto_atts = apply_filters( 'inx_auto_applied_rendering_atts', [] );
 
 		if ( ! empty( $auto_atts ) ) {
 			foreach ( $auto_atts as $var_name ) {

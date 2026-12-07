@@ -21,8 +21,8 @@ if ( $inx_skin_description ) :
 	$inx_skin_autop         = $template_data['apply_wpautop_details_page'] ? true : 'noautop';
 
 	if ( ! empty( $template_data['details_link_conversion'] ) ) {
-		$inx_skin_convert_email = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_email' ), true );
-		$inx_skin_convert_video = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_video' ), true );
+		$inx_skin_convert_email = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_email' ], true );
+		$inx_skin_convert_video = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_video' ], true );
 		$inx_skin_description   = $utils['string']->convert_urls( $inx_skin_description, $inx_skin_convert_email, $inx_skin_convert_video );
 	}
 	?>

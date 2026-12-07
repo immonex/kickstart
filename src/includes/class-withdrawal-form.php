@@ -64,12 +64,12 @@ class Withdrawal_Form {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		if ( ! $template ) {
 			$template = 'withdrawal-form';
 		}
 
-		$core_options = apply_filters( 'inx_options', array(), 'core' );
+		$core_options = apply_filters( 'inx_options', [], 'core' );
 		$fields       = $this->get_fields( false );
 
 		if ( empty( $atts['introtext'] ) ) {
@@ -83,7 +83,7 @@ class Withdrawal_Form {
 		$template_data = array_merge(
 			$this->config,
 			$atts,
-			array(
+			[
 				'instance'             => $this,
 				'fields'               => $fields,
 				'honeypot_field_name'  => self::HONEYPOT_FIELD_NAME,
@@ -92,7 +92,7 @@ class Withdrawal_Form {
 				'obfuscated_timestamp' => $this->obfuscated_timestamp,
 				'turnstile_sitekey'    => ! empty( $core_options['turnstile_sitekey'] ) ? $core_options['turnstile_sitekey'] : '',
 				'is_preview'           => ! empty( $atts['is_preview'] ),
-			)
+			]
 		);
 
 		$template_content = $this->utils['template']->render_php_template(
@@ -114,7 +114,7 @@ class Withdrawal_Form {
 	 * @return mixed[] Send Result (status, user message).
 	 */
 	public function send( $form_data ) {
-		$core_options = apply_filters( 'inx_options', array(), 'core' );
+		$core_options = apply_filters( 'inx_options', [], 'core' );
 
 		if ( ! empty( $form_data['autofilled'] ) ) {
 			foreach ( $form_data['autofilled'] as $field_name ) {
@@ -141,19 +141,19 @@ class Withdrawal_Form {
 				$ts_verify = Turnstile::verify( $token );
 
 				if ( ! $ts_verify ) {
-					return array(
+					return [
 						'valid'        => false,
 						'message'      => __( 'Your submission could not be verified.', 'immonex-kickstart' ),
-						'field_errors' => array(),
-					);
+						'field_errors' => [],
+					];
 				}
 			} else {
-				return array(
+				return [
 					'valid'        => false,
 					'spam_check'   => true,
 					'message'      => __( 'Please confirm the anti-spam check above and then click "Confirm Withdrawal" again.', 'immonex-kickstart' ),
-					'field_errors' => array(),
-				);
+					'field_errors' => [],
+				];
 			}
 		}
 
@@ -183,34 +183,34 @@ class Withdrawal_Form {
 			)
 		) {
 			// Don't submit data if honeypot fields are filled.
-			return array(
+			return [
 				'valid'        => false,
 				'message'      => __( 'A problem occured while processing your inquiry data. Please try again later!', 'immonex-kickstart' ),
-				'field_errors' => array(),
-			);
+				'field_errors' => [],
+			];
 		}
 
 		if ( $this->config['spam_prot_time_threshold'] && ! $this->timestamp_check( $form_data ) ) {
 			// Don't submit data if the timestamp check threshold has not been exceeded yet.
-			return array(
+			return [
 				'valid'        => false,
 				'message'      => __( 'Uh-oh! A problem occured while processing your inquiry data. Please try again later!', 'immonex-kickstart' ),
-				'field_errors' => array(),
-			);
+				'field_errors' => [],
+			];
 		}
 
 		$site_title         = get_bloginfo( 'name' );
 		$site_title_limited = $this->utils['string']->get_excerpt( $site_title, 20, '…' );
 		$fields             = $this->get_fields();
-		$template_data      = array(
+		$template_data      = [
 			'site_title'         => $site_title,
 			'site_title_limited' => $site_title_limited,
-			'form_data'          => array(),
+			'form_data'          => [],
 			'company_name'       => ! empty( $this->config['company_name'] ) ? $this->config['company_name'] : $site_title,
 			'company_address'    => $this->config['company_address'],
 			'default_signature'  => $this->get_default_signature(),
 			'mail_as_html'       => $this->config['default_mail_as_html'],
-		);
+		];
 
 		$form_data['name'] = ! empty( $form_data['first_name'] ) ? $form_data['first_name'] : '';
 		if ( ! empty( $form_data['last_name'] ) ) {
@@ -227,9 +227,9 @@ class Withdrawal_Form {
 			}
 		}
 
-		$template_data['form_data']['name'] = array(
+		$template_data['form_data']['name'] = [
 			'value' => $form_data['name'],
-		);
+		];
 
 		$template_data = apply_filters( 'inxkick_withdrawal_mail_template_data', $template_data );
 
@@ -259,7 +259,7 @@ class Withdrawal_Form {
 			$subject = $default_subject;
 		}
 
-		$headers = array( "From: {$sender}" );
+		$headers = [ "From: {$sender}" ];
 
 		if ( $form_data['name'] ) {
 			$receipt_conf_recipient = wp_sprintf(
@@ -278,12 +278,12 @@ class Withdrawal_Form {
 			$this->config['default_mail_admin_recipients']
 		);
 		if ( empty( $recipients ) ) {
-			$recipients = array( get_option( 'admin_email' ) );
+			$recipients = [ get_option( 'admin_email' ) ];
 		}
 
 		$recipients  = apply_filters( 'inxkick_withdrawal_mail_recipients', $recipients, 'admin_notification' );
 		$headers     = apply_filters( 'inxkick_withdrawal_mail_headers', $headers, 'admin_notification' );
-		$attachments = apply_filters( 'inxkick_withdrawal_mail_attachments', array(), 'admin_notification' );
+		$attachments = apply_filters( 'inxkick_withdrawal_mail_attachments', [], 'admin_notification' );
 
 		$this->add_prerendered_data( $template_data );
 
@@ -297,7 +297,7 @@ class Withdrawal_Form {
 			$twig_template .= '{{ form_data }}';
 		}
 
-		$body = array(
+		$body = [
 			'txt'  => $this->utils['template']->render_twig_template_string(
 				$twig_template,
 				$template_data['prerendered']
@@ -306,22 +306,26 @@ class Withdrawal_Form {
 				$twig_template,
 				$template_data['prerendered_html']
 			),
-		);
+		];
 
-		// Strip tags and slashes and apply wpautop to textarea form inputs.
+		// Strip tags and slashes and add HTML line breaks to textarea form inputs.
 		$body['html'] = preg_replace_callback(
 			'/(?<=\<span).*?(?=\<\/span\>)/s',
 			function ( $matches ) {
 				$span_attrs    = substr( $matches[0], 0, strpos( $matches[0], '>' ) + 1 );
 				$inner_content = substr( $matches[0], strlen( $span_attrs ) );
-				return $span_attrs . nl2br( wp_strip_all_tags( $inner_content ) );
+
+				return $span_attrs . str_replace( PHP_EOL, '[BR]', wp_strip_all_tags( $inner_content ) );
 			},
-			wpautop( stripslashes( $body['html'] ) )
+			stripslashes( $body['html'] )
 		);
+
+		$body['html'] = wpautop( $body['html'] );
+		$body['html'] = str_replace( '[BR]', '<br>' . PHP_EOL, $body['html'] );
 
 		$html_frame_template_data = apply_filters(
 			'inxkick_withdrawal_mail_html_frame_params',
-			array(),
+			[],
 			'admin_notification'
 		);
 
@@ -363,15 +367,15 @@ class Withdrawal_Form {
 	 * @return mixed[] User form data.
 	 */
 	public function get_user_form_data() {
-		$form_data = array();
+		$form_data = [];
 		$fields    = $this->get_fields();
 
-		foreach ( array( self::HONEYPOT_FIELD_NAME, self::HONEYPOT_FIELD_NAME2, self::TS_CHECK_FIELD_NAME ) as $hp_field_name ) {
+		foreach ( [ self::HONEYPOT_FIELD_NAME, self::HONEYPOT_FIELD_NAME2, self::TS_CHECK_FIELD_NAME ] as $hp_field_name ) {
 			// Add a honeypot/spam check field if missing.
 			if ( ! isset( $fields[ $hp_field_name ] ) ) {
-				$fields[ $hp_field_name ] = array(
+				$fields[ $hp_field_name ] = [
 					'is_honeypot' => true,
-				);
+				];
 			}
 		}
 
@@ -446,76 +450,76 @@ class Withdrawal_Form {
 	 * @return mixed[] Full field data or names only.
 	 */
 	public function get_fields( $keys_only = false ) {
-		$org_fields = array(
-			'salutation'       => array(
+		$org_fields = [
+			'salutation'       => [
 				'type'        => 'radio',
 				'required'    => false,
 				'caption'     => __( 'Salutation', 'immonex-kickstart' ),
-				'options'     => array(
+				'options'     => [
 					''                               => __( 'not specified', 'immonex-kickstart' ),
 					__( 'Ms.', 'immonex-kickstart' ) => __( 'Ms.', 'immonex-kickstart' ),
 					__( 'Mr.', 'immonex-kickstart' ) => __( 'Mr.', 'immonex-kickstart' ),
-				),
+				],
 				'layout_type' => 'full',
 				'order'       => 10,
-			),
-			'first_name'       => array(
+			],
+			'first_name'       => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'First Name', 'immonex-kickstart' ),
 				'placeholder' => __( 'First Name', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 20,
-			),
-			'last_name'        => array(
+			],
+			'last_name'        => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'Last Name', 'immonex-kickstart' ),
 				'placeholder' => __( 'Last Name', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 30,
-			),
-			'street'           => array(
+			],
+			'street'           => [
 				'type'        => 'text',
 				'required'    => false,
 				'caption'     => __( 'Street', 'immonex-kickstart' ),
 				'placeholder' => __( 'Street', 'immonex-kickstart' ),
 				'layout_type' => 'full',
 				'order'       => 40,
-			),
-			'postal_code'      => array(
+			],
+			'postal_code'      => [
 				'type'        => 'text',
 				'required'    => false,
 				'caption'     => __( 'Postal Code', 'immonex-kickstart' ),
 				'placeholder' => __( 'Postal Code', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 50,
-			),
-			'city'             => array(
+			],
+			'city'             => [
 				'type'        => 'text',
 				'required'    => false,
 				'caption'     => __( 'City', 'immonex-kickstart' ),
 				'placeholder' => __( 'City', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 60,
-			),
-			'phone'            => array(
+			],
+			'phone'            => [
 				'type'        => 'text',
 				'required'    => false,
 				'caption'     => __( 'Phone', 'immonex-kickstart' ),
 				'placeholder' => __( 'Phone', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 70,
-			),
-			'email'            => array(
+			],
+			'email'            => [
 				'type'        => 'email',
 				'required'    => true,
 				'caption'     => __( 'Email Address', 'immonex-kickstart' ),
 				'placeholder' => __( 'Email Address', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 80,
-			),
-			'reference_number' => array(
+			],
+			'reference_number' => [
 				'type'         => 'text',
 				'required'     => false,
 				'caption'      => __( 'Contract, Customer or Property Number', 'immonex-kickstart' ),
@@ -523,16 +527,16 @@ class Withdrawal_Form {
 				'placeholder'  => __( 'Contract, Customer or Property Number', 'immonex-kickstart' ),
 				'layout_type'  => 'half',
 				'order'        => 90,
-			),
-			'contract_date'    => array(
+			],
+			'contract_date'    => [
 				'type'        => 'date',
 				'required'    => false,
 				'caption'     => __( 'Date of contract conclusion', 'immonex-kickstart' ),
 				'placeholder' => __( 'Date of contract conclusion', 'immonex-kickstart' ),
 				'layout_type' => 'half',
 				'order'       => 100,
-			),
-			'message'          => array(
+			],
+			'message'          => [
 				'type'        => 'textarea',
 				'required'    => false,
 				'caption'     => __( 'Additional Details', 'immonex-kickstart' ),
@@ -540,8 +544,8 @@ class Withdrawal_Form {
 					' (' . __( 'optional – e.g., services included in the contract to be withdrawn', 'immonex-kickstart' ) . ')',
 				'layout_type' => 'full',
 				'order'       => 110,
-			),
-		);
+			],
+		];
 
 		$fields = apply_filters( 'inxkick_withdrawal_form_fields', $org_fields, $keys_only );
 
@@ -549,11 +553,11 @@ class Withdrawal_Form {
 			$fields = $org_fields;
 		}
 
-		$fields['time_of_receipt'] = array(
+		$fields['time_of_receipt'] = [
 			'type'    => 'date_time',
 			'caption' => __( 'Time of Receipt', 'immonex-kickstart' ),
 			'order'   => 200,
-		);
+		];
 
 		uasort(
 			$fields,
@@ -610,7 +614,7 @@ class Withdrawal_Form {
 
 		$headers = apply_filters(
 			'inxkick_withdrawal_mail_headers',
-			array( "From: {$sender}" ),
+			[ "From: {$sender}" ],
 			'receipt_confirmation'
 		);
 
@@ -618,7 +622,7 @@ class Withdrawal_Form {
 			// Render Twig-based template (plugin options).
 			$twig_template = $this->config['withdrawal_rcpt_conf_template'];
 
-			$body = array(
+			$body = [
 				'txt'  => $this->utils['template']->render_twig_template_string(
 					$twig_template,
 					$template_data['prerendered']
@@ -627,7 +631,7 @@ class Withdrawal_Form {
 					$twig_template,
 					$template_data['prerendered_html']
 				),
-			);
+			];
 		} else {
 			$twig_template = __( 'Your withdrawal has been received.', 'immonex-kickstart' );
 		}
@@ -654,21 +658,21 @@ class Withdrawal_Form {
 
 		$attachments              = apply_filters(
 			'inxkick_withdrawal_mail_attachments',
-			array(),
+			[],
 			'receipt_confirmation'
 		);
 		$html_frame_template_data = apply_filters(
 			'inxkick_withdrawal_mail_html_frame_params',
-			array(
+			[
 				'logo'          => $this->config['default_mail_logo_id'] ?
 					wp_get_attachment_url( $this->config['default_mail_logo_id'] ) : '',
 				'logo_link_url' => $this->config['default_mail_logo_id'] ?
 					home_url() : '',
 				'footer_text'   => $signature,
-				'layout'        => array(
+				'layout'        => [
 					'logo_position' => $this->config['default_mail_logo_position'],
-				),
-			),
+				],
+			],
 			'receipt_confirmation'
 		);
 
@@ -697,11 +701,11 @@ class Withdrawal_Form {
 	 */
 	private function validate( $form_data ) {
 		$fields = $this->get_fields();
-		$result = array(
+		$result = [
 			'valid'        => true,
 			'message'      => $this->config['withdrawal_form_submission_conf_msg'],
-			'field_errors' => array(),
-		);
+			'field_errors' => [],
+		];
 
 		if ( count( $fields ) > 0 ) {
 			foreach ( $fields as $field_name => $field ) {
@@ -788,7 +792,7 @@ class Withdrawal_Form {
 	 * @param mixed $template_data Template source data.
 	 */
 	private function add_prerendered_data( &$template_data ) {
-		$data = array(
+		$data = [
 			'site_title'         => $template_data['site_title'],
 			'site_title_limited' => $template_data['site_title_limited'],
 			'site_url'           => home_url(),
@@ -798,9 +802,9 @@ class Withdrawal_Form {
 			'company_address'    => $template_data['company_address'],
 			'default_signature'  => $template_data['default_signature'],
 			'mail_as_html'       => $template_data['mail_as_html'],
-		);
+		];
 
-		$data_html = array( 'merged_form_data' => '' );
+		$data_html = [ 'merged_form_data' => '' ];
 
 		if ( ! empty( $template_data['form_data'] ) ) {
 			$max_caption_length = $this->get_max_field_caption_length( $template_data['form_data'] );
@@ -833,7 +837,7 @@ class Withdrawal_Form {
 					);
 					$rendered_field_html .= wp_sprintf(
 						'<span style="display:block; width:100%%; box-sizing:border-box; padding:16px; background:rgba(0, 0, 0, .10)">%s</span>',
-						preg_replace( '/[' . PHP_EOL . ']{2,}/', PHP_EOL, $field['value'] )
+						preg_replace( '/[' . PHP_EOL . ']{3,}/', PHP_EOL . PHP_EOL, $field['value'] )
 					);
 				} else {
 					if ( $caption ) {
@@ -921,11 +925,11 @@ class Withdrawal_Form {
 	} // get_max_field_caption_length
 
 	/**
-	 * Assemble the form's privacy consent note.
+	 * Assemble the form's privacy notice.
 	 *
 	 * @since 1.17.0
 	 *
-	 * @return string Form consent text.
+	 * @return string Form privacy note.
 	 */
 	private function get_consent_text() {
 		$core_options = apply_filters( 'inx_options', [], 'core' );
@@ -955,7 +959,7 @@ class Withdrawal_Form {
 			Turnstile::add_consent_note( $privacy_text );
 		}
 
-		return $privacy_text;
+		return apply_filters( 'inx_the_content', $privacy_text );
 	} // get_consent_text
 
 	/**
@@ -966,13 +970,13 @@ class Withdrawal_Form {
 	 * @return string Signature HTML.
 	 */
 	private function get_default_signature() {
-		$sig = array(
+		$sig = [
 			wp_sprintf(
 				'<a href="%1$s">%2$s</a>',
 				home_url(),
 				get_bloginfo( 'name' ),
 			),
-		);
+		];
 
 		$company = ! empty( $this->config['company_name'] ) && false === strpos( $sig[0], $this->config['company_name'] ) ?
 			"<strong>{$this->config['company_name']}</strong>" : '';

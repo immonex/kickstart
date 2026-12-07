@@ -21,10 +21,8 @@ import Toggle from './components/Toggle.vue'
 
 const $ = jQuery
 const searchFormElementIDs = []
-
-let searchStateInitialized = false
-let currentSearchRequestParamsStrings = []
-let debouncedInvokeComponentUpdates
+const formSearchStateInitialized = []
+const currentSearchRequestParamsStrings = []
 
 function resetSearchForm(event = null) {
 	if (!event && searchFormElementIDs.length === 0) return;
@@ -77,7 +75,7 @@ function resetSearchForm(event = null) {
 
 	$(searchFormID + ' .inx-form-element--radio input[type="radio"]').first().checked = true
 
-	updateSearchState(true)
+	updateSearchState(event)
 
 	return false
 } // resetSearchForm
@@ -106,14 +104,16 @@ function updateSearchState(event = null) {
 
 	const currentURL = new URL(window.location.href)
 	const currentParams = currentURL.searchParams
-	const resetClicked = true === event
+	const resetClicked = event && typeof event === 'object' && (event.currentTarget.classList.contains('inx-form-reset'))
+	const sortOrderChanged = event && event.currentTarget?.name === 'inx-sort'
+
 	let URLupdated = false
 
 	if (!isDistanceSearch && currentParams.has('inx-sort', 'distance')) {
 		removeSortParam = true
 	}
 
-	const searchFormIDs = event && typeof event === 'object' ?
+	const searchFormIDs = !resetClicked && !sortOrderChanged && event && typeof event === 'object' ?
 		[$(event.target).closest('form').attr('id')] :
 		searchFormElementIDs
 
@@ -240,11 +240,13 @@ function updateSearchState(event = null) {
 			} )
 		}
 
-		if (URLupdated || !resetClicked) {
+		if (URLupdated || !resetClicked || document.querySelectorAll('.inx-property-search').length > 1) {
 			history.pushState(null, '', currentURL.href)
 
 			if (!skipComponentUpdate) {
-				debouncedInvokeComponentUpdates(searchFormID, searchForm, formIndex)
+				debounce(function() {
+					invokeComponentUpdates(searchFormID, searchForm, formIndex)
+				}, 1000)()
 			}
 		}
 	})
@@ -339,8 +341,8 @@ function invokeComponentUpdates(searchFormID, searchForm, formIndex) {
 			}
 		}
 
-		if (initiallyFilledFormFields.length) {
-			searchStateInitialized = true
+		if (initiallyFilledFormFields.length && !formSearchStateInitialized.includes(searchFormID)) {
+			formSearchStateInitialized.push(searchFormID)
 		}
 	}
 
@@ -349,12 +351,12 @@ function invokeComponentUpdates(searchFormID, searchForm, formIndex) {
 		paramsString: requestParamsString,
 		specialParams: specialParams,
 		formIndex: formIndex,
-		searchStateInitialized: searchStateInitialized
+		searchStateInitialized: formSearchStateInitialized.includes(searchFormID)
 	}
 
 	searchForm.closest('.inx-property-search').trigger('search:change', changeParams)
 
-	searchStateInitialized = true
+	if (!formSearchStateInitialized.includes(searchFormID)) formSearchStateInitialized.push(searchFormID)
 } // invokeComponentUpdates
 
 function updateNumberOfMatches(event, changeParams) {
@@ -389,11 +391,11 @@ function updateNumberOfMatches(event, changeParams) {
 
 function updateFiltersSortRequestParams(event, requestParams) {
 	function maybeSwitchSortOption(jqEl, currentSortParam) {
+		if (jqEl.length === 0) return
+
 		const el = jqEl[0]
 		const filterSelect = $(event.target).next('.inx-property-filters').find("select[name='inx-sort'")
 		const filterSelectEl = filterSelect.length ? filterSelect[0] : false
-
-		if (jqEl.length === 0) return
 
 		if (isDistanceSearch && $(el).find("option[value='distance']").length === 0) {
 			el.options.add(new Option(inx_state.search.distance_sort_term, 'distance'), 0)
@@ -518,7 +520,7 @@ function changeSortOrder(event) {
 		})
 
 		// Dynamic updates via search form instead of page reload.
-		updateSearchState(true)
+		updateSearchState(event)
 	} else {
 		filterSortForm.submit()
 	}
@@ -559,7 +561,7 @@ function initDatePickerFields() {
 	$('.inx-search-input--type--date').flatpickr(flatpickrOptions)
 } // initDatePickerFields
 
-function initSearchFormInstances(debounceDelay) {
+function initSearchFormInstances() {
 	inx_state.vue_instances.property_search_forms = []
 
 	$('.inx-property-search').each((index, searchForm) => {
@@ -627,14 +629,12 @@ async function init() {
 		debounceDelay = inx_state.search?.form_debounce_delay || debounceDelay
 	}
 
-	debouncedInvokeComponentUpdates = debounce(invokeComponentUpdates, debounceDelay)
-
-	initSearchFormInstances(debounceDelay)
+	initSearchFormInstances()
 	initDatePickerFields()
 	$(".inx-property-filters select[name='inx-sort']").on('change', changeSortOrder)
 
-	$('.inx-property-search.inx-dynamic-update').on('search:change', debounce(updateFiltersSortRequestParams, 100))
-	$('.inx-property-search').on('search:change', debounce(updateNumberOfMatches, debounceDelay))
+	$('.inx-property-search.inx-dynamic-update').each(function() { $(this).on('search:change', debounce(updateFiltersSortRequestParams, 100)) })
+	$('.inx-property-search').each(function() { $(this).on('search:change', debounce(updateNumberOfMatches, debounceDelay)) })
 
 	$("form[id^='inx-property-search-main-form']").each((index, searchForm) => {
 		if (
@@ -652,7 +652,7 @@ async function init() {
 		}
 	})
 
-	window.setTimeout(() => { if (!searchStateInitialized) updateSearchState() }, debounceDelay)
+	window.setTimeout(updateSearchState, debounceDelay)
 } // init
 
 export { init }

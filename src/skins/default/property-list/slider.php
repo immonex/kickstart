@@ -12,18 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $immonex_kickstart;
 
-$inx_skin_list_item_atts = array(
+$inx_skin_list_item_atts = [
 	'cid'             => ! empty( $template_data['cid'] ) ? $template_data['cid'] : 'inx-property-list',
 	'render_count'    => ! empty( $template_data['render_count'] ) ? $template_data['render_count'] : 0,
 	'disable_links'   => ! empty( $template_data['disable_links'] ) ? $template_data['disable_links'] : '',
-	'list_query_atts' => ! empty( $template_data['list_query_atts'] ) ? $template_data['list_query_atts'] : array(),
-);
+	'list_query_atts' => ! empty( $template_data['list_query_atts'] ) ? $template_data['list_query_atts'] : [],
+];
 
-$inx_skin_container_classes = array(
+$inx_skin_container_classes = [
 	'inx-container',
 	'inx-property-list',
 	'inx-property-list--is-slider',
-);
+];
 if ( ! have_posts() ) {
 	$inx_skin_container_classes[] = 'inx-property-list--is-empty';
 }

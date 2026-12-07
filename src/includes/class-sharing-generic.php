@@ -24,7 +24,7 @@ class Sharing_Generic extends Sharing {
 		parent::__construct( $bootstrap_data, $utils );
 
 		add_filter( 'inx_enable_doc_head_buffering', '__return_true' );
-		add_filter( 'inx_doc_head_contents', array( $this, 'maybe_extend_doc_head' ) );
+		add_filter( 'inx_doc_head_contents', [ $this, 'maybe_extend_doc_head' ] );
 	} // __construct
 
 	/**
@@ -40,13 +40,13 @@ class Sharing_Generic extends Sharing {
 	protected function get_type_head_tags( $type, $id_or_term ) {
 		$page_post_id = is_int( $id_or_term ) && ! empty( $id_or_term ) ? $id_or_term : false;
 
-		$all_tags = array(
-			array(
+		$all_tags = [
+			[
 				'name'    => 'description',
 				'content' => $this->get_description( $page_post_id ),
-				'scope'   => array( 'single' ),
-			),
-		);
+				'scope'   => [ 'single' ],
+			],
+		];
 
 		$tags = array_filter(
 			$all_tags,
@@ -56,12 +56,12 @@ class Sharing_Generic extends Sharing {
 			}
 		);
 
-		$context = array(
+		$context = [
 			'protocol_platform' => static::KEY,
 			'type'              => $type,
 			'id'                => $id_or_term,
 			'name_attr_key'     => static::NAME_ATTR_KEY,
-		);
+		];
 
 		// phpcs:ignore
 		return apply_filters( wp_sprintf( 'inx_sharing_%s_meta_tags', static::KEY ), $tags, $context );

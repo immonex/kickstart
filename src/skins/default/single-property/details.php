@@ -23,11 +23,11 @@ $inx_skin_autop = $template_data['apply_wpautop_details_page'] ? true : 'noautop
 
 $inx_skin_groups = ! empty( $template_data['groups'] ) ?
 	$utils['data']->convert_to_group_array( $template_data['groups'] ) :
-	array();
+	[];
 
 $inx_skin_details = ! empty( $inx_skin_groups ) ?
 	$utils['data']->get_group_items( $template_data['details'], $inx_skin_groups ) :
-	array();
+	[];
 
 $inx_skin_li_classes = isset( $template_data['class'] ) ?
 	$template_data['class'] :
@@ -59,12 +59,12 @@ if (
 	);
 }
 
-$inx_skin_bool_details = array();
+$inx_skin_bool_details = [];
 if ( ! empty( $inx_skin_details ) ) {
 	foreach ( $inx_skin_details as $inx_skin_i => $inx_skin_detail ) {
 		$inx_skin_detail_value = strtolower( $inx_skin_detail['value'] );
 
-		if ( in_array( $inx_skin_detail_value, array( 'yes', strtolower( __( 'yes', 'immonex-kickstart' ) ) ), true ) ) {
+		if ( in_array( $inx_skin_detail_value, [ 'yes', strtolower( __( 'yes', 'immonex-kickstart' ) ) ], true ) ) {
 			$inx_skin_bool_details[] = $inx_skin_detail;
 			unset( $inx_skin_details[ $inx_skin_i ] );
 		}
@@ -88,8 +88,8 @@ if ( $inx_skin_description_text || ! empty( $inx_skin_details ) || ! empty( $inx
 	<div class="inx-description-text uk-margin-bottom">
 		<?php
 		if ( ! empty( $template_data['details_link_conversion'] ) ) {
-			$inx_skin_convert_email    = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_email' ), true );
-			$inx_skin_convert_video    = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_video' ), true );
+			$inx_skin_convert_email    = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_email' ], true );
+			$inx_skin_convert_video    = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_video' ], true );
 			$inx_skin_description_text = $utils['string']->convert_urls( $inx_skin_description_text, $inx_skin_convert_email, $inx_skin_convert_video );
 		}
 

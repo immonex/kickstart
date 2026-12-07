@@ -42,7 +42,7 @@ if ( $inx_skin_include_elements || $inx_skin_exclude_elements ) {
 			}
 		}
 	}
-	$inx_skin_page_elements = array();
+	$inx_skin_page_elements = [];
 	$inx_skin_enable_tabs   = isset( $template_data['enable-tabs'] ) ? (bool) $template_data['enable-tabs'] : false;
 
 	if ( count( $inx_skin_element_keys ) > 0 ) {
@@ -58,9 +58,9 @@ if ( $inx_skin_include_elements || $inx_skin_exclude_elements ) {
 			) {
 				$inx_skin_page_elements[ $inx_skin_key ] = $inx_skin_available_elements[ $inx_skin_key ];
 			} elseif ( $inx_skin_template ) {
-				$inx_skin_page_elements[ basename( $inx_skin_key, '.php' ) ] = array(
+				$inx_skin_page_elements[ basename( $inx_skin_key, '.php' ) ] = [
 					'template' => basename( $inx_skin_key, '.php' ),
-				);
+				];
 			}
 		}
 	}

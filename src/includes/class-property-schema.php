@@ -147,7 +147,7 @@ class Property_Schema extends Base_Schema {
 		$is_accomodation       = ! in_array( 'Place', $property_schema_types, true );
 		$schema_type           = 'reference' === $scope ?
 			[ 'RealEstateListing', $property_schema_types[ count( $property_schema_types ) - 1 ] ] :
-			array_merge( [ 'RealEstateListing' ], $property_schema_types, [ 'Product' ] );
+			array_merge( [ 'RealEstateListing' ], $property_schema_types );
 
 		$entity = [
 			'@type' => $schema_type,
@@ -171,11 +171,6 @@ class Property_Schema extends Base_Schema {
 
 		$offers_scope   = 'extended' === $scope ? 'reference' : 'full';
 		$offers_element = $this->get_offers_element( $offers_scope );
-
-		if ( empty( $offers_element ) && in_array( 'Product', $entity['@type'], true ) ) {
-			unset( $entity['@type'][ array_search( 'Product', $entity['@type'], true ) ] );
-			$entity['@type'] = array_values( $entity['@type'] );
-		}
 
 		if ( $is_accomodation ) {
 			$bedrooms    = ! empty( $property_data['bedrooms']['value'] ) ? (int) $property_data['bedrooms']['value'] : 0;
@@ -474,7 +469,7 @@ class Property_Schema extends Base_Schema {
 	} // get_video_element
 
 	/**
-	 * Create and return an "offers" element to based on the current property data.
+	 * Create and return an "offers" element based on the current property data.
 	 *
 	 * @since 1.12.0-beta
 	 *

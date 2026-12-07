@@ -19,11 +19,11 @@ $inx_skin_features_description = $utils['data']->get_custom_field_by(
 
 $inx_skin_groups = isset( $template_data['groups'] ) && $template_data['groups'] ?
 	$utils['data']->convert_to_group_array( $template_data['groups'] ) :
-	array();
+	[];
 
 $inx_skin_details = ! empty( $inx_skin_groups ) > 0 ?
 	$utils['data']->get_group_items( $template_data['details'], $inx_skin_groups ) :
-	array();
+	[];
 
 $inx_skin_heading_level = isset( $template_data['heading_level'] ) ?
 	$template_data['heading_level'] :

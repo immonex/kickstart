@@ -43,7 +43,7 @@ class Query_Helper {
 	 */
 	public function merge_queries( $org_query, $add_query, $relation = 'AND' ) {
 		$relation = strtoupper( $relation );
-		if ( ! in_array( $relation, array( 'AND', 'OR' ), true ) ) {
+		if ( ! in_array( $relation, [ 'AND', 'OR' ], true ) ) {
 			$relation = 'AND';
 		}
 
@@ -51,13 +51,13 @@ class Query_Helper {
 			! is_array( $org_query )
 			|| ( 1 === count( $org_query ) && isset( $org_query['relation'] ) )
 		) {
-			$org_query = array();
+			$org_query = [];
 		}
 		if (
 			! is_array( $add_query )
 			|| ( 1 === count( $add_query ) && isset( $add_query['relation'] ) )
 		) {
-			$add_query = array();
+			$add_query = [];
 		}
 
 		if (
@@ -75,7 +75,7 @@ class Query_Helper {
 			unset( $add_query['relation'] );
 		}
 
-		$merged_query = array();
+		$merged_query = [];
 
 		if ( ! empty( $org_query ) && ! empty( $add_query ) ) {
 			$merged_query['relation'] = $relation;
@@ -84,14 +84,14 @@ class Query_Helper {
 		if ( ! empty( $org_query ) ) {
 			$merged_query = array_merge(
 				$merged_query,
-				count( $org_query ) === 1 ? $org_query : array( $org_query )
+				count( $org_query ) === 1 ? $org_query : [ $org_query ]
 			);
 		}
 
 		if ( ! empty( $add_query ) ) {
 			$merged_query = array_merge(
 				$merged_query,
-				count( $add_query ) === 1 ? $add_query : array( $add_query )
+				count( $add_query ) === 1 ? $add_query : [ $add_query ]
 			);
 		}
 

@@ -74,7 +74,7 @@ class Install {
 			'tax_project_slug_rewrite'                 => _x( 'properties/project', 'Custom Taxonomy Slug', 'immonex-kickstart' ),
 			'turnstile_consent_note'                   => wp_sprintf(
 				/* translators: %s = Cloudflare Turnstile privacy policy URL */
-				__( 'Upon confirmation, a form security check is performed using <a href="%s" target="_blank">Cloudflare Turnstile</a>.', 'immonex-kickstart' ),
+				__( '<em>Cloudflare Turnstile<em> is used to protect this form from spam and bots. <a href="%s" target="_blank">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy].', 'immonex-kickstart' ),
 				__( 'https://www.cloudflare.com/privacypolicy/', 'immonex-kickstart' )
 			),
 			'pagination_screen_reader_text'            => __( 'Property Posts Pagination', 'immonex-kickstart' ),
@@ -83,7 +83,7 @@ class Install {
 			'pagination_next_text'                     => __( 'Next Page', 'immonex-kickstart' ),
 			'withdrawal_form_introtext'                => __( 'I/We hereby withdraw the contract concluded by me/us regarding the reference number or type of commissioned services specified below.', 'immonex-kickstart' ),
 			'withdrawal_form_submission_conf_msg'      => __( 'Your withdrawal has been submitted. A confirmation of receipt has been sent to the provided email address. Please check your inbox!', 'immonex-kickstart' ),
-			'withdrawal_form_privacy_consent_text'     => __( 'By submitting I consent to my data being processed and stored in accordance with the [privacy_policy] in order to process my withdrawal. This consent can be revoked at any time.', 'immonex-kickstart' ),
+			'withdrawal_form_privacy_consent_text'     => __( 'The transmitted data will be processed and stored for specific purposes in accordance with the [privacy_policy]. The corresponding consent may be revoked at any time.', 'immonex-kickstart' ),
 			'withdrawal_admin_notif_subject'           => __( 'New withdrawal', 'immonex-kickstart' ),
 			'withdrawal_admin_notif_template'          => wp_sprintf(
 				'%1$s' . PHP_EOL . PHP_EOL . '%2$s' . PHP_EOL . PHP_EOL . '{{ form_data }}',
@@ -100,12 +100,37 @@ class Install {
 			),
 		];
 
+		$deprecated_defaults = [
+			'turnstile_consent_note'               => [
+				wp_sprintf(
+					/* translators: %s = Cloudflare Turnstile privacy policy URL */
+					__( 'Upon confirmation, a form security check is performed using <a href="%s" target="_blank">Cloudflare Turnstile</a>.', 'immonex-kickstart' ),
+					__( 'https://www.cloudflare.com/privacypolicy/', 'immonex-kickstart' )
+				),
+			],
+			'withdrawal_form_privacy_consent_text' => [
+				__( 'By submitting I consent to the storage of my data in accordance with the [privacy_policy] for the purpose of processing my withdrawal. This consent may be withdrawn at any time.', 'immonex-kickstart' ),
+			],
+		];
+
 		$option_string_translated = false;
 
 		foreach ( $defaults as $key => $value ) {
-			if ( isset( $plugin_options[ $key ] ) && 'INSERT_TRANSLATED_DEFAULT_VALUE' === $plugin_options[ $key ] ) {
+			if ( ! isset( $plugin_options[ $key ] ) ) {
+				continue;
+			}
+
+			if ( 'INSERT_TRANSLATED_DEFAULT_VALUE' === $plugin_options[ $key ] ) {
 				$plugin_options[ $key ]   = $value;
 				$option_string_translated = true;
+			} elseif ( isset( $deprecated_defaults[ $key ] ) ) {
+				foreach ( $deprecated_defaults[ $key ] as $deprecated_value ) {
+					if ( $deprecated_value === $plugin_options[ $key ] ) {
+						$plugin_options[ $key ]   = $value;
+						$option_string_translated = true;
+						break;
+					}
+				}
 			}
 		}
 

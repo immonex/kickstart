@@ -38,11 +38,11 @@ class WPML_Compat {
 	 *
 	 * @var mixed[]
 	 */
-	public $cache = array(
-		'translatable'      => array(),
-		'translation_ids'   => array(),
-		'element_languages' => array(),
-	);
+	public $cache = [
+		'translatable'      => [],
+		'translation_ids'   => [],
+		'element_languages' => [],
+	];
 
 	/**
 	 * Constructor
@@ -56,15 +56,15 @@ class WPML_Compat {
 		$this->config = $config;
 		$this->utils  = $utils;
 
-		add_filter( 'inx_element_translation_id', array( $this, 'get_translation_id' ), 10, 3 );
-		add_filter( 'inx_element_language', array( $this, 'get_element_language' ), 10, 2 );
-		add_filter( 'inx_translated_slug', array( $this, 'get_translated_slug' ), 10, 4 );
-		add_filter( 'inx_is_translated_post_type', array( $this, 'is_translated_post_type' ), 10, 2 );
-		add_filter( 'inx_page_list_all_languages', array( $this, 'get_all_pages' ) );
+		add_filter( 'inx_element_translation_id', [ $this, 'get_translation_id' ], 10, 3 );
+		add_filter( 'inx_element_language', [ $this, 'get_element_language' ], 10, 2 );
+		add_filter( 'inx_translated_slug', [ $this, 'get_translated_slug' ], 10, 4 );
+		add_filter( 'inx_is_translated_post_type', [ $this, 'is_translated_post_type' ], 10, 2 );
+		add_filter( 'inx_page_list_all_languages', [ $this, 'get_all_pages' ] );
 
-		add_filter( 'icl_ls_languages', array( $this, 'extend_language_switcher_urls' ) );
+		add_filter( 'icl_ls_languages', [ $this, 'extend_language_switcher_urls' ] );
 
-		add_action( 'inx_rest_set_query_language', array( $this, 'switch_language' ), 10, 2 );
+		add_action( 'inx_rest_set_query_language', [ $this, 'switch_language' ], 10, 2 );
 	} // __construct
 
 	/**
@@ -199,12 +199,12 @@ class WPML_Compat {
 		foreach ( $languages as $lang ) {
 			$org_lang = apply_filters( 'inx_wpml_open_language_switch', $lang['code'] );
 
-			$args = array(
+			$args = [
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
 				'posts_per_page' => -1,
 				'lang'           => $lang['code'],
-			);
+			];
 
 			$posts = get_posts( $args );
 
@@ -240,7 +240,7 @@ class WPML_Compat {
 
 		foreach ( $urls as $lang => $link ) {
 			$url                     = $link['url'];
-			$get_vars                = array();
+			$get_vars                = [];
 			$url_parts               = wp_parse_url( $url );
 			$property_translation_id = $this->get_translation_id( $property_id, 'post', $lang );
 

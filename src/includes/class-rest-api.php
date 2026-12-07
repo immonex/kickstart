@@ -42,7 +42,7 @@ class REST_API {
 		$this->config = $config;
 		$this->utils  = $utils;
 
-		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
 	} // __construct
 
 	/**
@@ -51,28 +51,28 @@ class REST_API {
 	 * @since 1.0.0
 	 */
 	public function register_routes() {
-		$content_fetch_entities = array( 'properties', 'property_map' );
+		$content_fetch_entities = [ 'properties', 'property_map' ];
 
 		foreach ( $content_fetch_entities as $entity ) {
 			register_rest_route(
 				$this->config['plugin_slug'] . '/v1',
 				"/{$entity}(?:/(?P<id>[\d,]+))?",
-				array(
+				[
 					'methods'             => 'GET',
-					'callback'            => array( $this, "get_{$entity}" ),
+					'callback'            => [ $this, "get_{$entity}" ],
 					'permission_callback' => '__return_true',
-				)
+				]
 			);
 		}
 
 		register_rest_route(
 			$this->config['plugin_slug'] . '/v1',
 			'/properties/(?P<id>\d+)',
-			array(
+			[
 				'methods'             => 'PUT',
-				'callback'            => array( $this, 'update_property' ),
-				'permission_callback' => array( $this, 'check_property_update_permission' ),
-			)
+				'callback'            => [ $this, 'update_property' ],
+				'permission_callback' => [ $this, 'check_property_update_permission' ],
+			]
 		);
 	} // register_routes
 
@@ -103,7 +103,7 @@ class REST_API {
 			return new \WP_REST_Response( $this->get_property_list_html( $request ) );
 		}
 
-		if ( in_array( $response_format, array( 'json_map_markers', 'json_map_marker_coords' ), true ) ) {
+		if ( in_array( $response_format, [ 'json_map_markers', 'json_map_marker_coords' ], true ) ) {
 			return new \WP_REST_Response( $this->get_property_map_markers( $request, $response_format ) );
 		}
 
@@ -115,12 +115,12 @@ class REST_API {
 			return new \WP_REST_Response( '', 200 );
 		}
 
-		$search_query_vars = array();
+		$search_query_vars = [];
 		foreach ( $form_elements as $id => $element ) {
 			$var_name = $prefix . 'search-' . $id;
 			$value    = $request->get_param( $var_name );
 
-			if ( ! in_array( $value, array( '', false, array() ), true ) ) {
+			if ( ! in_array( $value, [ '', false, [] ], true ) ) {
 				$search_query_vars[ $var_name ] = $this->utils['string']->split_list_string( $value, 'list_or_single' );
 			}
 		}
@@ -128,12 +128,12 @@ class REST_API {
 		/**
 		 * Check for/include special query variables (e.g. reference flag).
 		 */
-		$special_query_vars = apply_filters( 'inx_special_query_vars', array(), $prefix );
+		$special_query_vars = apply_filters( 'inx_special_query_vars', [], $prefix );
 		if ( is_array( $special_query_vars ) && ! empty( $special_query_vars ) ) {
 			foreach ( $special_query_vars as $var_name ) {
 				$value = $request->get_param( $var_name );
 
-				if ( ! in_array( $value, array( '', false, array() ), true ) ) {
+				if ( ! in_array( $value, [ '', false, [] ], true ) ) {
 					$search_query_vars[ $var_name ] = $value;
 				}
 			}
@@ -142,9 +142,9 @@ class REST_API {
 		$tax_and_meta_queries = $property_search->get_tax_and_meta_queries( $search_query_vars );
 		$property_list        = new Property_List( $this->config, $this->utils );
 
-		$args = array(
+		$args = [
 			'fields' => 'count' === $response_format ? 'ids' : 'all',
-		);
+		];
 
 		if ( ! empty( $search_query_vars[ "{$prefix}search-title-desc" ] ) ) {
 			$args['s'] = $search_query_vars[ "{$prefix}search-title-desc" ];
@@ -191,7 +191,7 @@ class REST_API {
 	 */
 	private function get_property_list_html( $request ) {
 		$cidata                  = $request->get_param( 'inx-r-cidata' );
-		$component_instance_data = ! empty( $cidata ) ? json_decode( $cidata, true ) : array();
+		$component_instance_data = ! empty( $cidata ) ? json_decode( $cidata, true ) : [];
 		$config                  = $this->config;
 		unset( $component_instance_data['is_regular_archive_page'] );
 
@@ -230,10 +230,10 @@ class REST_API {
 			$pagination_html
 		);
 
-		return array(
+		return [
 			'list'       => $list_html,
 			'pagination' => $pagination_html,
-		);
+		];
 	} // get_property_list_html
 
 	/**
@@ -249,10 +249,10 @@ class REST_API {
 	 */
 	private function get_property_map_markers( $request, $response_format = 'json_map_markers' ) {
 		$cidata = $request->get_param( 'inx-r-cidata' );
-		$args   = $cidata ? json_decode( $request->get_param( 'inx-r-cidata' ), true ) : array();
+		$args   = $cidata ? json_decode( $request->get_param( 'inx-r-cidata' ), true ) : [];
 
 		if ( ! $args ) {
-			$args = array();
+			$args = [];
 		}
 
 		$id = $request->get_param( 'id' );
@@ -271,7 +271,7 @@ class REST_API {
 
 		$this->maybe_add_lang_args( $args, $request );
 
-		return apply_filters( 'inx_get_property_map_markers', array(), $args );
+		return apply_filters( 'inx_get_property_map_markers', [], $args );
 	} // get_property_map_markers
 
 	/**
@@ -284,7 +284,7 @@ class REST_API {
 	 * @return string Response format key.
 	 */
 	private function get_property_query_response_format( $request ) {
-		$formats         = array( 'json', 'json_map_markers', 'json_map_marker_coords', 'html', 'count' );
+		$formats         = [ 'json', 'json_map_markers', 'json_map_marker_coords', 'html', 'count' ];
 		$response_format = $request->get_param( 'inx-r-response' );
 
 		if ( $response_format && in_array( $response_format, $formats, true ) ) {
@@ -326,7 +326,7 @@ class REST_API {
 	public function update_property( \WP_REST_Request $request ) {
 		$params = $request->get_params();
 		$status = self::NOP;
-		$data   = array( 'id' => $params['id'] );
+		$data   = [ 'id' => $params['id'] ];
 
 		if ( count( $params ) > 0 ) {
 			foreach ( $params as $param => $value ) {
@@ -349,10 +349,10 @@ class REST_API {
 
 		do_action( 'inxkick_clear_property_cache', $params['id'] );
 
-		return array(
+		return [
 			'status' => $status,
 			'data'   => $data,
-		);
+		];
 	} // update_property
 
 	/**
@@ -370,7 +370,7 @@ class REST_API {
 		// No Reference <--> Reference (term names).
 		$replace_reference_terms = apply_filters(
 			'inx_marketing_type_reference_term_replacements',
-			array(
+			[
 				'Zu Verkaufen' => 'Verkauft',
 				'Zu verkaufen' => 'verkauft',
 				'zu verkaufen' => 'verkauft',
@@ -382,7 +382,7 @@ class REST_API {
 				'zur Miete'    => 'vermietet',
 				'Zu mieten'    => 'vermietet',
 				'zu mieten'    => 'vermietet',
-			)
+			]
 		);
 
 		if ( empty( $replace_reference_terms ) ) {
@@ -398,7 +398,7 @@ class REST_API {
 			$replace_reference_terms :
 			array_flip( $replace_reference_terms );
 
-		$replace = array();
+		$replace = [];
 		foreach ( $current_terms as $term ) {
 			if ( in_array( $term->name, array_keys( $replace_term_names ), true ) ) {
 				$replace[ $term->term_id ] = $replace_term_names[ $term->name ];
@@ -412,7 +412,7 @@ class REST_API {
 		// Remove existing terms that have to be replaced.
 		wp_remove_object_terms( $post_id, array_keys( $replace ), $taxonomy );
 
-		$add_replacement_terms = array();
+		$add_replacement_terms = [];
 		foreach ( $replace as $term_id => $replace_by_name ) {
 			$replace_term = get_term_by( 'name', $replace_by_name, $taxonomy );
 			if ( $replace_term ) {

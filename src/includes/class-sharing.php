@@ -142,7 +142,7 @@ abstract class Sharing {
 			}
 		}
 
-		$replaced_tags = array();
+		$replaced_tags = [];
 
 		if ( 'replace' === $this->data['sharing_tag_insert_mode'] ) {
 			$replace_result = $this->remove_tags( $head_contents, $tag_identifiers );
@@ -171,10 +171,10 @@ abstract class Sharing {
 	 */
 	protected function find_tags( $content, $tags ) {
 		if ( ! is_array( $tags ) ) {
-			$tags = array( (string) $tags );
+			$tags = [ (string) $tags ];
 		}
 
-		$existing_tags = array();
+		$existing_tags = [];
 
 		foreach ( $tags as $tag ) {
 			$tag_regex = preg_quote( $tag, '/' );
@@ -198,11 +198,11 @@ abstract class Sharing {
 	 */
 	protected function remove_tags( $content, $tags ) {
 		if ( ! is_array( $tags ) ) {
-			$tags = array( (string) $tags );
+			$tags = [ (string) $tags ];
 		}
 
 		$add_comments  = apply_filters( 'inx_add_html_comments', false );
-		$replaced_tags = array();
+		$replaced_tags = [];
 		$repl_info     = wp_sprintf(
 			/* translators: %1$s = Tag type, %2$s = plugin version, %3$s = plugin home URL */
 			'<!-- * ' . __( '%1$s tags replaced by immonex® Kickstart %2$s – Real Estate Plugin (Open Source) – %3$s', 'immonex-kickstart' ) . ' -->',
@@ -236,10 +236,10 @@ abstract class Sharing {
 			$content .= PHP_EOL . $repl_info . PHP_EOL;
 		}
 
-		return array(
+		return [
 			'content'       => $content,
 			'replaced_tags' => array_filter( $replaced_tags ),
-		);
+		];
 	} // remove_tags
 
 	/**
@@ -253,12 +253,12 @@ abstract class Sharing {
 	 *
 	 * @return string Tag HTML block.
 	 */
-	protected function get_tag_html( $tags, $html_comment, $replaced_tags = array() ) {
+	protected function get_tag_html( $tags, $html_comment, $replaced_tags = [] ) {
 		if ( empty( $tags ) || ! is_array( $tags ) ) {
 			return '';
 		}
 
-		$tag_lines = array();
+		$tag_lines = [];
 
 		foreach ( $tags as $tag ) {
 			$tag_lines[] = wp_sprintf(
@@ -294,7 +294,7 @@ abstract class Sharing {
 			return '';
 		}
 
-		$tag_identifiers = array();
+		$tag_identifiers = [];
 
 		foreach ( $tags as $tag ) {
 			if ( empty( $tag['name'] ) ) {
@@ -367,19 +367,19 @@ abstract class Sharing {
 
 		$images = apply_filters(
 			'inx_get_property_images',
-			array(),
+			[],
 			$post_id,
-			array(
+			[
 				'type'   => 'gallery',
 				'return' => 'objects',
-			)
+			]
 		);
 
 		if ( empty( $images ) ) {
-			return array();
+			return [];
 		}
 
-		$image_tags  = array();
+		$image_tags  = [];
 		$image_count = 0;
 
 		foreach ( $images as $image ) {
@@ -400,29 +400,29 @@ abstract class Sharing {
 				$image_data = wp_get_attachment_image_src( $image->ID, 'large' );
 			}
 
-			$image_tags[] = array(
+			$image_tags[] = [
 				'name'    => "{$prefix}:image",
 				'content' => $image_data[0],
-				'scope'   => array( 'single' ),
-			);
+				'scope'   => [ 'single' ],
+			];
 			if ( ! $url_only ) {
-				$image_tags[] = array(
+				$image_tags[] = [
 					'name'    => "{$prefix}:image:width",
 					'content' => $image_data[1],
-					'scope'   => array( 'single' ),
-				);
-				$image_tags[] = array(
+					'scope'   => [ 'single' ],
+				];
+				$image_tags[] = [
 					'name'    => "{$prefix}:image:height",
 					'content' => $image_data[2],
-					'scope'   => array( 'single' ),
-				);
+					'scope'   => [ 'single' ],
+				];
 			}
 			if ( ! $url_only && $image->post_mime_type ) {
-				$image_tags[] = array(
+				$image_tags[] = [
 					'name'    => "{$prefix}:image:type",
 					'content' => $image->post_mime_type,
-					'scope'   => array( 'single' ),
-				);
+					'scope'   => [ 'single' ],
+				];
 			}
 
 			++$image_count;

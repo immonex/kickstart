@@ -29,7 +29,7 @@ class OpenImmo2WP_Compat {
 	public function __construct( $bootstrap_data ) {
 		$this->data = $bootstrap_data;
 
-		add_action( 'immonex_oi2wp_property_imported', array( $this, 'maybe_add_missing_required_meta' ), 50, 2 );
+		add_action( 'immonex_oi2wp_property_imported', [ $this, 'maybe_add_missing_required_meta' ], 50, 2 );
 	} // __construct
 
 	/**
@@ -44,21 +44,21 @@ class OpenImmo2WP_Compat {
 			$this->data['required_prop_cf_defaults']
 		);
 
-		$args = array(
+		$args = [
 			'post_type'                     => $this->data['property_post_type_name'],
 			'post_status'                   => 'any',
 			'posts_per_page'                => -1,
 			'fields'                        => 'ids',
 			'suppress_pre_get_posts_filter' => true,
-		);
+		];
 
 		if ( empty( array_diff_key( $required_prop_cf_defaults, $this->data['required_prop_cf_defaults'] ) ) ) {
-			$args['meta_query'] = array(
-				array(
+			$args['meta_query'] = [
+				[
 					'key'     => '_inx_req_prop_cf_check',
 					'compare' => 'NOT EXISTS',
-				),
-			);
+				],
+			];
 		}
 
 		$posts = get_posts( $args );

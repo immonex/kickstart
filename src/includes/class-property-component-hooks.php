@@ -31,7 +31,7 @@ abstract class Property_Component_Hooks {
 	 *
 	 * @var mixed[]
 	 */
-	protected $rendered_instances = array();
+	protected $rendered_instances = [];
 
 	/**
 	 * Constructor
@@ -49,9 +49,9 @@ abstract class Property_Component_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_action( 'wp_print_footer_scripts', array( $this, 'add_rendering_state_vars' ), 0 );
+		add_action( 'wp_print_footer_scripts', [ $this, 'add_rendering_state_vars' ], 0 );
 
-		add_filter( 'paginate_links', array( $this, 'remove_query_args' ) );
+		add_filter( 'paginate_links', [ $this, 'remove_query_args' ] );
 	} // __construct
 
 	/**
@@ -98,7 +98,7 @@ abstract class Property_Component_Hooks {
 	 *
 	 * @return mixed[] Frontend component ID and current number of rendered components.
 	 */
-	protected function add_rendered_instance( $template, $atts = array() ) {
+	protected function add_rendered_instance( $template, $atts = [] ) {
 		global $wp_query;
 
 		if ( ! empty( $atts['no_frontend_instance'] ) ) {
@@ -115,20 +115,20 @@ abstract class Property_Component_Hooks {
 		}
 
 		$atts = array_merge(
-			array(
+			[
 				'cid'      => $component_id,
 				'template' => $template,
 				'base_url' => trailingslashit( $this->utils['string']->get_nopaging_url() ) . '%_%',
-			),
+			],
 			$atts
 		);
 
 		$this->rendered_instances[ $component_id ] = $atts;
 
-		return array(
+		return [
 			'cid'          => $component_id,
 			'render_count' => count( $this->rendered_instances ),
-		);
+		];
 	} // add_rendered_instance
 
 } // Property_Component_Hooks

@@ -38,13 +38,13 @@ if ( $inx_skin_item_count > 0 ) :
 	<ul class="inx-file-link-list uk-grid-small" uk-grid>
 		<?php
 		if ( count( $template_data['file_attachments'] ) ) :
-			$inx_skin_attachment_types = array(
+			$inx_skin_attachment_types = [
 				'pdf',
 				'txt',
 				'rtf',
 				'msword',
 				'vnd.oasis.opendocument.text',
-			);
+			];
 
 			foreach ( $template_data['file_attachments'] as $inx_skin_attachment ) :
 				if ( empty( $inx_skin_attachment ) ) {

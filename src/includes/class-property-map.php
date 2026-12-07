@@ -20,12 +20,17 @@ class Property_Map {
 	/**
 	 * List map types
 	 */
-	const LIST_MAP_TYPES = array( 'osm', 'osm_german', 'osm_otm', 'gmap', 'gmap_terrain', 'gmap_hybrid' );
+	const LIST_MAP_TYPES = [ 'osm', 'osm_german', 'osm_otm', 'gmap', 'gmap_terrain', 'gmap_hybrid' ];
 
 	/**
 	 * Overview/List map zoom (min, max, default)
 	 */
-	const LIST_MAP_ZOOM = array( 2, 19, 12 );
+	const LIST_MAP_ZOOM = [ 2, 19, 12 ];
+
+	/**
+	 * Overview/List map cluster distance (min, max, default)
+	 */
+	const LIST_MAP_CLUSTER_DISTANCE = [ 5, 250, 50 ];
 
 	/**
 	 * List map default marker fill color
@@ -102,7 +107,7 @@ class Property_Map {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		$prefix = $this->config['public_prefix'];
 
 		if ( empty( $template ) ) {
@@ -116,7 +121,7 @@ class Property_Map {
 		 * Except for preview/sample purposes, initial marker data are NOT directly
 		 * delivered within the page source anymore (get_markers).
 		 */
-		$markers = array();
+		$markers = [];
 
 		$map_option_string = ! empty( $atts['options'] ) ? $atts['options'] : '';
 		unset( $atts['options'] );
@@ -132,42 +137,61 @@ class Property_Map {
 			$map_type = self::LIST_MAP_TYPES[0];
 		}
 
-		wp_localize_script(
+		wp_add_inline_script(
 			"{$prefix}frontend",
-			'inx_maps',
-			array(
-				$marker_set_id => (object) $markers,
-			)
+			'inx_maps = { ...inx_maps, ...' . wp_json_encode( [ $marker_set_id => (object) $markers ] ) . ' };'
 		);
 
 		$atts = apply_filters(
 			'inx_property_list_map_atts',
 			array_merge(
-				array(
-					'type'                => $map_type,
-					'options'             => $this->get_map_options( $map_type, $map_option_string ),
-					'lat'                 => $this->config['property_list_map_lat'],
-					'lng'                 => $this->config['property_list_map_lng'],
-					'zoom'                => $this->config['property_list_map_zoom'],
-					'auto_fit'            => $this->config['property_list_map_auto_fit'],
-					'require-consent'     => $this->config['maps_require_consent'],
-					'marker_set_id'       => $marker_set_id,
-					'marker_fill_color'   => self::LIST_MAP_MARKER_FILL_COLOR,
-					'marker_fill_opacity' => self::LIST_MAP_MARKER_FILL_OPACITY,
-					'marker_stroke_color' => self::LIST_MAP_MARKER_STROKE_COLOR,
-					'marker_stroke_width' => self::LIST_MAP_MARKER_STROKE_WIDTH,
-					'marker_scale'        => self::LIST_MAP_MARKER_SCALE,
-					'marker_icon_url'     => $this->utils['template']->get_template_file_url( self::LIST_MAP_MARKER_ICON ),
-					'google_api_key'      => $this->config['google_api_key'],
-				),
+				[
+					'type'                 => $map_type,
+					'options'              => $this->get_map_options( $map_type, $map_option_string ),
+					'lat'                  => $this->config['property_list_map_lat'],
+					'lng'                  => $this->config['property_list_map_lng'],
+					'zoom'                 => $this->config['property_list_map_zoom'],
+					'auto_fit'             => $this->config['property_list_map_auto_fit'],
+					'enable_clustering'    => $this->config['property_list_map_enable_clustering'],
+					'cluster_distance'     => $this->config['property_list_map_cluster_distance'],
+					'cluster_min_distance' => $this->config['property_list_map_cluster_min_distance'],
+					'require-consent'      => $this->config['maps_require_consent'],
+					'marker_set_id'        => $marker_set_id,
+					'marker_fill_color'    => self::LIST_MAP_MARKER_FILL_COLOR,
+					'marker_fill_opacity'  => self::LIST_MAP_MARKER_FILL_OPACITY,
+					'marker_stroke_color'  => self::LIST_MAP_MARKER_STROKE_COLOR,
+					'marker_stroke_width'  => self::LIST_MAP_MARKER_STROKE_WIDTH,
+					'marker_scale'         => self::LIST_MAP_MARKER_SCALE,
+					'marker_icon_url'      => $this->utils['template']->get_template_file_url( self::LIST_MAP_MARKER_ICON ),
+					'google_api_key'       => $this->config['google_api_key'],
+				],
 				$atts
 			)
 		);
 
-		if ( 'true' === $atts['require-consent'] ) {
-			$atts['require-consent'] = true;
-		} elseif ( 'false' === $atts['require-consent'] ) {
-			$atts['require-consent'] = false;
+		foreach ( [ 'auto_fit', 'enable_clustering', 'require-consent' ] as $bool_att ) {
+			if ( is_bool( $atts[ $bool_att ] ) ) {
+				continue;
+			}
+
+			$atts[ $bool_att ] = in_array( (string) $atts[ $bool_att ], [ 'true', '1' ], true );
+		}
+
+		if ( $atts['enable_clustering'] ) {
+			$atts['cluster_distance']     = (int) $atts['cluster_distance'];
+			$atts['cluster_min_distance'] = (int) $atts['cluster_min_distance'];
+
+			if ( $atts['cluster_distance'] < self::LIST_MAP_CLUSTER_DISTANCE[0] ) {
+				$atts['cluster_distance'] = self::LIST_MAP_CLUSTER_DISTANCE[0];
+			} elseif ( $atts['cluster_distance'] > self::LIST_MAP_CLUSTER_DISTANCE[1] ) {
+				$atts['cluster_distance'] = self::LIST_MAP_CLUSTER_DISTANCE[1];
+			}
+
+			if ( $atts['cluster_min_distance'] < 0 ) {
+				$atts['cluster_min_distance'] = 0;
+			} elseif ( $atts['cluster_min_distance'] > $atts['cluster_distance'] ) {
+				$atts['cluster_min_distance'] = $atts['cluster_distance'];
+			}
 		}
 
 		if ( ! empty( $atts['is_preview'] ) ) {
@@ -203,50 +227,50 @@ class Property_Map {
 
 		$defaults = apply_filters(
 			'inx_property_list_map_options',
-			array(
-				'osm'          => array(
+			[
+				'osm'          => [
 					'crossOrigin' => 'anonymous',
 					'maxZoom'     => self::LIST_MAP_ZOOM[1],
 					'opaque'      => true,
-				),
-				'osm_german'   => array(
+				],
+				'osm_german'   => [
 					'crossOrigin'  => 'null',
 					'maxZoom'      => self::LIST_MAP_ZOOM[1],
 					'opaque'       => true,
 					'url'          => 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
 					'attributions' => __( 'Data from <a href="https://www.openstreetmap.org/">OpenStreetMap</a> - Published under <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>', 'immonex-kickstart' ),
-				),
-				'osm_otm'      => array(
+				],
+				'osm_otm'      => [
 					'crossOrigin'  => 'anonymous',
 					'maxZoom'      => 15,
 					'opaque'       => true,
 					'url'          => 'https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png',
 					'attributions' => __( 'map data: © <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors, <a href="https://viewfinderpanoramas.org/" target="_blank">SRTM</a> | map style: © <a href="https://opentopomap.org" target="_blank">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/"">CC-BY-SA</a>)', 'immonex-kickstart' ),
-				),
-				'gmap'         => array(
+				],
+				'gmap'         => [
 					'mapType'  => 'roadmap',
 					'language' => $locale,
 					'region'   => $region,
-				),
-				'gmap_terrain' => array(
+				],
+				'gmap_terrain' => [
 					'mapType'    => 'terrain',
 					'language'   => $locale,
 					'region'     => $region,
-					'layerTypes' => array( 'layerRoadmap' ),
-				),
-				'gmap_hybrid'  => array(
+					'layerTypes' => [ 'layerRoadmap' ],
+				],
+				'gmap_hybrid'  => [
 					'mapType'    => 'satellite',
 					'language'   => $locale,
 					'region'     => $region,
-					'layerTypes' => array( 'layerRoadmap' ),
-				),
-			)
+					'layerTypes' => [ 'layerRoadmap' ],
+				],
+			]
 		);
 
-		$map_options = isset( $defaults[ $map_type ] ) ? $defaults[ $map_type ] : array();
+		$map_options = isset( $defaults[ $map_type ] ) ? $defaults[ $map_type ] : [];
 
 		$filter_func = function ( $value ) {
-			return ! in_array( $value, array( '', null ), true );
+			return ! in_array( $value, [ '', null ], true );
 		};
 
 		if ( ! trim( $option_string ) ) {
@@ -275,12 +299,12 @@ class Property_Map {
 		global $wp_query;
 
 		if ( ! is_array( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		$atts = array_merge(
 			$atts,
-			array( 'fields' => 'ids' )
+			[ 'fields' => 'ids' ]
 		);
 		if ( empty( $atts['type'] ) ) {
 			$atts['type'] = 'coords';
@@ -326,10 +350,10 @@ class Property_Map {
 			}
 		}
 
-		$markers      = array();
+		$markers      = [];
 		$property_ids = ! empty( $atts['id'] ) ?
 			array_filter( explode( ',', $atts['id'] ) ) :
-			apply_filters( 'inx_get_properties', array(), $atts );
+			apply_filters( 'inx_get_properties', [], $atts );
 
 		if ( ! empty( $property_ids ) ) {
 			foreach ( $property_ids as $i => $post_id ) {
@@ -369,11 +393,11 @@ class Property_Map {
 					array_shift( $all_property_type_terms[ $post_id ] ) : '';
 
 				if ( 'coords' === $atts['type'] ) {
-					$marker_coords = array( $lat, $lng );
+					$marker_coords = [ $lat, $lng ];
 					update_post_meta( $post_id, '_inx_list_map_marker_coords', $marker_coords );
 					$markers[ $post_id ] = $marker_coords;
 				} else {
-					$marker = array(
+					$marker = [
 						'title'         => get_the_title( $post_id ),
 						'type'          => $property_type,
 						'lat'           => $lat,
@@ -381,7 +405,7 @@ class Property_Map {
 						'thumbnail_url' => get_the_post_thumbnail_url( $post_id ),
 						'is_available'  => get_post_meta( $post_id, '_immonex_is_available', true ),
 						'is_reference'  => get_post_meta( $post_id, '_immonex_is_reference', true ),
-					);
+					];
 					update_post_meta( $post_id, '_inx_list_map_marker', $marker );
 					$markers[ $post_id ] = $marker;
 				}
@@ -461,21 +485,21 @@ class Property_Map {
 		// Internal filters.
 		$include = apply_filters(
 			'inxkick_cache_key_include_query_vars',
-			array(
+			[
 				'id',
 				'type',
 				'disable_links',
 				'fields',
-			),
+			],
 			'property_map',
 			$atts
 		);
 		$exclude = apply_filters(
 			'inxkick_cache_key_exclude_query_vars',
-			array(
+			[
 				'inx-limit-page',
 				'inx-r-cidata',
-			),
+			],
 			'property_map',
 			$atts
 		);

@@ -36,7 +36,7 @@ class Sharing_Open_Graph extends Sharing {
 		parent::__construct( $bootstrap_data, $utils );
 
 		add_filter( 'inx_enable_doc_head_buffering', '__return_true' );
-		add_filter( 'inx_doc_head_contents', array( $this, 'maybe_extend_doc_head' ) );
+		add_filter( 'inx_doc_head_contents', [ $this, 'maybe_extend_doc_head' ] );
 	} // __construct
 
 	/**
@@ -51,56 +51,56 @@ class Sharing_Open_Graph extends Sharing {
 	 */
 	protected function get_type_head_tags( $type, $id_or_term ) {
 		$page_post_id = is_int( $id_or_term ) && ! empty( $id_or_term ) ? $id_or_term : false;
-		$image_tags   = array();
+		$image_tags   = [];
 		$fb_publisher = false;
 		$fb_author    = false;
 
 		if ( $page_post_id ) {
 			$url        = get_permalink( $page_post_id );
 			$image_tags = ( -1 === (int) $this->data['sharing_max_images'] || (int) $this->data['sharing_max_images'] > 0 ) && 'single' === $type ?
-				$this->get_property_image_tags( $page_post_id ) : array();
+				$this->get_property_image_tags( $page_post_id ) : [];
 		} else {
 			$url = 'tax_archive' === $type ?
 				get_term_link( $id_or_term ) :
 				get_post_type_archive_link( $this->data['property_post_type_name'] );
 		}
 
-		$all_tags = array(
-			array(
+		$all_tags = [
+			[
 				'name'    => 'og:type',
 				'content' => 'single' === $type ? 'article' : 'website',
-			),
-			array(
+			],
+			[
 				'name'    => 'og:url',
 				'content' => $url,
-			),
-			array(
+			],
+			[
 				'name'    => 'og:title',
 				'content' => $this->get_title( $page_post_id ),
-			),
-			array(
+			],
+			[
 				'name'    => 'og:description',
 				'content' => $this->get_description( $page_post_id ),
-			),
-			array(
+			],
+			[
 				'name'    => 'og:site_name',
 				'content' => get_bloginfo( 'name' ),
-			),
-			array(
+			],
+			[
 				'name'    => 'og:locale',
 				'content' => substr( determine_locale(), 0, 5 ),
-			),
-			array(
+			],
+			[
 				'name'    => 'article:section',
 				'content' => __( 'Real Estate', 'immonex-kickstart' ),
-				'scope'   => array( 'single' ),
-			),
-			array(
+				'scope'   => [ 'single' ],
+			],
+			[
 				'name'    => 'article:modified_time',
 				'content' => get_the_time( 'c', $page_post_id ),
-				'scope'   => array( 'single' ),
-			),
-		);
+				'scope'   => [ 'single' ],
+			],
+		];
 
 		if ( ! empty( $image_tags ) ) {
 			$all_tags = array_merge( $all_tags, $image_tags );
@@ -115,36 +115,36 @@ class Sharing_Open_Graph extends Sharing {
 		);
 
 		if ( 'single' === $type ) {
-			$agency_data = apply_filters( 'inx_team_get_agency_template_data', array() );
+			$agency_data = apply_filters( 'inx_team_get_agency_template_data', [] );
 			if ( ! empty( $agency_data['elements']['network_urls']['value']['facebook']['url'] ) ) {
 				$fb_publisher = $agency_data['elements']['network_urls']['value']['facebook']['url'];
 
-				$tags[] = array(
+				$tags[] = [
 					'name'    => 'article:publisher',
 					'content' => $fb_publisher,
-					'scope'   => array( 'single' ),
-				);
+					'scope'   => [ 'single' ],
+				];
 			}
 
-			$agent_data = apply_filters( 'inx_team_get_agent_template_data', array() );
+			$agent_data = apply_filters( 'inx_team_get_agent_template_data', [] );
 			if (
 				! empty( $agent_data['elements']['network_urls']['value']['facebook']['url'] )
 				&& $agent_data['elements']['network_urls']['value']['facebook']['url'] !== $fb_publisher
 			) {
-				$tags[] = array(
+				$tags[] = [
 					'name'    => 'article:author',
 					'content' => $agent_data['elements']['network_urls']['value']['facebook']['url'],
-					'scope'   => array( 'single' ),
-				);
+					'scope'   => [ 'single' ],
+				];
 			}
 		}
 
-		$context = array(
+		$context = [
 			'protocol_platform' => static::KEY,
 			'type'              => $type,
 			'id'                => $id_or_term,
 			'name_attr_key'     => static::NAME_ATTR_KEY,
-		);
+		];
 
 		// phpcs:ignore
 		return apply_filters( wp_sprintf( 'inx_sharing_%s_meta_tags', static::KEY ), $tags, $context );

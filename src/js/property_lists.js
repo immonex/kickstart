@@ -14,7 +14,7 @@ function maybeHideEmptyFilterPanel() {
 } // maybeHideEmptyFilterPanel
 
 function updatePropertyLists(event, requestParams) {
-	if (!requestParams.searchStateInitialized) return
+	if (typeof requestParams === 'object' && !requestParams.searchStateInitialized) return
 
 	let updateIDs = $(event.target).data('dynamic-update') || false
 	if (!updateIDs) return
@@ -50,7 +50,14 @@ function updatePropertyLists(event, requestParams) {
 						$('#' + elementID).replaceWith(response.data.list)
 					}
 					if (response.data.hasOwnProperty('pagination') && $('.inx-pagination').length > 0) {
-						$('.inx-pagination').first().replaceWith(response.data.pagination || '<div class="inx-pagination"></div>')
+						const listEl = $('.inx-property-list')
+						const paginationEl = $('.inx-pagination')
+
+						if (listEl.length === paginationEl.length) {
+							$(paginationEl[listEl.index($('#' + elementID))]).replaceWith(response.data.pagination || '<div class="inx-pagination"></div>')
+						} else {
+							paginationEl.first().replaceWith(response.data.pagination || '<div class="inx-pagination"></div>')
+						}
 					}
 				})
 				.catch(err => err)
@@ -66,7 +73,7 @@ async function init() {
 		debounceDelay = inx_state.search.form_debounce_delay ? inx_state.search.form_debounce_delay : debounceDelay
 	} catch {}
 
-	$('.inx-property-search.inx-dynamic-update').on('search:change', debounce(updatePropertyLists, debounceDelay + 200))
+	$('.inx-property-search.inx-dynamic-update').each(function() { $(this).on('search:change', debounce(updatePropertyLists, debounceDelay + 200)) })
 } // init
 
 export { init }

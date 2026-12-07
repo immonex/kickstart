@@ -16,16 +16,16 @@ if ( ! is_callable( __NAMESPACE__ . '\register_required_plugins' ) ) {
 	 * Register required plugins.
 	 */
 	function register_required_plugins() {
-		$plugins = array(
-			array(
+		$plugins = [
+			[
 				'name'        => 'immonex Kickstart Team',
 				'slug'        => 'immonex-kickstart-team',
-				'is_callable' => array( '\immonex\Kickstart\Team', 'init_plugin' ),
+				'is_callable' => [ '\immonex\Kickstart\Team', 'init_plugin' ],
 				'required'    => false,
-			),
-		);
+			],
+		];
 
-		$config = array(
+		$config = [
 			'id'           => 'immonex-kickstart',
 			'default_path' => '',
 			'menu'         => 'tgmpa-install-plugins',
@@ -36,7 +36,7 @@ if ( ! is_callable( __NAMESPACE__ . '\register_required_plugins' ) ) {
 			'dismiss_msg'  => '',
 			'is_automatic' => false,
 			'message'      => '',
-		);
+		];
 
 		tgmpa( $plugins, $config );
 	} // register_required_plugins

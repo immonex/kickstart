@@ -43,21 +43,21 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_action( 'pre_get_posts', array( $this, 'adjust_property_frontend_query' ), 20 );
+		add_action( 'pre_get_posts', [ $this, 'adjust_property_frontend_query' ], 20 );
 
-		add_filter( 'posts_orderby', array( $this, 'maybe_add_special_orderby_args' ), 10, 2 );
+		add_filter( 'posts_orderby', [ $this, 'maybe_add_special_orderby_args' ], 10, 2 );
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( 'inx_render_property_filters_sort', array( $this, 'render_property_filters_sort' ), 10, 2 );
+		add_action( 'inx_render_property_filters_sort', [ $this, 'render_property_filters_sort' ], 10, 2 );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-filters-sort', array( $this, 'shortcode_filters_sort' ) );
+		add_shortcode( 'inx-filters-sort', [ $this, 'shortcode_filters_sort' ] );
 	} // __construct
 
 	/**
@@ -74,7 +74,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 
 		$current_meta_query = $query->get( 'meta_query' );
 		if ( ! is_array( $current_meta_query ) ) {
-			$current_meta_query = array();
+			$current_meta_query = [];
 		}
 
 		$prefix       = $this->config['public_prefix'];
@@ -112,8 +112,8 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 			$sort_keys[]         = $default_sort_option['key'];
 		}
 
-		$sort_chain            = array();
-		$sort_meta_query_chain = array( 'relation' => 'AND' );
+		$sort_chain            = [];
+		$sort_meta_query_chain = [ 'relation' => 'AND' ];
 
 		foreach ( $sort_keys as $i => $sort_key ) {
 			$orderby = $sort_options[ $sort_key ]['field'];
@@ -125,7 +125,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 				isset( $sort_options[ $sort_key ]['order'] ) &&
 				in_array(
 					strtoupper( $sort_options[ $sort_key ]['order'] ),
-					array( 'ASC', 'DESC' ),
+					[ 'ASC', 'DESC' ],
 					true
 				)
 			) {
@@ -135,18 +135,18 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 			}
 
 			if ( '_' === $orderby[0] ) {
-				$sort_meta_query_chain[] = array(
+				$sort_meta_query_chain[] = [
 					'relation'    => 'OR',
-					array(
+					[
 						'key'     => $orderby,
 						'compare' => 'NOT EXISTS',
-					),
-					"inx_sort_$i" => array(
+					],
+					"inx_sort_$i" => [
 						'key'     => $orderby,
 						'compare' => 'EXISTS',
 						'type'    => isset( $orderby_type ) ? $orderby_type : null,
-					),
-				);
+					],
+				];
 
 				$sort_chain[ "inx_sort_$i" ] = $order;
 			} else {
@@ -186,7 +186,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 			return $sql;
 		}
 
-		$sql_meta = array();
+		$sql_meta = [];
 		if ( trim( $sql ) ) {
 			$sql_parts = explode( ', ', $sql );
 
@@ -201,7 +201,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 
 		if ( is_string( $orderby ) ) {
 			$orderby_keys = explode( ' ', $orderby );
-			$orderby      = array();
+			$orderby      = [];
 
 			foreach ( $orderby_keys as $i => $key ) {
 				$default_order   = empty( $query_order ) && 'date' === $key ? 'DESC' : $query_order;
@@ -209,7 +209,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 			}
 		}
 
-		$new_sql = array();
+		$new_sql = [];
 		foreach ( $orderby as $key => $order ) {
 			if (
 				'inx_' === substr( $key, 0, 4 )
@@ -243,7 +243,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 	 * @param string  $template Template file name (without suffix).
 	 * @param mixed[] $atts Rendering Attributes.
 	 */
-	public function render_property_filters_sort( $template = '', $atts = array() ) {
+	public function render_property_filters_sort( $template = '', $atts = [] ) {
 		if ( empty( $template ) ) {
 			$template = Property_Filters_Sort::DEFAULT_TEMPLATE;
 		}
@@ -268,14 +268,14 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 	 */
 	public function shortcode_filters_sort( $atts ) {
 		$prefix         = $this->config['public_prefix'];
-		$supported_atts = array(
+		$supported_atts = [
 			'cid'      => '',
 			'template' => Property_Filters_Sort::DEFAULT_TEMPLATE,
 			'elements' => '',
 			'exclude'  => '',
 			'default'  => '',
 			'align'    => 'right',
-		);
+		];
 
 		$shortcode_atts = $this->utils['string']->decode_special_chars(
 			shortcode_atts( $supported_atts, $atts, "{$prefix}filters-sort" )
@@ -286,7 +286,7 @@ class Property_Filters_Sort_Hooks extends Property_Component_Hooks {
 
 		if (
 			! empty( $shortcode_atts['align'] )
-			&& ! in_array( $shortcode_atts['align'], array( 'left', 'center', 'right' ), true )
+			&& ! in_array( $shortcode_atts['align'], [ 'left', 'center', 'right' ], true )
 		) {
 			$shortcode_atts['align'] = 'right';
 		}

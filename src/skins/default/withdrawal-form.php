@@ -18,10 +18,10 @@ if ( defined( 'INX_SKIN_MARK_REQUIRED_FORM_FIELDS' ) ) {
 
 $inx_skin_remote_addr  = isset( $_SERVER['REMOTE_ADDR'] ) ?
 	sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : false;
-$inx_skin_is_localhost = in_array( $inx_skin_remote_addr, array( '127.0.0.1', '::1' ), true );
+$inx_skin_is_localhost = in_array( $inx_skin_remote_addr, [ '127.0.0.1', '::1' ], true );
 $inx_skin_action       = "{$template_data['plugin_prefix']}submit_withdrawal_form";
 
-$inx_skin_required = array();
+$inx_skin_required = [];
 foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) {
 	$inx_skin_required[ $inx_skin_field_name ] = ! empty( $inx_skin_field['required'] ) ? ' required' : '';
 }
@@ -79,7 +79,7 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 
 		<div class="inx-withdrawal-form__input<?php echo $inx_skin_add_classes; ?> inx-withdrawal-form__input--name--<?php echo $inx_skin_field_name; ?>">
 
-			<?php if ( in_array( $inx_skin_field_type, array( 'text', 'email' ), true ) ) : ?>
+			<?php if ( in_array( $inx_skin_field_type, [ 'text', 'email' ], true ) ) : ?>
 
 			<input
 				type="<?php echo $inx_skin_field_type; ?>"

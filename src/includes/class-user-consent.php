@@ -45,8 +45,8 @@ class User_Consent {
 	 * @since 1.9.0
 	 */
 	public function init() {
-		add_filter( 'inx_user_consent_contents', array( $this, 'consent_contents' ) );
-		add_filter( 'inx_get_user_consent_content', array( $this, 'get_consent_content' ), 10, 3 );
+		add_filter( 'inx_user_consent_contents', [ $this, 'consent_contents' ] );
+		add_filter( 'inx_get_user_consent_content', [ $this, 'get_consent_content' ], 10, 3 );
 	} // init
 
 	/**
@@ -62,7 +62,7 @@ class User_Consent {
 	 * @return string[] Privacy note and button text.
 	 */
 	public function get_consent_content( $content, $type_or_url, $context = '' ) {
-		$consent_contents    = apply_filters( 'inx_user_consent_contents', array() );
+		$consent_contents    = apply_filters( 'inx_user_consent_contents', [] );
 		$default_button_text = apply_filters( 'inx_user_consent_default_button_text', __( 'Agreed!', 'immonex-kickstart' ) );
 
 		if ( empty( $consent_contents ) ) {
@@ -124,8 +124,8 @@ class User_Consent {
 	 * @return mixed[] Consent contents.
 	 */
 	public function consent_contents( $contents ) {
-		$contents = array(
-			'gmap'       => array(
+		$contents = [
+			'gmap'       => [
 				'text'        => wp_sprintf(
 					/* translators: %1 = Google Privacy Policy, %2 = dataliberation.org */
 					__(
@@ -139,14 +139,14 @@ By clicking on the following button, you permit submission of data collected dur
 				),
 				'button_text' => __( 'Agreed, show maps!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--ratio--3" uk-icon="location"></span>',
-				'url_parts'   => array(
+				'url_parts'   => [
 					'google.com/maps',
 					'maps.googleapis',
 					'maps.gstatic',
-				),
-			),
-			'osm_otm'    => array(
-				'aliases'     => array( 'ol_osm_map_otm' ),
+				],
+			],
+			'osm_otm'    => [
+				'aliases'     => [ 'ol_osm_map_otm' ],
 				'text'        => wp_sprintf(
 					/* translators: %1$s = OpenTopoMap Credits URL, %2$s = OSM Privacy Policy URL */
 					__(
@@ -160,10 +160,10 @@ The operator of this site has no control over such connections and processing of
 				),
 				'button_text' => __( 'Agreed, show maps!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--ratio--3" uk-icon="location"></span>',
-				'url_parts'   => array( 'openstreetmap', 'opentopomap' ),
-			),
-			'osm'        => array(
-				'aliases'     => array( 'osmaps', 'ol_osm_map_marker', 'ol_osm_map_german' ),
+				'url_parts'   => [ 'openstreetmap', 'opentopomap' ],
+			],
+			'osm'        => [
+				'aliases'     => [ 'osmaps', 'ol_osm_map_marker', 'ol_osm_map_german' ],
 				'text'        => wp_sprintf(
 					/* translators: %s = OSM Privacy Policy URL */
 					__(
@@ -176,9 +176,9 @@ The operator of this site has no control over such connections and processing of
 				),
 				'button_text' => __( 'Agreed, show maps!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--ratio--3" uk-icon="location"></span>',
-				'url_parts'   => array( 'openstreetmap' ),
-			),
-			'youtube'    => array(
+				'url_parts'   => [ 'openstreetmap' ],
+			],
+			'youtube'    => [
 				'text'        => wp_sprintf(
 					/* translators: %s = YouTube Data Protection Info URL */
 					__(
@@ -191,9 +191,9 @@ When playing the video, a connection to the Youtube servers is established. Yout
 				),
 				'button_text' => __( 'Agreed, show video!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--ratio--3" uk-icon="youtube"></span>',
-				'url_parts'   => array( 'youtube' ),
-			),
-			'vimeo'      => array(
+				'url_parts'   => [ 'youtube' ],
+			],
+			'vimeo'      => [
 				'text'        => wp_sprintf(
 					/* translators: %s = Vimeo Privacy Policy URL */
 					__(
@@ -206,9 +206,9 @@ When playing the video, a connection to the Vimeo servers is established. Vimeo 
 				),
 				'button_text' => __( 'Agreed, show video!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--ratio--3" uk-icon="vimeo"></span>',
-				'url_parts'   => array( 'vimeo' ),
-			),
-			'matterport' => array(
+				'url_parts'   => [ 'vimeo' ],
+			],
+			'matterport' => [
 				'text'        => wp_sprintf(
 					/* translators: %s = Matterport Privacy Policy URL */
 					__(
@@ -221,9 +221,9 @@ When confirmed, the viewer is loaded from a Matterport server. The operator of t
 				),
 				'button_text' => __( 'Agreed, show virtual tour!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--360 inx-icon--ratio--2"></span>',
-				'url_parts'   => array( 'matterport' ),
-			),
-			'giraffe360' => array(
+				'url_parts'   => [ 'matterport' ],
+			],
+			'giraffe360' => [
 				'text'        => wp_sprintf(
 					/* translators: %s = Matterport Privacy Policy URL */
 					__(
@@ -236,9 +236,9 @@ When confirmed, the viewer is loaded from a Giraffe360 server. The operator of t
 				),
 				'button_text' => __( 'Agreed, show virtual tour!', 'immonex-kickstart' ),
 				'icon_tag'    => '<span class="inx-icon inx-icon--360 inx-icon--ratio--2"></span>',
-				'url_parts'   => array( 'giraffe360' ),
-			),
-		);
+				'url_parts'   => [ 'giraffe360' ],
+			],
+		];
 
 		return $contents;
 	} // consent_contents
@@ -254,16 +254,16 @@ When confirmed, the viewer is loaded from a Giraffe360 server. The operator of t
 	 * @return string Fallback/Generic consent text.
 	 */
 	private function get_fallback_consent_texts( $type_or_url, $context ) {
-		$context_purposes     = array(
+		$context_purposes     = [
 			'geo'          => __( 'for displaying maps and providing location based functions', 'immonex-kickstart' ),
 			'video'        => __( 'for embedding video contents', 'immonex-kickstart' ),
 			'virtual_tour' => __( 'for embedding interactive 3D images, 360° views and virtual tours', 'immonex-kickstart' ),
-		);
-		$icon_tags            = array(
+		];
+		$icon_tags            = [
 			'geo'          => '<span class="inx-icon inx-icon--ratio--3" uk-icon="location"></span>',
 			'video'        => '<span class="inx-icon inx-icon--ratio--3" uk-icon="play-circle"></span>',
 			'virtual_tour' => '<span class="inx-icon inx-icon--360 inx-icon--ratio--2"></span>',
-		);
+		];
 		$purpose              = isset( $context_purposes[ $context ] ) ?
 			$context_purposes[ $context ] :
 			__( 'for providing specific functions to improve the usability', 'immonex-kickstart' );
@@ -279,11 +279,11 @@ When confirmed, the viewer is loaded from a Giraffe360 server. The operator of t
 			__( 'When confirmed, the web browser will connect to servers operated by the service provider that <strong>may</strong> be located outside of the EU. The operator of this site has no control over such connections and the associated processing of user-related data.', 'immonex-kickstart' )
 		);
 
-		return array(
+		return [
 			'text'        => $consent_text,
 			'button_text' => $default_button_text,
 			'icon_tag'    => ! empty( $icon_tags[ $context ] ) ? $icon_tags[ $context ] : '',
-		);
+		];
 	} // get_fallback_consent_texts
 
 	/**
@@ -337,7 +337,7 @@ When confirmed, the viewer is loaded from a Giraffe360 server. The operator of t
 	 * @return mixed[] Consent data relevant for display.
 	 */
 	private function get_display_consent_data( $consent_rec ) {
-		return array(
+		return [
 			'text'        => $consent_rec['text'],
 			'button_text' => ! empty( $consent_rec['button_text'] ) ?
 				$consent_rec['button_text'] :
@@ -345,7 +345,7 @@ When confirmed, the viewer is loaded from a Giraffe360 server. The operator of t
 			'icon_tag'    => ! empty( $consent_rec['icon_tag'] ) ?
 				$consent_rec['icon_tag'] :
 				'',
-		);
+		];
 	} // get_display_consent_data
 
 } // User_Consent

@@ -12,17 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $immonex_kickstart;
 
-$inx_skin_taxonomies       = apply_filters( 'inx_get_taxonomies', array() );
+$inx_skin_taxonomies       = apply_filters( 'inx_get_taxonomies', [] );
 $inx_skin_is_tax_archive   = is_tax( array_keys( $inx_skin_taxonomies ) );
-$inx_skin_tax_archive_args = array();
+$inx_skin_tax_archive_args = [];
 
 if ( $inx_skin_is_tax_archive ) {
 	$inx_skin_query    = get_queried_object();
-	$inx_skin_var_name = str_replace( array( 'inx_', '_' ), array( 'inx-search-', '-' ), $inx_skin_query->taxonomy );
-	if ( in_array( $inx_skin_query->taxonomy, array( 'inx_feature', 'inx_label' ), true ) ) {
+	$inx_skin_var_name = str_replace( [ 'inx_', '_' ], [ 'inx-search-', '-' ], $inx_skin_query->taxonomy );
+	if ( in_array( $inx_skin_query->taxonomy, [ 'inx_feature', 'inx_label' ], true ) ) {
 		$inx_skin_var_name .= 's';
 	}
-	$inx_skin_tax_archive_args = array( $inx_skin_var_name => $inx_skin_query->slug );
+	$inx_skin_tax_archive_args = [ $inx_skin_var_name => $inx_skin_query->slug ];
 }
 
 if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
@@ -57,15 +57,15 @@ if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 			do_action( 'inx_render_property_filters_sort' );
 			do_action(
 				'inx_render_property_list',
-				array(
+				[
 					'is_regular_archive_page' => ! $inx_skin_is_tax_archive,
-				)
+				]
 			);
 			do_action(
 				'inx_render_pagination',
-				array(
+				[
 					'is_regular_archive_page' => ! $inx_skin_is_tax_archive,
-				)
+				]
 			);
 			?>
 		</div>

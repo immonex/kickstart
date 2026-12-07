@@ -60,29 +60,29 @@ class Property_Hooks {
 		 */
 
 		if ( ! empty( $this->config['disable_detail_view_states'] ) ) {
-			add_action( 'send_headers', array( $this, 'maybe_disable_detail_view' ) );
+			add_action( 'send_headers', [ $this, 'maybe_disable_detail_view' ] );
 		}
 
 		if ( ! empty( $_GET['inx-backlink-url'] ) ) {
-			add_filter( 'template_include', array( $this, 'validate_backlink_url' ), 0 );
+			add_filter( 'template_include', [ $this, 'validate_backlink_url' ], 0 );
 		}
 
-		add_filter( 'single_template', array( $this, 'register_single_property_template' ) );
-		add_filter( 'archive_template', array( $this, 'register_property_archive_template' ) );
-		add_filter( 'pre_get_document_title', array( $this, 'update_template_document_title' ), 90 );
-		add_filter( 'document_title_parts', array( $this, 'update_template_document_title' ) );
-		add_filter( 'the_title', array( $this, 'update_template_page_title' ), 10, 2 );
-		add_filter( 'wpseo_opengraph_title', array( $this, 'update_template_page_title' ), 10, 2 );
-		add_filter( 'get_post_metadata', array( $this, 'update_template_page_featured_image' ), 10, 4 );
-		add_filter( 'post_thumbnail_id', array( $this, 'maybe_get_property_featured_image_id' ), 10, 2 );
-		add_filter( 'get_canonical_url', array( $this, 'update_template_page_canonical_url' ), 10, 2 );
-		add_filter( 'wpseo_canonical', array( $this, 'update_template_page_canonical_url' ), 10, 1 );
-		add_filter( 'wpseo_opengraph_url', array( $this, 'update_template_page_canonical_url' ), 10, 1 );
-		add_filter( 'pre_get_shortlink', array( $this, 'update_template_page_shortlink' ), 10, 4 );
-		add_filter( 'body_class', array( $this, 'maybe_add_body_class' ) );
-		add_filter( 'shortcode_atts_gallery', array( $this, 'add_gallery_image_ids' ), 10, 4 );
-		add_filter( 'page_link', array( $this, 'maybe_convert_page_link' ), 10, 2 );
-		add_filter( 'the_posts', array( $this, 'maybe_set_property_post_password' ), 10, 2 );
+		add_filter( 'single_template', [ $this, 'register_single_property_template' ] );
+		add_filter( 'archive_template', [ $this, 'register_property_archive_template' ] );
+		add_filter( 'pre_get_document_title', [ $this, 'update_template_document_title' ], 90 );
+		add_filter( 'document_title_parts', [ $this, 'update_template_document_title' ] );
+		add_filter( 'the_title', [ $this, 'update_template_page_title' ], 10, 2 );
+		add_filter( 'wpseo_opengraph_title', [ $this, 'update_template_page_title' ], 10, 2 );
+		add_filter( 'get_post_metadata', [ $this, 'update_template_page_featured_image' ], 10, 4 );
+		add_filter( 'post_thumbnail_id', [ $this, 'maybe_get_property_featured_image_id' ], 10, 2 );
+		add_filter( 'get_canonical_url', [ $this, 'update_template_page_canonical_url' ], 10, 2 );
+		add_filter( 'wpseo_canonical', [ $this, 'update_template_page_canonical_url' ], 10, 1 );
+		add_filter( 'wpseo_opengraph_url', [ $this, 'update_template_page_canonical_url' ], 10, 1 );
+		add_filter( 'pre_get_shortlink', [ $this, 'update_template_page_shortlink' ], 10, 4 );
+		add_filter( 'body_class', [ $this, 'maybe_add_body_class' ] );
+		add_filter( 'shortcode_atts_gallery', [ $this, 'add_gallery_image_ids' ], 10, 4 );
+		add_filter( 'page_link', [ $this, 'maybe_convert_page_link' ], 10, 2 );
+		add_filter( 'the_posts', [ $this, 'maybe_set_property_post_password' ], 10, 2 );
 
 		// Internal filter.
 		$is_frontend_page_request = apply_filters(
@@ -93,44 +93,44 @@ class Property_Hooks {
 		);
 
 		if ( $is_frontend_page_request && $this->config['property_details_page_id'] ) {
-			add_filter( 'request', array( $this, 'internal_page_rewrite' ), 5 );
+			add_filter( 'request', [ $this, 'internal_page_rewrite' ], 5 );
 		}
 
 		/**
 		 * OpenImmo2WP actions
 		 */
 
-		add_action( 'immonex_oi2wp_import_zip_file_processed', array( $this, 'update_min_max_transients' ), 90 );
+		add_action( 'immonex_oi2wp_import_zip_file_processed', [ $this, 'update_min_max_transients' ], 90 );
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( 'inx_render_property_contents', array( $this, 'render_property_contents' ), 10, 3 );
+		add_action( 'inx_render_property_contents', [ $this, 'render_property_contents' ], 10, 3 );
 
-		add_filter( 'inx_get_property_template_data', array( $this, 'get_property_template_data' ), 10, 2 );
-		add_filter( 'inx_get_property_images', array( $this, 'get_property_images' ), 10, 3 );
-		add_filter( 'inx_get_property_files', array( $this, 'get_property_files' ), 10, 2 );
-		add_filter( 'inx_get_property_links', array( $this, 'get_property_links' ), 10, 2 );
-		add_filter( 'inx_get_property_detail_item', array( $this, 'get_property_detail_item' ), 10, 3 );
-		add_filter( 'inx_current_property_post_id', array( $this, 'get_current_property_post_id' ) );
-		add_filter( 'inx_property_template_data_details', array( $this, 'adjust_rental_details' ), 10, 2 );
-		add_filter( 'inx_property_detail_element_output', array( $this, 'render_property_detail_element_output' ), 10, 2 );
-		add_filter( 'inx_has_detail_view', array( $this, 'has_detail_view' ), 10, 2 );
+		add_filter( 'inx_get_property_template_data', [ $this, 'get_property_template_data' ], 10, 2 );
+		add_filter( 'inx_get_property_images', [ $this, 'get_property_images' ], 10, 3 );
+		add_filter( 'inx_get_property_files', [ $this, 'get_property_files' ], 10, 2 );
+		add_filter( 'inx_get_property_links', [ $this, 'get_property_links' ], 10, 2 );
+		add_filter( 'inx_get_property_detail_item', [ $this, 'get_property_detail_item' ], 10, 3 );
+		add_filter( 'inx_current_property_post_id', [ $this, 'get_current_property_post_id' ] );
+		add_filter( 'inx_property_template_data_details', [ $this, 'adjust_rental_details' ], 10, 2 );
+		add_filter( 'inx_property_detail_element_output', [ $this, 'render_property_detail_element_output' ], 10, 2 );
+		add_filter( 'inx_has_detail_view', [ $this, 'has_detail_view' ], 10, 2 );
 
 		/**
 		 * Third Party filters
 		 */
 
-		add_filter( 'elementor/theme/need_override_location', array( $this, 'maybe_override_elementor_location' ), 10, 3 );
+		add_filter( 'elementor/theme/need_override_location', [ $this, 'maybe_override_elementor_location' ], 10, 3 );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-property-details', array( $this, 'shortcode_property_details' ) );
-		add_shortcode( 'inx-property-detail-element', array( $this, 'shortcode_property_detail_element' ) );
-		add_shortcode( 'inx-property-featured-image', array( $this, 'shortcode_property_featured_image' ) );
+		add_shortcode( 'inx-property-details', [ $this, 'shortcode_property_details' ] );
+		add_shortcode( 'inx-property-detail-element', [ $this, 'shortcode_property_detail_element' ] );
+		add_shortcode( 'inx-property-featured-image', [ $this, 'shortcode_property_featured_image' ] );
 	} // __construct
 
 	/**
@@ -205,7 +205,7 @@ class Property_Hooks {
 			return $original_template;
 		}
 
-		$inx_taxonomies = apply_filters( 'inx_get_taxonomies', array() );
+		$inx_taxonomies = apply_filters( 'inx_get_taxonomies', [] );
 
 		if (
 			is_post_type_archive( $this->config['property_post_type_name'] )
@@ -332,13 +332,13 @@ class Property_Hooks {
 			return $org_id;
 		}
 
-		remove_filter( 'get_post_metadata', array( $this, __FUNCTION__ ), 10, 4 );
+		remove_filter( 'get_post_metadata', [ $this, __FUNCTION__ ], 10, 4 );
 		$property_id = apply_filters( 'inx_current_property_post_id', null );
 		if ( ! $property_id ) {
 			return $org_id;
 		}
 		$property_featured_image_id = get_post_thumbnail_id( $property_id );
-		add_filter( 'get_post_metadata', array( $this, __FUNCTION__ ), 10, 4 );
+		add_filter( 'get_post_metadata', [ $this, __FUNCTION__ ], 10, 4 );
 
 		if ( $property_featured_image_id ) {
 			return $property_featured_image_id;
@@ -500,14 +500,14 @@ class Property_Hooks {
 	 *
 	 * @return mixed[] Property and related meta data.
 	 */
-	public function get_property_template_data( $template_data = array(), $atts = array() ) {
+	public function get_property_template_data( $template_data = [], $atts = [] ) {
 		$post_id = is_array( $atts ) && ! empty( $atts['post_id'] ) ?
 			$atts['post_id'] :
 			$this->get_current_property_post_id( 0 );
 
 		$property = $this->get_property_instance( $post_id );
 		if ( ! $property ) {
-			return array();
+			return [];
 		}
 
 		return $property->get_property_template_data( $atts );
@@ -526,7 +526,7 @@ class Property_Hooks {
 	 *
 	 * @return string Rendered template contents.
 	 */
-	public function render_property_contents( $post_id = false, $template = '', $atts = array(), $output = true ) {
+	public function render_property_contents( $post_id = false, $template = '', $atts = [], $output = true ) {
 		$post_id = $this->get_current_property_post_id( $post_id );
 
 		if ( empty( $template ) ) {
@@ -538,7 +538,7 @@ class Property_Hooks {
 			return '';
 		}
 
-		$element_atts = array();
+		$element_atts = [];
 
 		if ( count( $atts ) > 0 ) {
 			if ( ! empty( $atts['elements'] ) ) {
@@ -547,13 +547,13 @@ class Property_Hooks {
 				$shortcode_elements = explode(
 					',',
 					str_replace(
-						array( '(', ')' ),
-						array( '', '' ),
+						[ '(', ')' ],
+						[ '', '' ],
 						$atts['elements']
 					)
 				);
 			} else {
-				$shortcode_elements = array();
+				$shortcode_elements = [];
 			}
 
 			$elements = $this->current_property ?
@@ -567,7 +567,7 @@ class Property_Hooks {
 				 * overridden).
 				 */
 				foreach ( $elements as $i => $element_key ) {
-					$element_atts[ $element_key ] = array();
+					$element_atts[ $element_key ] = [];
 					foreach ( $atts as $attr_key => $attr_value ) {
 						if ( 'elements' === $attr_key ) {
 							continue;
@@ -607,17 +607,17 @@ class Property_Hooks {
 	 *
 	 * @return mixed[] List of property image objects, post IDs or URLs.
 	 */
-	public function get_property_images( $images = array(), $post_id = false, $args = array() ) {
+	public function get_property_images( $images = [], $post_id = false, $args = [] ) {
 		if ( ! $post_id ) {
 			$post_id = $this->get_current_property_post_id( 0 );
 		}
 
 		if ( ! $post_id ) {
-			return array();
+			return [];
 		}
 
-		$valid_image_types  = array( 'gallery', 'floor_plans', 'epass_images' );
-		$valid_return_types = array( 'objects', 'ids', 'urls' );
+		$valid_image_types  = [ 'gallery', 'floor_plans', 'epass_images' ];
+		$valid_return_types = [ 'objects', 'ids', 'urls' ];
 
 		$type = ! empty( $args['type'] ) ? $args['type'] : $valid_image_types[0];
 
@@ -652,13 +652,13 @@ class Property_Hooks {
 	 *
 	 * @return mixed[] Property file attachments.
 	 */
-	public function get_property_files( $files = array(), $post_id = false ) {
+	public function get_property_files( $files = [], $post_id = false ) {
 		if ( ! $post_id ) {
 			$post_id = $this->get_current_property_post_id( 0 );
 		}
 
 		if ( ! $post_id ) {
-			return array();
+			return [];
 		}
 
 		$property = $this->get_property_instance( $post_id );
@@ -676,13 +676,13 @@ class Property_Hooks {
 	 *
 	 * @return mixed[] Property links (URL + title).
 	 */
-	public function get_property_links( $links = array(), $post_id = false ) {
+	public function get_property_links( $links = [], $post_id = false ) {
 		if ( ! $post_id ) {
 			$post_id = $this->get_current_property_post_id( 0 );
 		}
 
 		if ( ! $post_id ) {
-			return array();
+			return [];
 		}
 
 		$links = get_post_meta( $post_id, "_{$this->config['plugin_prefix']}links", true );
@@ -701,7 +701,7 @@ class Property_Hooks {
 	 *
 	 * @return mixed[]|string|int|bool Item data as array or single value (false if indeterminable).
 	 */
-	public function get_property_detail_item( $item, $post_id = false, $args = array() ) {
+	public function get_property_detail_item( $item, $post_id = false, $args = [] ) {
 		if ( ! $post_id ) {
 			$post_id = $this->get_current_property_post_id( 0 );
 		}
@@ -745,7 +745,7 @@ class Property_Hooks {
 				if ( isset( $wp_query->query ) && ! empty( $wp_query->query['inx-property-id'] ) ) {
 					$post_id = $wp_query->query['inx-property-id'];
 				} else {
-					foreach ( array( 'inx-property-id', 'inx_property_id', '_inx_post_id' ) as $field_name ) {
+					foreach ( [ 'inx-property-id', 'inx_property_id', '_inx_post_id' ] as $field_name ) {
 						$temp_id = get_post_meta( get_the_ID(), $field_name, true );
 						if ( $temp_id ) {
 							$post_id = $temp_id;
@@ -787,7 +787,7 @@ class Property_Hooks {
 						untrailingslashit( $path )
 					),
 					'OBJECT',
-					array( $this->config['property_post_type_name'] )
+					[ $this->config['property_post_type_name'] ]
 				);
 
 				if ( $post ) {
@@ -835,7 +835,7 @@ class Property_Hooks {
 		}
 
 		if ( empty( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		} else {
 			$atts = array_filter(
 				$atts,
@@ -867,7 +867,7 @@ class Property_Hooks {
 	 * @return string Rendered shortcode contents.
 	 */
 	public function shortcode_property_detail_element( $atts ) {
-		$default_atts = array(
+		$default_atts = [
 			'post_id'      => '',
 			'name'         => '',
 			'group'        => '',
@@ -875,7 +875,7 @@ class Property_Hooks {
 			'template'     => '{value}',
 			'convert_urls' => false,
 			'if_empty'     => '',
-		);
+		];
 
 		$shortcode_atts = $this->utils['string']->decode_special_chars(
 			shortcode_atts( $default_atts, $atts, 'inx-property-detail-element' )
@@ -925,10 +925,10 @@ class Property_Hooks {
 			 * Try to retrieve an OpenImmo value based on its name stated in
 			 * the mapping table used to import it.
 			 */
-			$args = array(
+			$args = [
 				'name'       => $name,
 				'value_only' => false,
-			);
+			];
 
 			if ( ! empty( $shortcode_atts['group'] ) ) {
 				$args['group'] = trim( sanitize_text_field( $shortcode_atts['group'] ) );
@@ -1028,7 +1028,7 @@ class Property_Hooks {
 		$rendered_content = apply_filters(
 			'inx_property_detail_element_output',
 			$value,
-			array(
+			[
 				'name'          => $name,
 				'initial_value' => $value,
 				'raw_value'     => $raw_value,
@@ -1038,7 +1038,7 @@ class Property_Hooks {
 				'detail_item'   => $detail_item,
 				'post_id'       => $property_id,
 				'immobilie'     => $immobilie,
-			)
+			]
 		);
 
 		return $rendered_content;
@@ -1082,10 +1082,10 @@ class Property_Hooks {
 		}
 
 		// Special case: Ensure that german terms are always replaced.
-		$replace = array(
-			array( 'Käufer', __( 'Seller', 'immonex-kickstart' ), __( 'Buyer', 'immonex-kickstart' ) ),
-			array( 'Mieter', __( 'Landlord', 'immonex-kickstart' ), __( 'Tenant', 'immonex-kickstart' ) ),
-		);
+		$replace = [
+			[ 'Käufer', __( 'Seller', 'immonex-kickstart' ), __( 'Buyer', 'immonex-kickstart' ) ],
+			[ 'Mieter', __( 'Landlord', 'immonex-kickstart' ), __( 'Tenant', 'immonex-kickstart' ) ],
+		];
 
 		foreach ( $details['preise'] as $i => $item ) {
 			if ( preg_match( '/preise\.(innen|aussen)_courtage/', $item['name'] ) ) {
@@ -1106,7 +1106,7 @@ class Property_Hooks {
 	 *
 	 * @return string Rendered output value based on the given template string.
 	 */
-	public function render_property_detail_element_output( $org_value, $meta = array() ) {
+	public function render_property_detail_element_output( $org_value, $meta = [] ) {
 		if ( empty( $org_value ) ) {
 			return $meta['if_empty'];
 		}
@@ -1117,7 +1117,7 @@ class Property_Hooks {
 		 * There might be situations where the specified value is an array,
 		 * therefore single values are generally converted to arrays.
 		 */
-		$values = is_array( $org_value ) ? $org_value : array( $org_value );
+		$values = is_array( $org_value ) ? $org_value : [ $org_value ];
 
 		if ( count( $template_tags ) > 0 ) {
 			$rendered_value = $meta['template'];
@@ -1125,7 +1125,7 @@ class Property_Hooks {
 			foreach ( $template_tags as $tag ) {
 				switch ( $tag['tag'] ) {
 					case 'value':
-						$replace_by_multi = array();
+						$replace_by_multi = [];
 
 						foreach ( $values as $value ) {
 							if ( is_array( $value ) ) {
@@ -1221,12 +1221,12 @@ class Property_Hooks {
 			}
 
 			$property_post = ! empty( $request['p'] ) ?
-				array( get_post( (int) $request['p'] ) ) :
+				[ get_post( (int) $request['p'] ) ] :
 				get_posts(
-					array(
+					[
 						'post_type' => $this->config['property_post_type_name'],
 						'name'      => $request['name'],
-					)
+					]
 				);
 
 			if ( empty( $property_post ) ) {
@@ -1302,7 +1302,7 @@ class Property_Hooks {
 	 * @param string $import_zip_file Recently processed ZIP import file (full path).
 	 */
 	public function update_min_max_transients( $import_zip_file ) {
-		$area_types = array(
+		$area_types = [
 			'primary',
 			'living',
 			'commercial',
@@ -1316,7 +1316,7 @@ class Property_Hooks {
 			'misc',
 			'garden',
 			'total',
-		);
+		];
 
 		foreach ( $area_types as $type ) {
 			$area_max = $this->api->get_area_max( $type, true, 0 );
@@ -1439,7 +1439,7 @@ class Property_Hooks {
 			return $out;
 		}
 
-		$valid_types = array( 'gallery', 'floor_plans', 'epass_images' );
+		$valid_types = [ 'gallery', 'floor_plans', 'epass_images' ];
 		$type        = ! empty( $atts['type'] ) && in_array( strtolower( $atts['type'] ), $valid_types, true ) ?
 			strtolower( $atts['type'] ) : 'gallery';
 
@@ -1498,9 +1498,9 @@ class Property_Hooks {
 			return $posts;
 		}
 
-		remove_filter( 'the_posts', array( $this, 'maybe_set_property_post_password' ), 10 );
+		remove_filter( 'the_posts', [ $this, 'maybe_set_property_post_password' ], 10 );
 		$property_post_id = apply_filters( 'inx_current_property_post_id', 0 );
-		add_filter( 'the_posts', array( $this, 'maybe_set_property_post_password' ), 10, 2 );
+		add_filter( 'the_posts', [ $this, 'maybe_set_property_post_password' ], 10, 2 );
 
 		if ( ! $property_post_id ) {
 			return $posts;
@@ -1537,7 +1537,7 @@ class Property_Hooks {
 	 * @return mixed[] Array of structured tag data.
 	 */
 	private function extract_template_tags( $template ) {
-		$tags = array();
+		$tags = [];
 
 		$found = preg_match_all( '/{([a-zA-Z0-9_,:;\-\(\)\<\> ]+)}/', $template, $raw_tags );
 
@@ -1546,11 +1546,11 @@ class Property_Hooks {
 				$tag_parts = explode( ',', $raw_tag );
 				$tag       = array_shift( $tag_parts );
 
-				$tags[] = array(
+				$tags[] = [
 					'tag'     => $tag,
 					'raw_tag' => "{{$raw_tag}}",
 					'args'    => $tag_parts,
-				);
+				];
 			}
 		}
 

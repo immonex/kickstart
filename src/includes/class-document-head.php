@@ -36,8 +36,8 @@ class Document_Head {
 	public function __construct( $bootstrap_data ) {
 		$this->data = $bootstrap_data;
 
-		add_action( 'wp_head', array( $this, 'start_head_buffering' ), 0 );
-		add_action( 'wp_head', array( $this, 'stop_head_buffering' ), PHP_INT_MAX );
+		add_action( 'wp_head', [ $this, 'start_head_buffering' ], 0 );
+		add_action( 'wp_head', [ $this, 'stop_head_buffering' ], PHP_INT_MAX );
 	} // __construct
 
 	/**

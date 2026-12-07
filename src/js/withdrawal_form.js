@@ -128,10 +128,15 @@ function initTurnstile(form, submitEl, resultEl) {
 			sitekey: inx_state.withdrawal.ts_sitekey,
 			appearance: 'always',
 			retry: 'never',
+			'refresh-expired': 'never', // Prevents auto-refresh after 5 minutes.
 			callback: function (token) {
 				submitEl.attr('disabled', false)
 				resultEl[0].className = 'inx-withdrawal-form__result uk-margin'
 				submitFormData(form, submitEl, resultEl)
+
+				// Remove the widget so it cannot fire again in the background.
+				turnstile.remove(tsWidgetID)
+				tsEl.removeAttribute('widget-id')
 			},
 			'error-callback': function(errorCode) {
 				console.error('Turnstile error:', errorCode)
@@ -143,17 +148,25 @@ function initTurnstile(form, submitEl, resultEl) {
 		tsEl.setAttribute('widget-id', tsWidgetID)
 	}
 
-	// const form = submitEl.parentsUntil('.inx-withdrawal-form').parent()
 	const consentEl = form.find('.inx-withdrawal-form__consent-text')
 
-	let div = document.createElement('div')
-	div.setAttribute('class', 'inx-withdrawal-form__turnstile')
-	consentEl.append(div)
+	// Avoid appending duplicate container divs if the user submits a second time
+	let div = consentEl.find('.inx-team-contact-form__turnstile')[0]
+	if (!div) {
+		let div = document.createElement('div')
+		div.setAttribute('class', 'inx-withdrawal-form__turnstile')
+		consentEl.append(div)
+	}
 
-	const script = document.createElement('script')
-	script.setAttribute('src', 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=inxkickRenderTurnstile')
-	script.setAttribute('defer', '')
-	document.head.appendChild(script)
+	// Only inject api.js once.
+	if (typeof window.turnstile !== 'undefined') {
+		window.inxkickRenderTurnstile()
+	} else {
+		const script = document.createElement('script')
+		script.setAttribute('src', 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=inxkickRenderTurnstile')
+		script.setAttribute('defer', '')
+		document.head.appendChild(script)
+	}
 } // initTurnstile
 
 export { init }

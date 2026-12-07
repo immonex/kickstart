@@ -42,12 +42,12 @@ if ( $inx_skin_company || $inx_skin_address ) {
 	}
 }
 
-$inx_skin_groups        = array( 'kontakt' );
+$inx_skin_groups        = [ 'kontakt' ];
 $inx_skin_details       = $utils['data']->get_group_items( $template_data['details'], $inx_skin_groups );
-$inx_skin_details_split = array(
-	'direct'      => array(),
-	'head_office' => array(),
-);
+$inx_skin_details_split = [
+	'direct'      => [],
+	'head_office' => [],
+];
 
 if ( count( $inx_skin_details ) > 0 ) {
 	$inx_skin_email_direct          = '';

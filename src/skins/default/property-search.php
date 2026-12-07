@@ -12,12 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $inx_skin_main_element_id = ! empty( $template_data['cid'] ) ? $template_data['cid'] : 'inx-property-search';
 $inx_skin_dynamic_update  = ! empty( $template_data['dynamic-update'] ) ? $template_data['dynamic-update'] : '';
-$inx_skin_rendering_atts  = array(
+$inx_skin_rendering_atts  = [
 	'cid'                    => $inx_skin_main_element_id,
 	'search_main_element_id' => $inx_skin_main_element_id,
 	'render_count'           => ! empty( $template_data['render_count'] ) ? $template_data['render_count'] : 0,
 	'extended_count'         => $template_data['extended_count'],
-);
+];
 
 foreach ( $template_data as $inx_skin_key => $inx_skin_value ) {
 	if ( 'force-' === substr( $inx_skin_key, 0, 6 ) ) {

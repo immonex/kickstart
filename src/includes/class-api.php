@@ -31,7 +31,7 @@ class API {
 	 *
 	 * @var mixed[]
 	 */
-	private $cache = array();
+	private $cache = [];
 
 	/**
 	 * Constructor
@@ -61,7 +61,7 @@ class API {
 	 *
 	 * @return int[] Selected min/max and range values.
 	 */
-	public function get_primary_price_min_max( $ignore_cache = false, $default_values = array( 0, 500000, 0, 500000, 0, 500 ), $force_values = false ) {
+	public function get_primary_price_min_max( $ignore_cache = false, $default_values = [ 0, 500000, 0, 500000, 0, 500 ], $force_values = false ) {
 		global $wpdb;
 
 		$forced_values = $this->sanitize_forced_primary_price_min_max_values(
@@ -94,7 +94,7 @@ class API {
 		}
 
 		$field_prefix = '_' . $this->config['plugin_prefix'];
-		$min_max      = is_array( $default_values ) && 6 === count( $default_values ) ? $default_values : array( 0, 0, 0, 0, 0, 0 );
+		$min_max      = is_array( $default_values ) && 6 === count( $default_values ) ? $default_values : [ 0, 0, 0, 0, 0, 0 ];
 
 		$force_values = $forced_values['sanitized'];
 
@@ -104,10 +104,10 @@ class API {
 			}
 		}
 
-		$marketing_types = array(
+		$marketing_types = [
 			'sale' => 1,
 			'rent' => 0,
-		);
+		];
 
 		foreach ( $marketing_types as $key => $is_sale ) {
 			$min_index = $is_sale ? 2 : 4;
@@ -201,7 +201,7 @@ class API {
 
 		if ( apply_filters( 'inxkick_enable_fallback_cache', false ) ) {
 			// Fallback cache option.
-			$min_max_option = array_merge( $min_max, array( time() + 86400 ) );
+			$min_max_option = array_merge( $min_max, [ time() + 86400 ] );
 			update_option( $transient_key, $min_max_option, true );
 		}
 
@@ -227,7 +227,7 @@ class API {
 	public function get_area_max( $type, $ignore_cache = false, $default_value = 400 ) {
 		global $wpdb;
 
-		$valid_area_types = array(
+		$valid_area_types = [
 			'primary',
 			'living',
 			'commercial',
@@ -241,7 +241,7 @@ class API {
 			'misc',
 			'garden',
 			'total',
-		);
+		];
 		if ( ! in_array( $type, $valid_area_types, true ) ) {
 			return $default_value;
 		}
@@ -301,7 +301,7 @@ class API {
 
 		if ( apply_filters( 'inxkick_enable_fallback_cache', false ) ) {
 			// Fallback cache option.
-			$roundup_max_option = array( $roundup_max, time() + 86400 );
+			$roundup_max_option = [ $roundup_max, time() + 86400 ];
 			update_option( $transient_key, $roundup_max_option, true );
 		}
 
@@ -320,11 +320,11 @@ class API {
 	 */
 	public function get_author_query( $authors ) {
 		if ( ! is_array( $authors ) ) {
-			$authors = array( $authors );
+			$authors = [ $authors ];
 		}
 
-		$include_authors = array();
-		$exclude_authors = array();
+		$include_authors = [];
+		$exclude_authors = [];
 
 		foreach ( $authors as $author ) {
 			$exclude = '-' === $author[0];
@@ -351,15 +351,15 @@ class API {
 		}
 
 		if ( ! empty( $include_authors ) ) {
-			return array(
+			return [
 				'type'     => 'author__in',
 				'user_ids' => $include_authors,
-			);
+			];
 		} elseif ( ! empty( $exclude_authors ) ) {
-			return array(
+			return [
 				'type'     => 'author__not_in',
 				'user_ids' => $exclude_authors,
-			);
+			];
 		}
 
 		return false;
@@ -442,16 +442,16 @@ class API {
 	 *
 	 * @return int[] Post IDs.
 	 */
-	public function get_property_ids( $references = false, $post_status = 'publish', $suppress_filters = true, $custom_args = array() ) {
+	public function get_property_ids( $references = false, $post_status = 'publish', $suppress_filters = true, $custom_args = [] ) {
 		$args = array_merge(
-			array(
+			[
 				'post_type'                     => $this->config['property_post_type_name'],
 				'post_status'                   => $post_status,
 				'posts_per_page'                => -1,
 				'fields'                        => 'ids',
 				'suppress_filters'              => $suppress_filters,
 				'suppress_pre_get_posts_filter' => $suppress_filters,
-			),
+			],
 			$custom_args
 		);
 
@@ -461,20 +461,20 @@ class API {
 
 		if ( ! apply_filters( 'inxkick_disable_reference_queries', false ) ) {
 			if ( ! $references || 'no' === $references ) {
-				$args['meta_query'] = array(
-					array(
+				$args['meta_query'] = [
+					[
 						'key'     => '_immonex_is_reference',
 						'value'   => 1,
 						'compare' => '!=',
-					),
-				);
+					],
+				];
 			} elseif ( 'only' === $references ) {
-				$args['meta_query'] = array(
-					array(
+				$args['meta_query'] = [
+					[
 						'key'   => '_immonex_is_reference',
 						'value' => 1,
-					),
-				);
+					],
+				];
 			}
 		}
 
@@ -507,7 +507,7 @@ class API {
 			ARRAY_A
 		);
 
-		$coords = array();
+		$coords = [];
 
 		if ( ! empty( $result ) ) {
 			foreach ( $result as $item ) {
@@ -519,10 +519,10 @@ class API {
 					continue;
 				}
 
-				$coords[ $item['post_id'] ] = array(
+				$coords[ $item['post_id'] ] = [
 					'lat' => $item['lat'],
 					'lng' => $item['lng'],
-				);
+				];
 			}
 		}
 
@@ -626,13 +626,13 @@ class API {
 	 */
 	private function sanitize_forced_primary_price_min_max_values( $force_values ) {
 		if ( ! is_array( $force_values ) || empty( $force_values ) ) {
-			return array(
-				'sanitized' => array( false, false, false, false, false, false ),
+			return [
+				'sanitized' => [ false, false, false, false, false, false ],
 				'complete'  => false,
-			);
+			];
 		}
 
-		$sanitized = array();
+		$sanitized = [];
 
 		for ( $i = 0; $i < 6; $i++ ) {
 			$sanitized[ $i ] = isset( $force_values[ $i ] )
@@ -643,7 +643,7 @@ class API {
 
 		for ( $i = 0; $i < 6; $i++ ) {
 			if ( 0 === $i % 2 && false !== $sanitized[ $i ] && false !== $sanitized[ $i + 1 ] ) {
-				$pair                = array( $sanitized[ $i ], $sanitized[ $i + 1 ] );
+				$pair                = [ $sanitized[ $i ], $sanitized[ $i + 1 ] ];
 				$sanitized[ $i ]     = min( $pair );
 				$sanitized[ $i + 1 ] = max( $pair );
 			}
@@ -656,10 +656,10 @@ class API {
 			$sanitized[1] = max( $sanitized[3], $sanitized[5] );
 		}
 
-		return array(
+		return [
 			'sanitized' => $sanitized,
 			'complete'  => ! in_array( false, $sanitized, true ),
-		);
+		];
 	} // sanitize_forced_primary_price_min_max_values
 
 	/**

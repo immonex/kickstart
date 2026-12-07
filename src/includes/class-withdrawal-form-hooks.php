@@ -52,15 +52,15 @@ class Withdrawal_Form_Hooks {
 	 * @since 1.17.0
 	 */
 	public function init() {
-		add_action( "{$this->config['plugin_prefix']}render_withdrawal_form", array( $this, 'render_form' ), 10, 3 );
-		add_action( "wp_ajax_{$this->config['plugin_prefix']}submit_withdrawal_form", array( $this, 'process_submission' ) );
-		add_action( "wp_ajax_nopriv_{$this->config['plugin_prefix']}submit_withdrawal_form", array( $this, 'process_submission' ) );
+		add_action( "{$this->config['plugin_prefix']}render_withdrawal_form", [ $this, 'render_form' ], 10, 3 );
+		add_action( "wp_ajax_{$this->config['plugin_prefix']}submit_withdrawal_form", [ $this, 'process_submission' ] );
+		add_action( "wp_ajax_nopriv_{$this->config['plugin_prefix']}submit_withdrawal_form", [ $this, 'process_submission' ] );
 
 		// Internal filter.
-		add_filter( 'inxkick_get_withdrawal_form_field_keys', array( $this, 'get_form_keys' ), 10, 2 );
+		add_filter( 'inxkick_get_withdrawal_form_field_keys', [ $this, 'get_form_keys' ], 10, 2 );
 
-		add_shortcode( 'inx-withdrawal-form', array( $this, 'shortcode_withdrawal_form' ) );
-		add_shortcode( 'inx-withdrawal-form-confirmation-message', array( $this, 'shortcode_confirmation_message' ) );
+		add_shortcode( 'inx-withdrawal-form', [ $this, 'shortcode_withdrawal_form' ] );
+		add_shortcode( 'inx-withdrawal-form-confirmation-message', [ $this, 'shortcode_confirmation_message' ] );
 	} // __construct
 
 	/**
@@ -74,7 +74,7 @@ class Withdrawal_Form_Hooks {
 	 *
 	 * @return string Rendered template contents.
 	 */
-	public function render_form( $template = '', $atts = array(), $output = true ) {
+	public function render_form( $template = '', $atts = [], $output = true ) {
 		if ( ! $template ) {
 			$template = 'withdrawal-form';
 		}
@@ -156,14 +156,14 @@ class Withdrawal_Form_Hooks {
 	 *
 	 * @return string Rendered shortcode contents.
 	 */
-	public function shortcode_withdrawal_form( $atts = array() ) {
-		$supported_atts = array(
+	public function shortcode_withdrawal_form( $atts = [] ) {
+		$supported_atts = [
 			'introtext'    => '',
 			'consent_text' => '',
-		);
+		];
 
 		$shortcode_atts = $this->utils['string']->decode_special_chars(
-			shortcode_atts( $supported_atts, $atts, "{$prefix}property-map" )
+			shortcode_atts( $supported_atts, $atts, "{$this->config['plugin_prefix']}withdrawal-form" )
 		);
 
 		return $this->render_form( 'withdrawal-form', $shortcode_atts, false );
@@ -178,7 +178,7 @@ class Withdrawal_Form_Hooks {
 	 *
 	 * @return string Rendered shortcode contents.
 	 */
-	public function shortcode_confirmation_message( $atts = array() ) {
+	public function shortcode_confirmation_message( $atts = [] ) {
 		return wp_sprintf(
 			'<div class="inx-withdrawal-form-confirmation-message">%s</div>',
 			$this->config['withdrawal_form_submission_conf_msg']

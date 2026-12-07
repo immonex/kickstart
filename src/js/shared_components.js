@@ -39,9 +39,13 @@ Function.prototype.inxThrottle = function(minimumDistance) {
 } // inxThrottle
 
 function getBacklinkURL(disablePagination = true) {
-	const tempURL = inx_state.search.backlink_url ?
-		new URL(inx_state.search.backlink_url) :
-		window.location
+	let sourceURL = inx_state.search.backlink_url || window.location
+
+	if (sourceURL.substring(0, 2) === '//') {
+		sourceURL = window.location.protocol + sourceURL
+	}
+
+	const tempURL = new URL(sourceURL)
 
 	for (const param of tempURL.searchParams) {
 		if (param[0].substring(0, 6) === 'inx-r-') {

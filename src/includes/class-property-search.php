@@ -57,7 +57,7 @@ class Property_Search {
 
 		$this->api = new API( $config, $utils );
 
-		add_filter( 'inx_required_property_custom_field_defaults', array( $this, 'add_fulltext_search_fields_to_required_cf' ) );
+		add_filter( 'inx_required_property_custom_field_defaults', [ $this, 'add_fulltext_search_fields_to_required_cf' ] );
 	} // __construct
 
 	/**
@@ -70,7 +70,7 @@ class Property_Search {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render_form( $template = '', $atts = array() ) {
+	public function render_form( $template = '', $atts = [] ) {
 		global $wp;
 
 		if ( empty( $template ) ) {
@@ -80,9 +80,9 @@ class Property_Search {
 		/**
 		 * Check for special GET variables and preserve their values (hidden fields).
 		 */
-		$preserve_get_vars = apply_filters( 'inx_special_query_vars', array(), $this->config['public_prefix'] );
+		$preserve_get_vars = apply_filters( 'inx_special_query_vars', [], $this->config['public_prefix'] );
 		if ( empty( $preserve_get_vars ) || ! is_array( $preserve_get_vars ) ) {
-			$preserve_get_vars = array();
+			$preserve_get_vars = [];
 		}
 
 		if ( ! empty( $_GET ) ) {
@@ -98,14 +98,14 @@ class Property_Search {
 					'inx-search-' !== substr( $var_name, 0, 11 ) &&
 					'e-page-' !== substr( $var_name, 0, 7 ) && // Exclude Elementor pagination.
 					! isset( $preserve_get_vars[ $var_name ] ) &&
-					! in_array( $var_name, array( 'page', 'paged' ), true )
+					! in_array( $var_name, [ 'page', 'paged' ], true )
 				) {
 					$preserve_get_vars[] = $var_name;
 				}
 			}
 		}
 
-		$hidden_fields = array();
+		$hidden_fields = [];
 		if ( count( $preserve_get_vars ) > 0 ) {
 			foreach ( $preserve_get_vars as $var_name ) {
 				$value = ! empty( $atts[ $var_name ] ) ?
@@ -122,10 +122,10 @@ class Property_Search {
 
 				// Exception: inx-sort must always be present for dynamic content updates to work.
 				if ( false !== $value || 'inx-sort' === $var_name ) {
-					$hidden_fields[ $var_name ] = array(
+					$hidden_fields[ $var_name ] = [
 						'name'  => $var_name,
 						'value' => $value,
-					);
+					];
 				}
 			}
 		}
@@ -152,7 +152,7 @@ class Property_Search {
 			$attr_element_ids = false;
 		}
 
-		$elements         = array();
+		$elements         = [];
 		$enabled_elements = $this->get_search_form_elements( true, false, false, $atts );
 
 		if ( count( $enabled_elements ) > 0 ) {
@@ -186,10 +186,10 @@ class Property_Search {
 					}
 
 					if ( $value ) {
-						$hidden_fields[ $public_id ] = array(
+						$hidden_fields[ $public_id ] = [
 							'name'  => $public_id,
 							'value' => $value,
-						);
+						];
 					}
 				}
 			}
@@ -198,7 +198,7 @@ class Property_Search {
 		if ( count( $elements ) > 0 ) {
 			if ( ! empty( $attr_element_ids ) ) {
 				$available_element_ids = array_keys( $elements );
-				$include_elements      = array();
+				$include_elements      = [];
 
 				foreach ( $attr_element_ids as $id ) {
 					$force_extended     = '+' === substr( $id, -1 );
@@ -243,10 +243,10 @@ class Property_Search {
 					 * Preserve the value of an excluded element as hidden field
 					 * if it has been set via shortcode attribute.
 					 */
-					$hidden_fields[ $public_id ] = array(
+					$hidden_fields[ $public_id ] = [
 						'name'  => $public_id,
 						'value' => $atts[ $public_id ],
-					);
+					];
 				}
 
 				if ( isset( $elements[ $id ] ) && '-autocomplete' === substr( $element['type'], -13 ) ) {
@@ -283,7 +283,7 @@ class Property_Search {
 		$form_action_autodetect = '';
 		$current_url            = apply_filters(
 			'inx_fix_multilingual_home_url',
-			$this->utils['string']->get_nopaging_url( false, array( 'page', 'paged', 'page_id' ) )
+			$this->utils['string']->get_nopaging_url( false, [ 'page', 'paged', 'page_id' ] )
 		);
 
 		if ( false === strpos( $current_url, '?' ) ) {
@@ -339,13 +339,13 @@ class Property_Search {
 		$template_data = array_merge(
 			$this->config,
 			$atts,
-			array(
+			[
 				'form_action'            => $form_action,
 				'form_action_autodetect' => $form_action_autodetect,
 				'hidden_fields'          => $hidden_fields,
 				'elements'               => $elements,
 				'extended_count'         => $extended_count,
-			)
+			]
 		);
 
 		$template_content = $this->utils['template']->render_php_template( $template, $template_data, $this->utils );
@@ -367,7 +367,7 @@ class Property_Search {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render_element( $id, $element, $atts = array() ) {
+	public function render_element( $id, $element, $atts = [] ) {
 		$plugin_prefix = $this->config['plugin_prefix'];
 		$public_prefix = $this->config['public_prefix'];
 
@@ -394,7 +394,7 @@ class Property_Search {
 				} elseif ( '_area_min_max' === substr( $value, -13 ) ) {
 					$area_type = substr( $value, 0, strlen( $value ) - 13 );
 					$area_max  = $this->api->get_area_max( $area_type );
-					$min_max   = apply_filters( 'inx_search_form_area_min_max_value', array( 0, $area_max ), $area_type );
+					$min_max   = apply_filters( 'inx_search_form_area_min_max_value', [ 0, $area_max ], $area_type );
 
 					$min_max_str = '0,400';
 					if ( is_array( $min_max ) && 2 === count( $min_max ) ) {
@@ -422,22 +422,22 @@ class Property_Search {
 				case 'tax-select':
 				case 'tax-checkbox':
 				case 'tax-radio':
-					$include = array();
-					$args    = array(
+					$include = [];
+					$args    = [
 						'taxonomy'   => $element['key'],
 						'orderby'    => 'name',
 						'order'      => 'ASC',
 						'hide_empty' => true,
-						'include'    => array(),
-					);
+						'include'    => [],
+					];
 
-					$core_taxonomies = array(
+					$core_taxonomies = [
 						'location',
 						'type_of_use',
 						'property_type',
 						'marketing_type',
 						'feature',
-					);
+					];
 
 					foreach ( $core_taxonomies as $tax ) {
 						$force_att = 'force-' . str_replace( '_', '-', $tax );
@@ -454,22 +454,22 @@ class Property_Search {
 						$atts['references'] = $this->utils['data']->get_query_var_value( "{$public_prefix}references" );
 					}
 
-					$property_meta_query = array();
+					$property_meta_query = [];
 					$this->add_reference_meta_queries( $property_meta_query, $atts, false );
 					$this->add_masters_queries( $property_meta_query, $atts, false );
 					$this->add_special_flag_queries( $property_meta_query, $atts, false );
 					$this->add_country_query( $property_meta_query, $atts, false );
 
 					if ( ! empty( $property_meta_query ) ) {
-						$property_query_args = array(
+						$property_query_args = [
 							'meta_query' => $property_meta_query,
-						);
+						];
 						$args['object_ids']  = $this->api->get_property_ids( false, 'publish', true, $property_query_args );
 					} elseif ( ! empty( $include ) ) {
 						$args['include'] = $include;
 					}
 
-					$options = array();
+					$options = [];
 					$args    = apply_filters( 'inx_search_form_element_tax_args', $args, $id, $element, $atts );
 					$terms   = get_terms( $args );
 
@@ -485,7 +485,7 @@ class Property_Search {
 							$top_level_only
 						);
 
-						$top_level_options = array();
+						$top_level_options = [];
 						if ( ! empty( $terms ) ) {
 							foreach ( $terms as $term ) {
 								if ( 0 === $term->parent ) {
@@ -511,7 +511,7 @@ class Property_Search {
 						if ( ! empty( $element['multiple'] ) ) {
 							$element['value'] = $this->utils['string']->split_list_string( $value, 'list_or_single' );
 						}
-						$values = is_array( $element['value'] ) ? $element['value'] : array( $element['value'] );
+						$values = is_array( $element['value'] ) ? $element['value'] : [ $element['value'] ];
 
 						foreach ( $values as $value ) {
 							if ( ! is_string( $value ) || empty( $value ) || '-' !== $value[0] ) {
@@ -546,7 +546,7 @@ class Property_Search {
 
 								$options = array_merge(
 									array_slice( $options, 0, $option_pos, true ),
-									array( $value => $excluded_option_text ),
+									[ $value => $excluded_option_text ],
 									$remaining_options
 								);
 							}
@@ -605,7 +605,7 @@ class Property_Search {
 		) {
 			if (
 				( true === $element['default'] || false !== strpos( $element['type'], 'radio' ) ) &&
-				in_array( $element['type'], array( 'select', 'tax-select', 'radio', 'tax-radio' ), true ) &&
+				in_array( $element['type'], [ 'select', 'tax-select', 'radio', 'tax-radio' ], true ) &&
 				! empty( $element['options'] )
 			) {
 				$value = array_keys( $element['options'] )[0];
@@ -617,11 +617,11 @@ class Property_Search {
 		$template_data = array_merge(
 			$this->config,
 			$atts,
-			array(
+			[
 				'element_id'    => $public_id,
 				'element_value' => $value,
 				'element'       => $element,
-			)
+			]
 		);
 
 		if ( empty( $atts['template'] ) && empty( $element['type'] ) ) {
@@ -654,7 +654,7 @@ class Property_Search {
 			return '';
 		}
 
-		$country_names = array();
+		$country_names = [];
 
 		foreach ( $country_codes_split as $code ) {
 			$country = Geo_Data::get_country_data( $code );
@@ -684,7 +684,7 @@ class Property_Search {
 	 */
 	private function get_tax_main_entries_by_slug( $taxonomy, $slug_string ) {
 		$slugs    = explode( ',', $slug_string );
-		$term_ids = array();
+		$term_ids = [];
 
 		if ( count( $slugs ) > 0 ) {
 			foreach ( $slugs as $raw_slug ) {
@@ -710,10 +710,10 @@ class Property_Search {
 	 *
 	 * @return string[] Custom field names.
 	 */
-	public function get_fulltext_search_fields( $fields = array() ) {
+	public function get_fulltext_search_fields( $fields = [] ) {
 		$prefix = '_' . $this->config['plugin_prefix'];
 
-		$fields = array(
+		$fields = [
 			"{$prefix}property_title",
 			"{$prefix}property_descr",
 			"{$prefix}short_descr",
@@ -723,7 +723,7 @@ class Property_Search {
 			"{$prefix}property_id",
 			"{$prefix}full_address",
 			"{$prefix}street",
-		);
+		];
 
 		return apply_filters( 'inx_fulltext_search_fields', $fields );
 	} // get_fulltext_search_fields
@@ -739,7 +739,7 @@ class Property_Search {
 	 */
 	public function add_fulltext_search_fields_to_required_cf( $defaults ) {
 		$ft_fields         = $this->get_fulltext_search_fields();
-		$ft_field_defaults = array();
+		$ft_field_defaults = [];
 
 		foreach ( $ft_fields as $field ) {
 			$ft_field_defaults[ $field ] = '';
@@ -761,9 +761,9 @@ class Property_Search {
 	 *
 	 * @return mixed[] Search form elements.
 	 */
-	public function get_search_form_elements( $enabled_only = false, $always_include_default_elements = false, $suppress_filters = false, $rendering_atts = array() ) {
-		$all_elements = array(
-			'title-desc'               => array(
+	public function get_search_form_elements( $enabled_only = false, $always_include_default_elements = false, $suppress_filters = false, $rendering_atts = [] ) {
+		$all_elements = [
+			'title-desc'               => [
 				'description' => __( 'Regular post title and content – for special cases only!', 'immonex-kickstart' )
 					. ' (' . __( 'fulltext search field', 'immonex-kickstart' ) . ')',
 				'enabled'     => true,
@@ -777,8 +777,8 @@ class Property_Search {
 				'placeholder' => __( 'Keyword', 'immonex-kickstart' ),
 				'class'       => '',
 				'order'       => 5,
-			),
-			'description'              => array(
+			],
+			'description'              => [
 				'description' => __( 'Title/Contents and ID fields', 'immonex-kickstart' )
 					. ' (' . __( 'fulltext search field', 'immonex-kickstart' ) . ')',
 				'enabled'     => true,
@@ -792,8 +792,8 @@ class Property_Search {
 				'placeholder' => __( 'Keyword or Property ID', 'immonex-kickstart' ),
 				'class'       => '',
 				'order'       => 10,
-			),
-			'type-of-use'              => array(
+			],
+			'type-of-use'              => [
 				'description'  => __( 'Type of use', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term selection', 'immonex-kickstart' ) . ')',
 				'enabled'      => true,
@@ -809,8 +809,8 @@ class Property_Search {
 				'default'      => '',
 				'class'        => '',
 				'order'        => 15,
-			),
-			'property-type'            => array(
+			],
+			'property-type'            => [
 				'description'        => __( 'Property type', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term selection', 'immonex-kickstart' ) . ')',
 				'enabled'            => true,
@@ -828,8 +828,8 @@ class Property_Search {
 				'default'            => '',
 				'class'              => '',
 				'order'              => 20,
-			),
-			'marketing-type'           => array(
+			],
+			'marketing-type'           => [
 				'description'  => __( 'Marketing type', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term selection', 'immonex-kickstart' ) . ')',
 				'enabled'      => true,
@@ -847,8 +847,8 @@ class Property_Search {
 				'default'      => '',
 				'class'        => '',
 				'order'        => 30,
-			),
-			'locality'                 => array(
+			],
+			'locality'                 => [
 				'description'  => __( 'Locality', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term selection', 'immonex-kickstart' ) . ')',
 				'enabled'      => true,
@@ -864,8 +864,8 @@ class Property_Search {
 				'default'      => '',
 				'class'        => '',
 				'order'        => 40,
-			),
-			'project'                  => array(
+			],
+			'project'                  => [
 				'description'        => __( 'Project', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term selection', 'immonex-kickstart' ) . ')',
 				'enabled'            => true,
@@ -881,8 +881,8 @@ class Property_Search {
 				'default'            => '',
 				'class'              => '',
 				'order'              => 45,
-			),
-			'min-rooms'                => array(
+			],
+			'min-rooms'                => [
 				'description'  => __( 'Minimum rooms', 'immonex-kickstart' )
 					. ' (' . __( 'value slider', 'immonex-kickstart' ) . ')',
 				'enabled'      => true,
@@ -901,8 +901,8 @@ class Property_Search {
 				'label'        => __( 'Min. Rooms', 'immonex-kickstart' ),
 				'class'        => '',
 				'order'        => 50,
-			),
-			'min-area'                 => array(
+			],
+			'min-area'                 => [
 				'description'  => __( 'Minimum area', 'immonex-kickstart' )
 					. ' (' . __( 'value slider', 'immonex-kickstart' ) . ')',
 				'enabled'      => true,
@@ -921,8 +921,8 @@ class Property_Search {
 				'label'        => __( 'Min. Living Area', 'immonex-kickstart' ),
 				'class'        => '',
 				'order'        => 60,
-			),
-			'price-range'              => array(
+			],
+			'price-range'              => [
 				'description'    => __( 'Price range', 'immonex-kickstart' )
 					. ' (' . __( 'value slider', 'immonex-kickstart' ) . ')',
 				'enabled'        => true,
@@ -940,8 +940,8 @@ class Property_Search {
 				'label'          => __( 'Price Range', 'immonex-kickstart' ),
 				'class'          => '',
 				'order'          => 70,
-			),
-			'submit'                   => array(
+			],
+			'submit'                   => [
 				'description' => __( 'Submit button', 'immonex-kickstart' ),
 				'enabled'     => true,
 				'hidden'      => false,
@@ -953,8 +953,8 @@ class Property_Search {
 				'label'       => __( 'Show', 'immonex-kickstart' ),
 				'class'       => 'inx-property-search__element--is-last-grid-col',
 				'order'       => 80,
-			),
-			'reset'                    => array(
+			],
+			'reset'                    => [
 				'description' => __( 'Form reset link', 'immonex-kickstart' ),
 				'enabled'     => true,
 				'hidden'      => false,
@@ -966,8 +966,8 @@ class Property_Search {
 				'label'       => __( 'Reset Search Form', 'immonex-kickstart' ),
 				'class'       => 'inx-property-search__element--is-full-width',
 				'order'       => 90,
-			),
-			'toggle-extended'          => array(
+			],
+			'toggle-extended'          => [
 				'description' => __( 'Toggle extended options link', 'immonex-kickstart' ),
 				'enabled'     => true,
 				'hidden'      => false,
@@ -979,8 +979,8 @@ class Property_Search {
 				'label'       => __( 'Extended and Distance Search', 'immonex-kickstart' ),
 				'class'       => 'inx-property-search__element--is-full-width',
 				'order'       => 100,
-			),
-			'distance-search-location' => array(
+			],
+			'distance-search-location' => [
 				'description'    => __( 'Distance search location field', 'immonex-kickstart' ),
 				'enabled'        => $this->config['distance_search_autocomplete_type'] ? true : false,
 				'hidden'         => false,
@@ -998,8 +998,8 @@ class Property_Search {
 				'osm_place_tags' => 'city,town,village,borough,suburb',
 				'class'          => 'inx-property-search__element--is-first-grid-col',
 				'order'          => 200,
-			),
-			'distance-search-radius'   => array(
+			],
+			'distance-search-radius'   => [
 				'description'  => __( 'Distance search radius selection', 'immonex-kickstart' ),
 				'enabled'      => $this->config['distance_search_autocomplete_type'] ? true : false,
 				'hidden'       => false,
@@ -1009,19 +1009,19 @@ class Property_Search {
 				'compare'      => '<=',
 				'numeric'      => true,
 				'label'        => __( 'Distance Search Radius', 'immonex-kickstart' ),
-				'options'      => array(
+				'options'      => [
 					5   => '5 km',
 					10  => '10 km',
 					25  => '25 km',
 					50  => '50 km',
 					100 => '100 km',
-				),
+				],
 				'empty_option' => __( 'Radius (km)', 'immonex-kickstart' ),
 				'default'      => '',
 				'class'        => '',
 				'order'        => 210,
-			),
-			'features'                 => array(
+			],
+			'features'                 => [
 				'description' => __( 'Features', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term checkboxes', 'immonex-kickstart' ) . ')',
 				'enabled'     => true,
@@ -1036,8 +1036,8 @@ class Property_Search {
 				'default'     => '',
 				'class'       => 'inx-property-search__element--is-full-width',
 				'order'       => 220,
-			),
-			'labels'                   => array(
+			],
+			'labels'                   => [
 				'description' => __( 'Labels', 'immonex-kickstart' )
 					. ' (' . __( 'taxonomy term checkboxes', 'immonex-kickstart' ) . ')',
 				'enabled'     => true,
@@ -1052,8 +1052,8 @@ class Property_Search {
 				'default'     => '',
 				'class'       => 'inx-property-search__element--is-full-width',
 				'order'       => 900,
-			),
-		);
+			],
+		];
 
 		$elements = $suppress_filters ? $all_elements : apply_filters( 'inx_search_form_elements', $all_elements );
 
@@ -1100,17 +1100,17 @@ class Property_Search {
 
 		$form_elements = $this->get_search_form_elements( false, true, false );
 		if ( ! is_array( $form_elements ) || 0 === count( $form_elements ) ) {
-			return array();
+			return [];
 		}
 
-		$search_query_vars = array();
+		$search_query_vars = [];
 		foreach ( $form_elements as $id => $element ) {
 			$var_name = "{$prefix}search-{$id}";
 			$value    = $this->utils['data']->get_query_var_value( $var_name );
 
 			if ( $value ) {
 				if ( is_array( $value ) ) {
-					$temp = array();
+					$temp = [];
 					if ( count( $value ) > 0 ) {
 						foreach ( $value as $key => $element_value ) {
 							$temp[ $key ] = stripslashes( html_entity_decode( $element_value, ENT_QUOTES ) );
@@ -1138,11 +1138,11 @@ class Property_Search {
 	 */
 	public function get_author_query( $authors ) {
 		if ( ! is_array( $authors ) ) {
-			$authors = array( $authors );
+			$authors = [ $authors ];
 		}
 
-		$include_authors = array();
-		$exclude_authors = array();
+		$include_authors = [];
+		$exclude_authors = [];
 
 		foreach ( $authors as $author ) {
 			$exclude = '-' === $author[0];
@@ -1169,15 +1169,15 @@ class Property_Search {
 		}
 
 		if ( ! empty( $include_authors ) ) {
-			return array(
+			return [
 				'type'     => 'author__in',
 				'user_ids' => $include_authors,
-			);
+			];
 		} elseif ( ! empty( $exclude_authors ) ) {
-			return array(
+			return [
 				'type'     => 'author__not_in',
 				'user_ids' => $exclude_authors,
-			);
+			];
 		}
 
 		return false;
@@ -1197,15 +1197,15 @@ class Property_Search {
 
 		$form_elements = $this->get_search_form_elements( false, true, false );
 		if ( ! is_array( $form_elements ) || 0 === count( $form_elements ) ) {
-			return array(
-				'tax_query'  => array(),
-				'meta_query' => array(),
-			);
+			return [
+				'tax_query'  => [],
+				'meta_query' => [],
+			];
 		}
 
-		$distance_search = array();
-		$tax_query       = array( 'relation' => 'AND' );
-		$meta_query      = array( 'relation' => 'AND' );
+		$distance_search = [];
+		$tax_query       = [ 'relation' => 'AND' ];
+		$meta_query      = [ 'relation' => 'AND' ];
 
 		foreach ( $form_elements as $id => $element ) {
 			if ( 's' === $element['key'] ) {
@@ -1213,7 +1213,7 @@ class Property_Search {
 			}
 
 			$var_name = $prefix . 'search-' . $id;
-			if ( ! isset( $params[ $var_name ] ) || in_array( $params[ $var_name ], array( '', false, array() ), true ) ) {
+			if ( ! isset( $params[ $var_name ] ) || in_array( $params[ $var_name ], [ '', false, [] ], true ) ) {
 				continue;
 			}
 
@@ -1228,7 +1228,7 @@ class Property_Search {
 
 			if ( is_array( $value ) ) {
 				if ( count( $value ) > 0 ) {
-					$sanitized_value_array = array();
+					$sanitized_value_array = [];
 					foreach ( $value as $single_value ) {
 						$sanitized_value = sanitize_text_field( $single_value );
 						if ( ! empty( $element['numeric'] ) ) {
@@ -1248,14 +1248,14 @@ class Property_Search {
 				} elseif ( 1 === count( $value ) ) {
 					$value = $value[0];
 				}
-			} elseif ( in_array( $value, array( '', false ), true ) ) {
+			} elseif ( in_array( $value, [ '', false ], true ) ) {
 				continue;
 			} else {
 				$value = sanitize_text_field( $value );
 
 				if ( ! empty( $element['numeric'] ) ) {
 					$value = $this->utils['string']->get_float( $value );
-				} elseif ( in_array( $value, array( '', false ), true ) ) {
+				} elseif ( in_array( $value, [ '', false ], true ) ) {
 					continue;
 				}
 			}
@@ -1289,14 +1289,14 @@ class Property_Search {
 				case 'tax-radio':
 					$default_operator = 'tax-checkbox' === $element['type'] ? 'AND' : 'IN';
 					$operator         = isset( $element['compare'] ) &&
-						in_array( strtoupper( $element['compare'] ), array( 'IN', 'NOT IN', 'AND', 'EXISTS', 'NOT EXISTS' ), true ) ?
+						in_array( strtoupper( $element['compare'] ), [ 'IN', 'NOT IN', 'AND', 'EXISTS', 'NOT EXISTS' ], true ) ?
 						strtoupper( $element['compare'] ) : $default_operator;
 
-					$include_terms           = array();
-					$mandatory_include_terms = array();
-					$exclude_terms           = array();
+					$include_terms           = [];
+					$mandatory_include_terms = [];
+					$exclude_terms           = [];
 
-					$values = is_array( $value ) ? $value : array( $value );
+					$values = is_array( $value ) ? $value : [ $value ];
 
 					foreach ( $values as $value ) {
 						if ( '-' === $value[0] ) {
@@ -1309,32 +1309,32 @@ class Property_Search {
 					}
 
 					if ( ! empty( $include_terms ) ) {
-						$tax_query[] = array(
+						$tax_query[] = [
 							'taxonomy' => $element['key'],
 							'field'    => 'slug',
 							'operator' => $operator,
 							'terms'    => $include_terms,
-						);
+						];
 					}
 
 					if ( ! empty( $mandatory_include_terms ) ) {
 						foreach ( $mandatory_include_terms as $term ) {
-							$tax_query[] = array(
+							$tax_query[] = [
 								'taxonomy' => $element['key'],
 								'field'    => 'slug',
 								'operator' => 'IN',
 								'terms'    => $term,
-							);
+							];
 						}
 					}
 
 					if ( ! empty( $exclude_terms ) ) {
-						$tax_query[] = array(
+						$tax_query[] = [
 							'taxonomy' => $element['key'],
 							'field'    => 'slug',
 							'operator' => 'NOT IN',
 							'terms'    => $exclude_terms,
-						);
+						];
 					}
 					break;
 				default:
@@ -1350,11 +1350,11 @@ class Property_Search {
 								$value = explode( ' ', $value );
 							}
 
-							$temp_value_array = is_array( $value ) ? $value : array( $value );
-							$fulltext_queries = array(
-								'include' => array(),
-								'exclude' => array(),
-							);
+							$temp_value_array = is_array( $value ) ? $value : [ $value ];
+							$fulltext_queries = [
+								'include' => [],
+								'exclude' => [],
+							];
 
 							foreach ( $temp_value_array as $temp_value ) {
 								$temp_value = trim( (string) $temp_value );
@@ -1372,11 +1372,11 @@ class Property_Search {
 								}
 
 								foreach ( $fulltext_search_fields as $i => $meta_key ) {
-									$fulltext_queries[ $query_type ][] = array(
+									$fulltext_queries[ $query_type ][] = [
 										'key'     => $meta_key,
 										'value'   => $temp_value,
 										'compare' => $query_compare,
-									);
+									];
 								}
 							}
 
@@ -1385,7 +1385,7 @@ class Property_Search {
 								&& empty( $fulltext_queries['exclude'] )
 							) {
 								$fulltext_fields_subquery = array_merge(
-									array( 'relation' => 'OR' ),
+									[ 'relation' => 'OR' ],
 									$fulltext_queries['include']
 								);
 							} elseif (
@@ -1393,21 +1393,21 @@ class Property_Search {
 								&& empty( $fulltext_queries['include'] )
 							) {
 								$fulltext_fields_subquery = array_merge(
-									array( 'relation' => 'AND' ),
+									[ 'relation' => 'AND' ],
 									$fulltext_queries['exclude']
 								);
 							} else {
-								$fulltext_fields_subquery = array(
+								$fulltext_fields_subquery = [
 									'relation' => 'AND',
 									array_merge(
-										array( 'relation' => 'OR' ),
+										[ 'relation' => 'OR' ],
 										$fulltext_queries['include']
 									),
 									array_merge(
-										array( 'relation' => 'AND' ),
+										[ 'relation' => 'AND' ],
 										$fulltext_queries['exclude']
 									),
-								);
+								];
 							}
 
 							$meta_query[] = $fulltext_fields_subquery;
@@ -1418,12 +1418,12 @@ class Property_Search {
 						}
 
 						// Number range given.
-						$meta_query[] = array(
+						$meta_query[] = [
 							'key'     => $element['key'],
 							'value'   => $value,
 							'type'    => 'numeric',
 							'compare' => 'BETWEEN',
-						);
+						];
 					} elseif ( is_array( $value ) && 4 === count( $value ) ) {
 						/**
 						 * Number range including initial min/max values given
@@ -1433,12 +1433,12 @@ class Property_Search {
 							$value[0] !== $value[2] ||
 							$value[1] !== $value[3]
 						) {
-							$meta_query[] = array(
+							$meta_query[] = [
 								'key'     => $element['key'],
-								'value'   => array( $value[0], $value[1] ),
+								'value'   => [ $value[0], $value[1] ],
 								'type'    => 'numeric',
 								'compare' => 'BETWEEN',
-							);
+							];
 						}
 					} else {
 						// Single value given (eventually with min/max range).
@@ -1472,12 +1472,12 @@ class Property_Search {
 							$compare = ! empty( $element['compare'] ) ? $element['compare'] : '=';
 						}
 
-						$meta_query[] = array(
+						$meta_query[] = [
 							'key'     => $element['key'],
 							'value'   => $value,
 							'type'    => ! empty( $element['numeric'] ) ? 'NUMERIC' : 'CHAR',
 							'compare' => $compare,
-						);
+						];
 					}
 			}
 		}
@@ -1490,19 +1490,19 @@ class Property_Search {
 		$geo_query = $this->get_geo_query( $distance_search );
 
 		if ( 1 === count( $tax_query ) ) {
-			$tax_query = array();
+			$tax_query = [];
 		}
 		if ( 1 === count( $meta_query ) ) {
-			$meta_query = array();
+			$meta_query = [];
 		}
 
 		$queries = apply_filters(
 			'inx_search_tax_and_meta_queries',
-			array(
+			[
 				'tax_query'  => count( $tax_query ) > 1 ? $tax_query : false,
 				'meta_query' => count( $meta_query ) > 1 ? $meta_query : false,
 				'geo_query'  => $geo_query,
-			),
+			],
 			$params,
 			$prefix
 		);
@@ -1531,16 +1531,16 @@ class Property_Search {
 			'no' === strtolower( $params[ "{$prefix}references" ] )
 		) {
 			// Properties marked as reference objects are HIDDEN by default.
-			$meta_query[] = array(
+			$meta_query[] = [
 				'key'     => '_immonex_is_reference',
 				'value'   => 1,
 				'compare' => '!=',
-			);
+			];
 		} elseif ( 'only' === strtolower( $params[ "{$prefix}references" ] ) ) {
-			$meta_query[] = array(
+			$meta_query[] = [
 				'key'   => '_immonex_is_reference',
 				'value' => 1,
-			);
+			];
 		}
 	} // add_reference_meta_queries
 
@@ -1564,23 +1564,23 @@ class Property_Search {
 
 		if ( 'no' === $masters ) {
 			// Exclude (group) master properties.
-			$meta_query[] = array(
-				array(
+			$meta_query[] = [
+				[
 					'key'     => '_immonex_group_master',
 					'value'   => '',
 					'compare' => '=',
-				),
-			);
+				],
+			];
 			return;
 		}
 
 		if ( 'only' === $masters ) {
 			// Query (visible) group master properties only.
-			$meta_query[] = array(
+			$meta_query[] = [
 				'key'     => '_immonex_group_master',
 				'value'   => 'visible',
 				'compare' => '=',
-			);
+			];
 		}
 	} // add_masters_queries
 
@@ -1595,14 +1595,14 @@ class Property_Search {
 	 */
 	private function add_special_flag_queries( &$meta_query, $params, $add_prefix ) {
 		$prefix        = $add_prefix ? $this->config['public_prefix'] : '';
-		$special_flags = array(
+		$special_flags = [
 			'available',
 			'sold',
 			'reserved',
 			'featured',
 			'front_page_offer',
 			'demo',
-		);
+		];
 
 		foreach ( $special_flags as $flag ) {
 			$flag_key = str_replace( '_', '-', "{$prefix}{$flag}" );
@@ -1611,18 +1611,18 @@ class Property_Search {
 				switch ( strtolower( $params[ $flag_key ] ) ) {
 					case 'yes':
 					case 'only':
-						$meta_query[] = array(
+						$meta_query[] = [
 							'key'     => "_immonex_is_{$flag}",
-							'value'   => array( 1, 'on' ),
+							'value'   => [ 1, 'on' ],
 							'compare' => 'IN',
-						);
+						];
 						break;
 					case 'no':
-						$meta_query[] = array(
+						$meta_query[] = [
 							'key'     => "_immonex_is_{$flag}",
-							'value'   => array( 0, 'off', '' ),
+							'value'   => [ 0, 'off', '' ],
 							'compare' => 'IN',
-						);
+						];
 						break;
 				}
 			}
@@ -1658,11 +1658,11 @@ class Property_Search {
 			$country_code = strtoupper( substr( $params[ "{$prefix}iso-country" ], 0, 3 ) );
 		}
 
-		$meta_query[] = array(
+		$meta_query[] = [
 			'key'     => '_immonex_iso_country',
 			'value'   => $country_code,
 			'compare' => is_array( $country_code ) ? 'IN' : '=',
-		);
+		];
 	} // add_country_query
 
 	/**
@@ -1686,14 +1686,14 @@ class Property_Search {
 
 		$prefix = $this->config['plugin_prefix'];
 
-		return array(
+		return [
 			'lat_field' => "_{$prefix}lat",
 			'lng_field' => "_{$prefix}lng",
 			'latitude'  => $distance_search['lat'],
 			'longitude' => $distance_search['lng'],
 			'distance'  => $distance_search['radius'],
 			'units'     => 'km',
-		);
+		];
 	} // get_geo_query
 
 	/**
@@ -1708,7 +1708,7 @@ class Property_Search {
 	 *
 	 * @return \WP_Term[] Possibly extended term array.
 	 */
-	private function maybe_filter_and_add_ancestor_terms( $terms, $taxonomy = false, $force_main_ids = array() ) {
+	private function maybe_filter_and_add_ancestor_terms( $terms, $taxonomy = false, $force_main_ids = [] ) {
 		if ( 0 === count( $terms ) ) {
 			return $terms;
 		}
@@ -1717,8 +1717,8 @@ class Property_Search {
 			$taxonomy = $terms[0]->taxonomy;
 		}
 
-		$term_ids     = array();
-		$add_term_ids = array();
+		$term_ids     = [];
+		$add_term_ids = [];
 
 		foreach ( $terms as $term ) {
 			$term_ids[] = $term->term_id;
@@ -1758,10 +1758,10 @@ class Property_Search {
 			$terms = array_merge(
 				$terms,
 				get_terms(
-					array(
+					[
 						'taxonomy' => $taxonomy,
 						'include'  => $add_term_ids,
-					)
+					]
 				)
 			);
 
@@ -1796,7 +1796,7 @@ class Property_Search {
 	 * @return mixed[] Term options.
 	 */
 	private function get_hierarchical_option_list( $terms, $option_text_source = false, $parent_id = 0, $level = 0, $top_level_only = false ) {
-		$level_options = array();
+		$level_options = [];
 
 		if ( count( $terms ) > 0 ) {
 			foreach ( $terms as $term ) {

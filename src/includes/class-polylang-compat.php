@@ -38,11 +38,11 @@ class Polylang_Compat {
 	 *
 	 * @var mixed[]
 	 */
-	public $cache = array(
-		'translatable'      => array(),
-		'translation_ids'   => array(),
-		'element_languages' => array(),
-	);
+	public $cache = [
+		'translatable'      => [],
+		'translation_ids'   => [],
+		'element_languages' => [],
+	];
 
 	/**
 	 * Constructor
@@ -56,17 +56,17 @@ class Polylang_Compat {
 		$this->config = $config;
 		$this->utils  = $utils;
 
-		add_filter( 'home_url', array( $this, 'fix_subdomain_home_url' ), 10, 4 );
+		add_filter( 'home_url', [ $this, 'fix_subdomain_home_url' ], 10, 4 );
 
-		add_filter( 'inx_element_translation_id', array( $this, 'get_translation_id' ), 10, 3 );
-		add_filter( 'inx_element_language', array( $this, 'get_element_language' ), 10, 2 );
-		add_filter( 'inx_is_translated_post_type', array( $this, 'is_translated_post_type' ), 10, 2 );
-		add_filter( 'inx_fix_multilingual_home_url', array( $this, 'fix_subdomain_home_url' ) );
+		add_filter( 'inx_element_translation_id', [ $this, 'get_translation_id' ], 10, 3 );
+		add_filter( 'inx_element_language', [ $this, 'get_element_language' ], 10, 2 );
+		add_filter( 'inx_is_translated_post_type', [ $this, 'is_translated_post_type' ], 10, 2 );
+		add_filter( 'inx_fix_multilingual_home_url', [ $this, 'fix_subdomain_home_url' ] );
 
-		add_filter( 'pll_the_language_link', array( $this, 'extend_language_switcher_urls' ), 10, 2 );
-		add_filter( 'pll_the_language_link', array( $this, 'fix_custom_taxonomy_switcher_links' ), 10, 3 );
+		add_filter( 'pll_the_language_link', [ $this, 'extend_language_switcher_urls' ], 10, 2 );
+		add_filter( 'pll_the_language_link', [ $this, 'fix_custom_taxonomy_switcher_links' ], 10, 3 );
 
-		add_action( 'inx_rest_set_query_language', array( $this, 'switch_language' ), 10, 2 );
+		add_action( 'inx_rest_set_query_language', [ $this, 'switch_language' ], 10, 2 );
 	} // __construct
 
 	/**
@@ -173,7 +173,7 @@ class Polylang_Compat {
 			return $url;
 		}
 
-		$get_vars                = array();
+		$get_vars                = [];
 		$url_parts               = wp_parse_url( $url );
 		$property_translation_id = $this->get_translation_id( $property_id, 'post', $lang );
 

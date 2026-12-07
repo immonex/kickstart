@@ -8,7 +8,7 @@ Kickstart ist im [WordPress-Plugin-Repository](https://de.wordpress.org/plugins/
 
 Eine sinnvolle Erweiterung ist das – ebenfalls frei verfügbare – [Team Add-on](https://de.wordpress.org/plugins/immonex-kickstart-team/), das zusätzliche Komponenten für die automatisierte Verarbeitung und Darstellung der Daten von Immobilienmakler-Agenturen und Kontaktpersonen sowie objektbezogene Kontaktformulare bereitstellt.
 
-![Screenshot: Team Add-on Kontakt-Widget](../assets/scst-team-add-on-contact-section-1.gif)
+![Screenshot: Team Add-on Kontakt-Widget](../assets/scst-team-add-on-contact-section.png)
 
 ## Manuell
 

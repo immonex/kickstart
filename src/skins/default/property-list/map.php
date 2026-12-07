@@ -38,6 +38,9 @@ if ( $template_data['type'] ) :
 		disable-links="<?php echo ! empty( $template_data['disable_links'] ) ? esc_attr( $template_data['disable_links'] ) : ''; ?>"
 		force-lang="<?php echo ! empty( $template_data['inx-force-lang'] ) ? esc_attr( $template_data['inx-force-lang'] ) : ''; ?>"
 		preview-markers="<?php echo ! empty( $template_data['preview_markers'] ) ? base64_encode( wp_json_encode( $template_data['preview_markers'] ) ) : ''; ?>"
+		:enable-clustering="<?php echo $template_data['enable_clustering'] ? 'true' : 'false'; ?>"
+		:cluster-distance="<?php echo esc_attr( $template_data['cluster_distance'] ); ?>"
+		:cluster-min-distance="<?php echo esc_attr( $template_data['cluster_min_distance'] ); ?>"
 	>
 	</inx-property-open-layers-map>
 </div>

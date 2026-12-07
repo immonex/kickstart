@@ -69,7 +69,7 @@ Mit jedem Immobilien-Beitrag (**inx_property**) wird beim [Import](schnellstart/
 
 ### Immobilien-Beiträge
 
-Sobald der erste [Import von OpenImmo-Daten](schnellstart/import) durchgeführt wurde, ist die **Standard-Archivseite** der Immobilienangebote unter `https://domain.tld/immobilien/`<sup>2</sup> bzw. `.../properties/`<sup>2</sup> bei nicht deutschsprachigen Websites abrufbar. Sie enthält neben der eigentlichen Listenansicht auch ein Suchformular, eine Auswahlbox für die Sortierung sowie eine Seitennavigation.
+Nach dem ersten [Import von OpenImmo-Daten](schnellstart/import) ist die **Standard-Archivseite** der Immobilienangebote unter `https://domain.tld/immobilien/`<sup>2</sup> bzw. `.../properties/`<sup>2</sup> bei nicht deutschsprachigen Websites abrufbar, sofern sie nicht [in den Plugin-Optionen deaktiviert](/schnellstart/einrichtung?id=archiv) wurde. Sie enthält neben der eigentlichen Listenansicht auch ein Suchformular, eine Auswahlbox für die Sortierung sowie eine Seitennavigation.
 
 So sieht die Immobilien-Archivseite im Website-Frontend mit dem WordPress-Standard-Theme *Twenty Twenty* ohne Anpassungen aus:
 
@@ -114,6 +114,8 @@ Beispiel: `.../immobilien/projekt/wohnanlage-123/`
 `.../immobilien/label/TERM-SLUG`
 
 Beispiel: `.../immobilien/label/neu/`
+
+!> Eine [Deaktivierung des *Immobilien-Standard-Archivs*](/schnellstart/einrichtung?id=archiv) in den Plugin-Optionen betrifft auch die zugehörigen Taxonomie-Archive.
 
 ---
 

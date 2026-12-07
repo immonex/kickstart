@@ -72,9 +72,10 @@ Hinzu kommen die folgenden (**optionalen**) geospezifischen Angaben:
 | | *gmap_terrain* : Google Map *Terrain* (topographische Ansicht mit Straßenkarten-Ebene) |
 | | *gmap_hybrid* : Google Map *Hybrid* (Satellitenbilder mit Straßenkarten-Ebene) |
 | `template` | alternative **PHP**-Template-Datei im [Skin-Ordner](/anpassung-erweiterung/skins) (relativer Pfad, Standard: *property-list/map*) |
-| `auto_fit` | Kartenausschnitt und Zoomstufe anhand der enthaltenen Marker automatisch anpassen \* / \** |
-| | *1* : aktivieren |
-| | *0* : deaktivieren |
+| `auto_fit` | automatische Anpassung von Kartenausschnitt und Zoomstufe anhand der enthaltenen Marker aktivieren (*1*, Standard) oder deaktivieren (*0*) \* / \** |
+| `enable_clustering` | Zusammenfassung von Markern, deren Abstand kleiner oder gleich eines hierfür definierten Pixelwerts ist, aktivieren (*1*, Standard) oder deaktivieren (*0*) \* / \** |
+| `cluster_distance` | Distanz in Pixeln, innerhalb der Marker zusammengefasst werden (Standardvorgabe: *50*) \* / \** |
+| `cluster_min_distance` | Mindestabstand zwischen Clustern, um überlappende Marker-Icons zu vermeiden (Standardvorgabe: *0*) \* / \** |
 | `lat` | Standard-Breitengrad des Karten-Mittelpunkts als **Float-Wert** (-90 bis 90), z. B. *49.8587840* \* / \** |
 | `lng` | Standard-Längengrad des Karten-Mittelpunkts als **Float-Wert** (-180 bis 180), z. B. *6.7854410* \* / \** |
 | `zoom` | Initial-Zoomstufe der Karte als **Ganzzahl** (8 bis 18) \* / \** |

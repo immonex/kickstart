@@ -57,9 +57,17 @@ export default {
 			type: String,
 			default: ''
 		},
-		useClustering: {
+		enableClustering: {
 			type: Boolean,
 			default: true
+		},
+		clusterDistance: {
+			type: Number,
+			default: 50
+		},
+		clusterMinDistance: {
+			type: Number,
+			default: 0
 		},
 		lat: {
 			type: Number,
@@ -350,9 +358,10 @@ export default {
 		addMarkers (map) {
 			const that = this
 
-			if (this.useClustering) {
+			if (this.enableClustering) {
 				const clusterSource = new Cluster({
-					distance: 50,
+					distance: this.clusterDistance,
+					minDistance: this.clusterMinDistance,
 					source: this.vectorSource
 				})
 
@@ -364,7 +373,8 @@ export default {
 				map.addLayer(clusterVectorLayer)
 			} else {
 				const markerVectorLayer = new VectorLayer({
-					source: this.vectorSource
+					source: this.vectorSource,
+					style: (feature) => that.getMarkerStyle(1)
 				})
 
 				map.addLayer(markerVectorLayer)

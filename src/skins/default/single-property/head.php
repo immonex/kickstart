@@ -34,33 +34,33 @@ if (
 }
 
 if ( $inx_skin_head_show( 'core_data' ) ) {
-	$inx_skin_head_elements = array(
-		'property_id'   => array(
+	$inx_skin_head_elements = [
+		'property_id'   => [
 			'title' => __( 'Property ID', 'immonex-kickstart' ),
 			'data'  => isset( $template_data['property_id'] ) ? $template_data['property_id'] : null,
 			'icon'  => 'flaticon-numbers',
-		),
-		'build_year'    => array(
+		],
+		'build_year'    => [
 			'title' => '',
 			'data'  => isset( $template_data['build_year'] ) ? $template_data['build_year'] : null,
 			'icon'  => 'flaticon-date-day-with-architect-calendar-reminder-to-house-construction-project-development',
-		),
-		'primary_area'  => array(
+		],
+		'primary_area'  => [
 			'title' => '',
 			'data'  => isset( $template_data['primary_area'] ) ? $template_data['primary_area'] : null,
 			'icon'  => 'flaticon-size',
-		),
-		'plot_area'     => array(
+		],
+		'plot_area'     => [
 			'title' => '',
 			'data'  => isset( $template_data['plot_area'] ) ? $template_data['plot_area'] : null,
 			'icon'  => 'flaticon-blueprint-3',
-		),
-		'primary_rooms' => array(
+		],
+		'primary_rooms' => [
 			'title' => '',
 			'data'  => isset( $template_data['primary_rooms'] ) ? $template_data['primary_rooms'] : null,
 			'icon'  => $inx_skin_rooms_icon,
-		),
-	);
+		],
+	];
 
 	if (
 		isset( $inx_skin_head_elements['primary_area'] ) &&

@@ -45,7 +45,7 @@ class Format_Helper {
 		 */
 
 		if ( ! empty( $wp_embed ) ) {
-			add_filter( 'inx_the_content', array( $wp_embed, 'autoembed' ), 8 );
+			add_filter( 'inx_the_content', [ $wp_embed, 'autoembed' ], 8 );
 		}
 		add_filter( 'inx_the_content', 'do_blocks', 9 );
 		add_filter( 'inx_the_content', 'wptexturize' );
@@ -59,7 +59,7 @@ class Format_Helper {
 		add_filter( 'inx_the_content', 'wp_replace_insecure_home_url' );
 
 		if ( ! empty( $wp_embed ) ) {
-			add_filter( 'inx_the_content_noautop', array( $wp_embed, 'autoembed' ), 8 );
+			add_filter( 'inx_the_content_noautop', [ $wp_embed, 'autoembed' ], 8 );
 		}
 		add_filter( 'inx_the_content_noautop', 'do_blocks', 9 );
 		add_filter( 'inx_the_content_noautop', 'wptexturize' );
@@ -199,11 +199,11 @@ class Format_Helper {
 
 		$currency = ! empty( $currency ) ? $currency : $this->config['currency_symbol'];
 		$decimals = 9 === $decimals ? 99 : $decimals;
-		$args     = array(
+		$args     = [
 			'if_zero'  => $if_zero,
 			'zerodash' => $zerodash,
 			'unit_sep' => '&nbsp;',
-		);
+		];
 
 		$price = $this->utils['string']->format_number( $value, $decimals, $currency, $args );
 
@@ -240,11 +240,11 @@ class Format_Helper {
 
 		$unit     = ! empty( $unit ) ? $unit : $this->config['area_unit'];
 		$decimals = 9 === $decimals ? 99 : $decimals;
-		$args     = array(
+		$args     = [
 			'if_zero'  => $if_zero,
 			'zerodash' => $zerodash,
 			'unit_sep' => '&nbsp;',
-		);
+		];
 
 		return $this->utils['string']->format_number( $value, $decimals, $unit, $args );
 	} // format_area

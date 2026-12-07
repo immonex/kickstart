@@ -30,7 +30,7 @@ class Sharing_X extends Sharing {
 		parent::__construct( $bootstrap_data, $utils );
 
 		add_filter( 'inx_enable_doc_head_buffering', '__return_true' );
-		add_filter( 'inx_doc_head_contents', array( $this, 'maybe_extend_doc_head' ) );
+		add_filter( 'inx_doc_head_contents', [ $this, 'maybe_extend_doc_head' ] );
 	} // __construct
 
 	/**
@@ -48,21 +48,21 @@ class Sharing_X extends Sharing {
 		$x_site       = false;
 		$x_creator    = false;
 
-		$all_tags = array(
-			array(
+		$all_tags = [
+			[
 				'name'    => 'twitter:card',
 				'content' => 'summary',
-				'scope'   => array( 'single' ),
-			),
-			array(
+				'scope'   => [ 'single' ],
+			],
+			[
 				'name'    => 'twitter:title',
 				'content' => $this->get_title( $page_post_id ),
-			),
-			array(
+			],
+			[
 				'name'    => 'twitter:description',
 				'content' => $this->get_description( $page_post_id ),
-			),
-		);
+			],
+		];
 
 		if (
 			$page_post_id
@@ -71,7 +71,7 @@ class Sharing_X extends Sharing {
 		) {
 			$image_tags = $this->get_property_image_tags( $page_post_id, 'twitter', true, 1 );
 			if ( ! empty( $image_tags ) ) {
-				$image_tags[0]['scope'] = array( 'single' );
+				$image_tags[0]['scope'] = [ 'single' ];
 				$all_tags[0]['content'] = 'summary_large_image';
 				$all_tags[]             = $image_tags[0];
 			}
@@ -85,15 +85,15 @@ class Sharing_X extends Sharing {
 			}
 		);
 
-		$context = array(
+		$context = [
 			'protocol_platform' => static::KEY,
 			'type'              => $type,
 			'id'                => $id_or_term,
 			'name_attr_key'     => static::NAME_ATTR_KEY,
-		);
+		];
 
 		if ( 'single' === $type ) {
-			$agency_data   = apply_filters( 'inx_team_get_agency_template_data', array() );
+			$agency_data   = apply_filters( 'inx_team_get_agency_template_data', [] );
 			$agency_x_data = ! empty( $agency_data['elements']['network_urls']['value']['x'] ) ?
 				$agency_data['elements']['network_urls']['value']['x'] : false;
 
@@ -105,15 +105,15 @@ class Sharing_X extends Sharing {
 				$x_site = $this->get_x_id( $agency_x_data['url'] );
 
 				if ( $x_site ) {
-					$tags[] = array(
+					$tags[] = [
 						'name'    => 'twitter:site',
 						'content' => $x_site,
-						'scope'   => array( 'single' ),
-					);
+						'scope'   => [ 'single' ],
+					];
 				}
 			}
 
-			$agent_data   = apply_filters( 'inx_team_get_agent_template_data', array() );
+			$agent_data   = apply_filters( 'inx_team_get_agent_template_data', [] );
 			$agent_x_data = ! empty( $agent_data['elements']['network_urls']['value']['x'] ) ?
 				$agent_data['elements']['network_urls']['value']['x'] : false;
 
@@ -125,11 +125,11 @@ class Sharing_X extends Sharing {
 				$x_creator = $this->get_x_id( $agent_x_data['url'] );
 
 				if ( $x_creator && $x_creator !== $x_site ) {
-					$tags[] = array(
+					$tags[] = [
 						'name'    => 'twitter:creator',
 						'content' => $x_creator,
-						'scope'   => array( 'single' ),
-					);
+						'scope'   => [ 'single' ],
+					];
 				}
 			}
 		}

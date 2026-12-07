@@ -92,7 +92,7 @@ if ( ! empty( $template_data['videos'] ) ) :
 					<ul class="inx-thumbnail-nav__items uk-slider-items">
 						<?php
 						foreach ( $template_data['videos'] as $inx_skin_i => $inx_skin_video ) :
-							$inx_skin_video_icon = in_array( $inx_skin_video['provider'], array( 'youtube', 'vimeo' ), true ) ?
+							$inx_skin_video_icon = in_array( $inx_skin_video['provider'], [ 'youtube', 'vimeo' ], true ) ?
 								$inx_skin_video['provider'] :
 								'play-circle';
 							?>

@@ -54,7 +54,7 @@ class Property_Filters_Sort {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		global $wp_query;
 
 		$prefix = $this->config['public_prefix'];
@@ -67,9 +67,9 @@ class Property_Filters_Sort {
 		 * Check GET variables and preserve given search/filter options as hidden fields.
 		 */
 
-		$preserve_get_vars = apply_filters( 'inx_special_query_vars', array(), $prefix );
+		$preserve_get_vars = apply_filters( 'inx_special_query_vars', [], $prefix );
 		if ( empty( $preserve_get_vars ) || ! is_array( $preserve_get_vars ) ) {
-			$preserve_get_vars = array();
+			$preserve_get_vars = [];
 		}
 
 		if ( ! empty( $_GET ) ) {
@@ -83,14 +83,14 @@ class Property_Filters_Sort {
 				if (
 					'' !== $value &&
 					! isset( $preserve_get_vars[ $var_name ] ) &&
-					! in_array( $var_name, array( 'page', 'paged' ), true )
+					! in_array( $var_name, [ 'page', 'paged' ], true )
 				) {
 					$preserve_get_vars[] = $var_name;
 				}
 			}
 		}
 
-		$hidden_fields = array();
+		$hidden_fields = [];
 		if ( count( $preserve_get_vars ) > 0 ) {
 			foreach ( $preserve_get_vars as $var_name ) {
 				if ( "{$prefix}sort" === $var_name ) {
@@ -108,10 +108,10 @@ class Property_Filters_Sort {
 				}
 
 				if ( false !== $value ) {
-					$hidden_fields[ $var_name ] = array(
+					$hidden_fields[ $var_name ] = [
 						'name'  => $var_name,
 						'value' => $value,
-					);
+					];
 				}
 			}
 		}
@@ -127,7 +127,7 @@ class Property_Filters_Sort {
 				explode( ',', $atts['elements'] )
 			);
 
-			$custom_sort_options = array();
+			$custom_sort_options = [];
 
 			foreach ( $include_elements as $option_key ) {
 				if ( isset( $sort_options[ $option_key ] ) ) {
@@ -156,12 +156,12 @@ class Property_Filters_Sort {
 		$template_data = array_merge(
 			$this->config,
 			$atts,
-			array(
+			[
 				'hidden_fields'       => $hidden_fields,
 				'sort_options'        => $sort_options,
 				'default_sort_option' => $this->get_default_sort_option( $sort_options, $default ),
 				'form_action'         => $this->utils['string']->get_nopaging_url(),
-			)
+			]
 		);
 
 		$output = $this->utils['template']->render_php_template( $template, $template_data );
@@ -196,7 +196,7 @@ class Property_Filters_Sort {
 		}
 
 		return array_merge(
-			array( 'key' => $default_sort_key ),
+			[ 'key' => $default_sort_key ],
 			$sort_options[ $default_sort_key ]
 		);
 	} // get_default_sort_option
@@ -212,7 +212,7 @@ class Property_Filters_Sort {
 	 */
 	public function get_sort_options( $query = false ) {
 		$prefix       = $this->config['plugin_prefix'];
-		$sort_options = array();
+		$sort_options = [];
 
 		if (
 			$this->utils['data']->get_query_var_value( 'geo_query', $query )
@@ -221,42 +221,42 @@ class Property_Filters_Sort {
 				&& $this->utils['data']->get_query_var_value( 'inx-search-distance-search-radius', $query )
 			)
 		) {
-			$sort_options = array(
-				'distance' => array(
+			$sort_options = [
+				'distance' => [
 					'field' => 'geo_query_distance',
 					'title' => __( 'Distance', 'immonex-kickstart' ),
 					'order' => 'ASC',
-				),
-			);
+				],
+			];
 		}
 
 		$sort_options = array_merge(
 			$sort_options,
-			array(
-				'date_desc' => array(
+			[
+				'date_desc' => [
 					'field' => 'date',
 					'title' => __( 'Newest', 'immonex-kickstart' ),
 					'order' => 'DESC',
-				),
-			)
+				],
+			]
 		);
 
 		$marketing_type = $this->utils['data']->get_query_var_value( $this->config['public_prefix'] . 'search-marketing-type', $query );
 		if ( ! $marketing_type ) {
 			$sort_options = array_merge(
 				$sort_options,
-				array(
-					'marketing_type_desc' => array(
+				[
+					'marketing_type_desc' => [
 						'field' => '_' . $prefix . 'is_sale',
 						'title' => __( 'For Sale first', 'immonex-kickstart' ),
 						'order' => 'DESC',
-					),
-					'marketing_type_asc'  => array(
+					],
+					'marketing_type_asc'  => [
 						'field' => '_' . $prefix . 'is_sale',
 						'title' => __( 'For Rent first', 'immonex-kickstart' ),
 						'order' => 'ASC',
-					),
-				)
+					],
+				]
 			);
 		}
 
@@ -265,44 +265,44 @@ class Property_Filters_Sort {
 		if ( 'only' !== $references && ! $available ) {
 			$sort_options = array_merge(
 				$sort_options,
-				array(
-					'availability_desc' => array(
+				[
+					'availability_desc' => [
 						'field' => '_immonex_is_available',
 						'title' => __( 'Available first', 'immonex-kickstart' ),
 						'order' => 'DESC',
-					),
-				)
+					],
+				]
 			);
 		}
 
 		$sort_options = array_merge(
 			$sort_options,
-			array(
-				'price_asc'  => array(
+			[
+				'price_asc'  => [
 					'field' => '_' . $prefix . 'primary_price',
 					'title' => __( 'Price (low to high)', 'immonex-kickstart' ),
 					'order' => 'ASC',
 					'type'  => 'NUMERIC',
-				),
-				'price_desc' => array(
+				],
+				'price_desc' => [
 					'field' => '_' . $prefix . 'primary_price',
 					'title' => __( 'Price (high to low)', 'immonex-kickstart' ),
 					'order' => 'DESC',
 					'type'  => 'NUMERIC',
-				),
-				'area_asc'   => array(
+				],
+				'area_asc'   => [
 					'field' => '_' . $prefix . 'primary_area',
 					'title' => __( 'Area', 'immonex-kickstart' ),
 					'order' => 'ASC',
 					'type'  => 'NUMERIC',
-				),
-				'rooms_asc'  => array(
+				],
+				'rooms_asc'  => [
 					'field' => '_' . $prefix . 'primary_rooms',
 					'title' => __( 'Rooms', 'immonex-kickstart' ),
 					'order' => 'ASC',
 					'type'  => 'NUMERIC',
-				),
-			)
+				],
+			]
 		);
 
 		return apply_filters( 'inx_property_sort_options', $sort_options );

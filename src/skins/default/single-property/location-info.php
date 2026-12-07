@@ -17,7 +17,7 @@ $inx_skin_location_description = $utils['data']->get_custom_field_by(
 	true
 );
 
-$inx_skin_groups   = array( 'lage', 'infrastruktur' );
+$inx_skin_groups   = [ 'lage', 'infrastruktur' ];
 $inx_skin_details  = $utils['data']->get_group_items( $template_data['details'], $inx_skin_groups );
 $inx_skin_headline = isset( $template_data['headline'] ) ?
 	$template_data['headline'] :
@@ -40,8 +40,8 @@ if ( $inx_skin_location_description || count( $inx_skin_details ) > 0 || $inx_sk
 	<div class="inx-description-text uk-margin-bottom">
 		<?php
 		if ( ! empty( $template_data['details_link_conversion'] ) ) {
-			$inx_skin_convert_email        = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_email' ), true );
-			$inx_skin_convert_video        = in_array( $template_data['details_link_conversion'], array( 'full', 'incl_video' ), true );
+			$inx_skin_convert_email        = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_email' ], true );
+			$inx_skin_convert_video        = in_array( $template_data['details_link_conversion'], [ 'full', 'incl_video' ], true );
 			$inx_skin_location_description = $utils['string']->convert_urls( $inx_skin_location_description, $inx_skin_convert_email, $inx_skin_convert_video );
 		}
 

@@ -39,11 +39,11 @@ if ( ! empty( $template_data['image_ids'] ) ) {
 	}
 
 	if ( ! is_array( $inx_skin_image_selection_custom_field ) ) {
-		$inx_skin_image_selection_custom_field = array( $inx_skin_image_selection_custom_field );
+		$inx_skin_image_selection_custom_field = [ $inx_skin_image_selection_custom_field ];
 	}
 
 	$inx_skin_is_default_gallery = in_array( '_inx_gallery_images', $inx_skin_image_selection_custom_field, true );
-	$inx_skin_gallery_image_ids  = array();
+	$inx_skin_gallery_image_ids  = [];
 
 	foreach ( $inx_skin_image_selection_custom_field as $inx_skin_image_cf ) {
 		$inx_skin_cf_image_ids = get_post_meta(
@@ -55,11 +55,11 @@ if ( ! empty( $template_data['image_ids'] ) ) {
 			continue;
 		}
 		if ( ! is_array( $inx_skin_cf_image_ids ) ) {
-			$inx_skin_cf_image_ids = array( $inx_skin_cf_image_ids );
+			$inx_skin_cf_image_ids = [ $inx_skin_cf_image_ids ];
 		}
 
 		if ( 0 !== array_keys( $inx_skin_cf_image_ids )[0] ) {
-			$inx_skin_temp = array();
+			$inx_skin_temp = [];
 			foreach ( $inx_skin_cf_image_ids as $inx_skin_image_id => $inx_skin_image_url ) {
 				$inx_skin_temp[] = $inx_skin_image_id;
 			}
@@ -100,7 +100,7 @@ $inx_skin_show_video  = $inx_skin_video_count && (
 );
 
 if ( $inx_skin_show_video ) {
-	$inx_skin_video_icon = in_array( $template_data['videos'][0]['provider'], array( 'youtube', 'vimeo' ), true ) ?
+	$inx_skin_video_icon = in_array( $template_data['videos'][0]['provider'], [ 'youtube', 'vimeo' ], true ) ?
 		$template_data['videos'][0]['provider'] :
 		'play-circle';
 
@@ -119,8 +119,8 @@ if ( $inx_skin_show_virtual_tour ) {
 }
 
 if ( $inx_skin_media_count > 0 ) :
-	$inx_skin_gallery_images           = array();
-	$inx_skin_current_ratio            = array( 4, 1 );
+	$inx_skin_gallery_images           = [];
+	$inx_skin_current_ratio            = [ 4, 1 ];
 	$inx_skin_current_max_image_height = (int) $template_data['gallery_image_slider_min_height'];
 	$inx_skin_fixed_thumb_nav          = $inx_skin_show_video || $inx_skin_show_virtual_tour;
 
@@ -134,7 +134,7 @@ if ( $inx_skin_media_count > 0 ) :
 	);
 
 	$inx_skin_has_valid_ken_burns_image      = false;
-	$inx_skin_ken_burns_animation_directions = array(
+	$inx_skin_ken_burns_animation_directions = [
 		// 'uk-transform-origin-top-left', Disabled due to jerky animation.
 		'uk-transform-origin-top-center',
 		'uk-transform-origin-top-right',
@@ -143,12 +143,12 @@ if ( $inx_skin_media_count > 0 ) :
 		'uk-transform-origin-bottom-left',
 		'uk-transform-origin-bottom-center',
 		'uk-transform-origin-bottom-right',
-	);
+	];
 
 	foreach ( $inx_skin_gallery_image_ids as $inx_skin_id ) {
 		$inx_skin_image          = wp_get_attachment_image_src( $inx_skin_id, 'full' );
 		$inx_skin_is_pdf_preview = false;
-		$inx_skin_image_link     = array( '', '' );
+		$inx_skin_image_link     = [ '', '' ];
 		$inx_skin_full_src       = wp_get_attachment_url( $inx_skin_id );
 
 		if ( ! $inx_skin_image ) {
@@ -157,11 +157,11 @@ if ( $inx_skin_media_count > 0 ) :
 			}
 
 			$inx_skin_is_pdf_preview = true;
-			$inx_skin_image          = array(
+			$inx_skin_image          = [
 				$inx_skin_pdf_preview_ph_url,
 				800,
 				600,
-			);
+			];
 		}
 
 		if ( $inx_skin_image[2] && $inx_skin_image[2] > $template_data['gallery_image_max_height'] ) {
@@ -194,7 +194,7 @@ if ( $inx_skin_media_count > 0 ) :
 			);
 
 			$inx_skin_image_enable_ken_burns_effect = false;
-			$inx_skin_image_link                    = array( wp_sprintf( '<a href="%s" target="_blank">', $inx_skin_full_src ), '</a>' );
+			$inx_skin_image_link                    = [ wp_sprintf( '<a href="%s" target="_blank">', $inx_skin_full_src ), '</a>' ];
 		} else {
 			$inx_skin_image_alt_org = $inx_skin_image_alt;
 			if ( ! trim( $inx_skin_image_alt ) ) {
@@ -216,7 +216,7 @@ if ( $inx_skin_media_count > 0 ) :
 					}
 				}
 
-				$inx_skin_image_link = array( wp_sprintf( '<a href="%1$s" rel="lightbox"%2$s>', $inx_skin_full_src, $inx_skin_extra_link_attr ), '</a>' );
+				$inx_skin_image_link = [ wp_sprintf( '<a href="%1$s" rel="lightbox"%2$s>', $inx_skin_full_src, $inx_skin_extra_link_attr ), '</a>' ];
 			}
 		}
 
@@ -229,17 +229,17 @@ if ( $inx_skin_media_count > 0 ) :
 			&& $inx_skin_current_ratio[1]
 			&& $inx_skin_image[1] / $inx_skin_image[2] < $inx_skin_current_ratio[0] / $inx_skin_current_ratio[1]
 		) {
-			$inx_skin_current_ratio = array(
+			$inx_skin_current_ratio = [
 				(int) $inx_skin_image[1], // Image width.
 				(int) $inx_skin_image[2], // Image height.
-			);
+			];
 		}
 
-		$inx_skin_get_attachment_attr = array(
+		$inx_skin_get_attachment_attr = [
 			'alt' => $inx_skin_image_alt,
-		);
+		];
 
-		$inx_skin_gallery_images[] = array(
+		$inx_skin_gallery_images[] = [
 			'is_pdf'           => $inx_skin_is_pdf_preview || 'application/pdf' === get_post_mime_type( $inx_skin_id ),
 			'full'             => $inx_skin_is_pdf_preview ? $inx_skin_pdf_preview_image_tag : wp_get_attachment_image( $inx_skin_id, 'full', false, $inx_skin_get_attachment_attr ),
 			'full_src'         => $inx_skin_full_src,
@@ -247,7 +247,7 @@ if ( $inx_skin_media_count > 0 ) :
 			'caption'          => wp_get_attachment_caption( $inx_skin_id ),
 			'link'             => $inx_skin_image_link,
 			'ken_burns_effect' => $inx_skin_image_enable_ken_burns_effect,
-		);
+		];
 
 		if ( $inx_skin_image_enable_ken_burns_effect ) {
 			$inx_skin_has_valid_ken_burns_image = true;
@@ -265,7 +265,7 @@ if ( $inx_skin_media_count > 0 ) :
 
 	$inx_skin_lb = '';
 	if ( ! empty( $template_data['lightbox_animation'] ) ) {
-		$inx_skin_lb_parts = array( "toggle: .inx-uk-lightbox; animation: {$template_data['lightbox_animation']}" );
+		$inx_skin_lb_parts = [ "toggle: .inx-uk-lightbox; animation: {$template_data['lightbox_animation']}" ];
 
 		if ( ! empty( $template_data['lightbox_nav'] ) ) {
 			$inx_skin_lb_parts[] = "slidenav: false; nav: {$template_data['lightbox_nav']}";

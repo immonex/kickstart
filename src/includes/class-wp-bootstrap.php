@@ -51,43 +51,43 @@ class WP_Bootstrap {
 	 * @param \immonex\Kickstart\Kickstart $plugin Main plugin object.
 	 */
 	public function __construct( $bootstrap_data, $plugin ) {
-		$this->data   = is_array( $bootstrap_data ) ? $bootstrap_data : array();
+		$this->data   = is_array( $bootstrap_data ) ? $bootstrap_data : [];
 		$this->prefix = $bootstrap_data['plugin_prefix'];
 		$this->plugin = $plugin;
 
-		add_action( 'admin_menu', array( $this, 'add_menu_items' ) );
-		add_action( 'init', array( $this, 'register_taxonomies' ), 10 );
-		add_action( 'init', array( $this, 'register_custom_post_types' ), 10 );
-		add_action( 'init', array( $this, 'register_image_sizes' ) );
-		add_action( 'widgets_init', array( $this, 'register_sidebars' ) );
+		add_action( 'admin_menu', [ $this, 'add_menu_items' ] );
+		add_action( 'init', [ $this, 'register_taxonomies' ], 10 );
+		add_action( 'init', [ $this, 'register_custom_post_types' ], 10 );
+		add_action( 'init', [ $this, 'register_image_sizes' ] );
+		add_action( 'widgets_init', [ $this, 'register_sidebars' ] );
 		add_action(
 			'manage_' . $bootstrap_data['property_post_type_name'] . '_posts_custom_column',
-			array( $this, 'add_posts_custom_columns' )
+			[ $this, 'add_posts_custom_columns' ]
 		);
 
 		// The following location term extra fields MAY be used in future releases.
-		add_action( $this->prefix . 'location_add_form_fields', array( $this, 'add_location_term_extra_fields' ) );
-		add_action( $this->prefix . 'location_edit_form_fields', array( $this, 'add_location_term_extra_fields' ), 10, 2 );
-		add_action( 'created_' . $this->prefix . 'location', array( $this, 'save_location_term_extra_fields' ) );
-		add_action( 'edited_' . $this->prefix . 'location', array( $this, 'save_location_term_extra_fields' ) );
+		add_action( $this->prefix . 'location_add_form_fields', [ $this, 'add_location_term_extra_fields' ] );
+		add_action( $this->prefix . 'location_edit_form_fields', [ $this, 'add_location_term_extra_fields' ], 10, 2 );
+		add_action( 'created_' . $this->prefix . 'location', [ $this, 'save_location_term_extra_fields' ] );
+		add_action( 'edited_' . $this->prefix . 'location', [ $this, 'save_location_term_extra_fields' ] );
 
 		add_filter(
 			'manage_edit-' . $bootstrap_data['property_post_type_name'] . '_columns',
-			array( $this, 'add_posts_custom_columns_header_footer' )
+			[ $this, 'add_posts_custom_columns_header_footer' ]
 		);
 		add_filter(
 			'manage_edit-' . $bootstrap_data['property_post_type_name'] . '_sortable_columns',
-			array( $this, 'add_posts_custom_sortable_columns' )
+			[ $this, 'add_posts_custom_sortable_columns' ]
 		);
-		add_filter( 'request', array( $this, 'custom_columns_orderby' ) );
-		add_filter( 'parent_file', array( $this, 'set_current_menu' ) );
-		add_filter( 'body_class', array( $this, 'check_body_classes' ), 90 );
+		add_filter( 'request', [ $this, 'custom_columns_orderby' ] );
+		add_filter( 'parent_file', [ $this, 'set_current_menu' ] );
+		add_filter( 'body_class', [ $this, 'check_body_classes' ], 90 );
 
-		add_filter( 'inx_get_post_types', array( $this, 'get_post_types' ), 10, 2 );
-		add_filter( 'inx_get_taxonomies', array( $this, 'get_taxonomies' ) );
+		add_filter( 'inx_get_post_types', [ $this, 'get_post_types' ], 10, 2 );
+		add_filter( 'inx_get_taxonomies', [ $this, 'get_taxonomies' ] );
 
 		add_filter( 'custom_menu_order', '__return_true' );
-		add_filter( 'custom_menu_order', array( $this, 'adjust_submenu_order' ) );
+		add_filter( 'custom_menu_order', [ $this, 'adjust_submenu_order' ] );
 	} // __construct
 
 	/**
@@ -102,13 +102,13 @@ class WP_Bootstrap {
 	 * @return mixed[] Kickstart post types.
 	 */
 	public function get_post_types( $post_types, $output = 'names' ) {
-		$arguments = array(
+		$arguments = [
 			'public'   => true,
 			'_builtin' => false,
-		);
+		];
 
 		$all_post_types = get_post_types( $arguments, 'objects' );
-		$post_types     = array();
+		$post_types     = [];
 
 		foreach ( $all_post_types as $post_type ) {
 			if ( strpos( $post_type->name, $this->prefix ) === 0 ) {
@@ -131,10 +131,12 @@ class WP_Bootstrap {
 	 * @return mixed[] Associative array of taxonomy definitions.
 	 */
 	public function get_taxonomies() {
-		$taxonomies = array(
-			$this->prefix . 'location'       => array(
-				'description'       => '',
-				'labels'            => array(
+		$enable_archive = apply_filters( 'inxkick_property_has_archive', true );
+
+		$taxonomies = [
+			$this->prefix . 'location'       => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Locations', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Location', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Locations', 'immonex-kickstart' ),
@@ -148,19 +150,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Locations', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Locations', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Locations found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => true,
-				'hierarchical'      => true,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => true,
+				'hierarchical'       => true,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_location_slug_rewrite,
 					'with_front' => true,
-				),
-			),
-			$this->prefix . 'type_of_use'    => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'type_of_use'    => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Types Of Use', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Type Of Use', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Types Of Use', 'immonex-kickstart' ),
@@ -174,19 +177,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Types Of Use', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Types Of Use', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Types Of Use found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => false,
-				'hierarchical'      => false,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => false,
+				'hierarchical'       => false,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_type_of_use_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-			$this->prefix . 'property_type'  => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'property_type'  => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Property Types', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Property Type', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Property Types', 'immonex-kickstart' ),
@@ -200,19 +204,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Property Types', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Property Types', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Property Types found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => true,
-				'hierarchical'      => true,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => true,
+				'hierarchical'       => true,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_property_type_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-			$this->prefix . 'marketing_type' => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'marketing_type' => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Marketing Types', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Marketing Type', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Marketing Types', 'immonex-kickstart' ),
@@ -226,19 +231,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Marketing Types', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Marketing Types', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Marketing Types found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => true,
-				'hierarchical'      => false,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => true,
+				'hierarchical'       => false,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_marketing_type_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-			$this->prefix . 'project'        => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'project'        => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Projects', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Project', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Projects', 'immonex-kickstart' ),
@@ -252,19 +258,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Project', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Projects', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Projects found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => false,
-				'hierarchical'      => false,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => false,
+				'hierarchical'       => false,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_project_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-			$this->prefix . 'feature'        => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'feature'        => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Features', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Feature', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Features', 'immonex-kickstart' ),
@@ -278,19 +285,20 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Features', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Features', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Features found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => false,
-				'hierarchical'      => false,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => false,
+				'hierarchical'       => false,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_feature_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-			$this->prefix . 'label'          => array(
-				'description'       => '',
-				'labels'            => array(
+				],
+			],
+			$this->prefix . 'label'          => [
+				'description'        => '',
+				'labels'             => [
 					'name'              => _x( 'Labels', 'taxonomy general name', 'immonex-kickstart' ),
 					'singular_name'     => _x( 'Label', 'taxonomy singular name', 'immonex-kickstart' ),
 					'all_items'         => __( 'All Labels', 'immonex-kickstart' ),
@@ -304,17 +312,18 @@ class WP_Bootstrap {
 					'search_items'      => __( 'Search Labels', 'immonex-kickstart' ),
 					'popular_items'     => __( 'Popular Labels', 'immonex-kickstart' ),
 					'not_found'         => __( 'No Labels found.', 'immonex-kickstart' ),
-				),
-				'public'            => true,
-				'show_admin_column' => false,
-				'hierarchical'      => false,
-				'show_in_rest'      => true,
-				'rewrite'           => array(
+				],
+				'public'             => true,
+				'publicly_queryable' => $enable_archive,
+				'show_admin_column'  => false,
+				'hierarchical'       => false,
+				'show_in_rest'       => true,
+				'rewrite'            => [
 					'slug'       => $this->plugin->tax_label_slug_rewrite,
 					'with_front' => false,
-				),
-			),
-		);
+				],
+			],
+		];
 
 		return apply_filters( 'inx_taxonomies', $taxonomies );
 	} // get_taxonomies
@@ -335,11 +344,11 @@ class WP_Bootstrap {
 			5
 		);
 
-		$submenu_items = array();
+		$submenu_items = [];
 		$taxonomies    = $this->get_taxonomies();
 		$menu_pos_cnt  = 100;
 
-		$submenu_items[] = array(
+		$submenu_items[] = [
 			$this->prefix . 'menu',
 			'',
 			'',
@@ -347,11 +356,11 @@ class WP_Bootstrap {
 			'#inx-submenu-separator',
 			'',
 			$menu_pos_cnt - 1,
-		);
+		];
 
 		if ( $taxonomies && count( $taxonomies ) > 0 ) {
 			foreach ( $taxonomies as $taxonomy => $args ) {
-				$args = array(
+				$args = [
 					$this->prefix . 'menu',
 					$args['labels']['add_new_item'],
 					$args['labels']['name'],
@@ -363,7 +372,7 @@ class WP_Bootstrap {
 					),
 					'',
 					$menu_pos_cnt,
-				);
+				];
 
 				$submenu_items[] = $args;
 
@@ -371,7 +380,7 @@ class WP_Bootstrap {
 			}
 		}
 
-		$submenu_items[] = array(
+		$submenu_items[] = [
 			$this->prefix . 'menu',
 			'',
 			'',
@@ -379,7 +388,7 @@ class WP_Bootstrap {
 			'#inx-submenu-separator',
 			'',
 			899,
-		);
+		];
 
 		$submenu_items = apply_filters( 'inx_submenu_items', $submenu_items );
 
@@ -449,10 +458,10 @@ class WP_Bootstrap {
 			return $menu_order;
 		}
 
-		$move_cpts = array( $this->prefix . 'withdrawal' );
+		$move_cpts = [ $this->prefix . 'withdrawal' ];
 
-		$new_order      = array();
-		$move_to_bottom = array();
+		$new_order      = [];
+		$move_to_bottom = [];
 
 		foreach ( $submenu[ $this->prefix . 'menu' ] as $item ) {
 			if ( preg_match( '/edit.php\?post_type=(' . implode( '|', $move_cpts ) . ')/', $item[2] ) ) {
@@ -462,7 +471,7 @@ class WP_Bootstrap {
 					$new_order[] = $move_item;
 				}
 
-				$move_to_bottom = array();
+				$move_to_bottom = [];
 				$new_order[]    = $item;
 			} else {
 				$new_order[] = $item;
@@ -480,9 +489,9 @@ class WP_Bootstrap {
 	 * @since 1.0.0
 	 */
 	public function register_custom_post_types() {
-		$post_type_args = array(
-			'property' => array(
-				'labels'       => array(
+		$post_type_args = [
+			'property' => [
+				'labels'       => [
 					'name'               => __( 'Properties', 'immonex-kickstart' ),
 					'singular_name'      => __( 'Property', 'immonex-kickstart' ),
 					'add_new_item'       => __( 'Add New Property', 'immonex-kickstart' ),
@@ -492,24 +501,24 @@ class WP_Bootstrap {
 					'search_items'       => __( 'Search Properties', 'immonex-kickstart' ),
 					'not_found'          => __( 'No properties found', 'immonex-kickstart' ),
 					'not_found_in_trash' => __( 'No properties found in Trash', 'immonex-kickstart' ),
-				),
+				],
 				'public'       => true,
-				'has_archive'  => true,
+				'has_archive'  => apply_filters( 'inxkick_property_has_archive', true ),
 				'show_ui'      => true,
 				'show_in_menu' => $this->prefix . 'menu',
 				'show_in_rest' => true,
-				'supports'     => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt' ),
+				'supports'     => [ 'title', 'editor', 'author', 'thumbnail', 'excerpt' ],
 				'map_meta_cap' => true,
-				'rewrite'      => array(
+				'rewrite'      => [
 					'slug'       => $this->plugin->property_post_type_slug_rewrite,
 					'with_front' => true,
-				),
-			),
-		);
+				],
+			],
+		];
 
 		if ( $this->plugin->enable_withdrawal_processing ) {
-			$post_type_args['withdrawal'] = array(
-				'labels'        => array(
+			$post_type_args['withdrawal'] = [
+				'labels'        => [
 					'name'               => __( 'Withdrawals', 'immonex-kickstart' ),
 					'singular_name'      => __( 'Withdrawal', 'immonex-kickstart' ),
 					'add_new_item'       => __( 'Add New Withdrawal', 'immonex-kickstart' ),
@@ -519,16 +528,16 @@ class WP_Bootstrap {
 					'search_items'       => __( 'Search Withdrawals', 'immonex-kickstart' ),
 					'not_found'          => __( 'No withdrawal found', 'immonex-kickstart' ),
 					'not_found_in_trash' => __( 'No withdrawal found in Trash', 'immonex-kickstart' ),
-				),
+				],
 				'public'        => false,
 				'has_archive'   => false,
 				'show_ui'       => true,
 				'show_in_menu'  => $this->prefix . 'menu',
 				'menu_position' => 800,
 				'show_in_rest'  => false,
-				'supports'      => array( 'title', 'editor' ),
+				'supports'      => [ 'title', 'editor' ],
 				'map_meta_cap'  => true,
-			);
+			];
 		}
 
 		foreach ( $post_type_args as $cpt_base_name => $cpt_args ) {
@@ -550,7 +559,7 @@ class WP_Bootstrap {
 		$taxonomies = $this->get_taxonomies();
 
 		foreach ( $taxonomies as $taxonomy => $args ) {
-			register_taxonomy( $taxonomy, array( $this->data['property_post_type_name'] ), $args );
+			register_taxonomy( $taxonomy, [ $this->data['property_post_type_name'] ], $args );
 		}
 	} // register_taxonomies
 
@@ -627,7 +636,7 @@ class WP_Bootstrap {
 	public function register_sidebars() {
 		// Sidebar for property list (archive) pages.
 		register_sidebar(
-			array(
+			[
 				'name'          => __( 'Property Archive Page', 'immonex-kickstart' ),
 				'id'            => $this->data['public_prefix'] . 'property-archive',
 				'description'   => __( 'Widgets in this area will be shown on property archive pages.', 'immonex-kickstart' ),
@@ -635,12 +644,12 @@ class WP_Bootstrap {
 				'after_widget'  => '</li>',
 				'before_title'  => '<h2 class="widgettitle">',
 				'after_title'   => '</h2>',
-			)
+			]
 		);
 
 		// Sidebar for property detail page.
 		register_sidebar(
-			array(
+			[
 				'name'          => __( 'Property Detail Page', 'immonex-kickstart' ),
 				'id'            => $this->data['public_prefix'] . 'property-details',
 				'description'   => __( 'Widgets in this area will be shown on property detail pages.', 'immonex-kickstart' ),
@@ -648,7 +657,7 @@ class WP_Bootstrap {
 				'after_widget'  => '</li>',
 				'before_title'  => '<h2 class="widgettitle">',
 				'after_title'   => '</h2>',
-			)
+			]
 		);
 	} // register_sidebars
 
@@ -660,13 +669,13 @@ class WP_Bootstrap {
 	public function register_image_sizes() {
 		$image_sizes = apply_filters(
 			'inx_image_sizes',
-			array(
-				'inx-thumbnail' => array(
+			[
+				'inx-thumbnail' => [
 					'width'  => 120,
 					'height' => 68,
 					'crop'   => true,
-				),
-			)
+				],
+			]
 		);
 
 		if ( is_array( $image_sizes ) && count( $image_sizes ) > 0 ) {
@@ -720,7 +729,7 @@ class WP_Bootstrap {
 	 * @return string[] Extended columns array.
 	 */
 	public function add_posts_custom_columns_header_footer( $columns ) {
-		$modified_columns = array();
+		$modified_columns = [];
 
 		foreach ( $columns as $key => $title ) {
 			if ( 'author' === $key ) {
@@ -775,19 +784,19 @@ class WP_Bootstrap {
 			return $query_vars;
 		}
 
-		$custom_cols = array(
+		$custom_cols = [
 			'object_number' => '_inx_property_id',
 			'reference'     => '_immonex_is_reference',
-		);
+		];
 
 		foreach ( $custom_cols as $col => $meta_key ) {
 			if ( $col === $query_vars['orderby'] ) {
 				$query_vars = array_merge(
 					$query_vars,
-					array(
+					[
 						'meta_key' => $meta_key, // phpcs:ignore
 						'orderby'  => 'reference' === $col ? 'meta_value_num' : 'meta_value',
-					)
+					]
 				);
 			}
 		}
@@ -837,8 +846,8 @@ class WP_Bootstrap {
 		if ( empty( $this->location_term_extra_fields ) ) {
 			$this->location_term_extra_fields = apply_filters(
 				'inx_location_term_extra_fields',
-				array(
-					"_{$this->prefix}iso_country"  => array(
+				[
+					"_{$this->prefix}iso_country"  => [
 						'label'       => __( 'Country Code (ISO3)', 'immonex-kickstart' ),
 						'description' => wp_sprintf(
 							// translators: %s = Wikipedia URL.
@@ -846,13 +855,13 @@ class WP_Bootstrap {
 							'https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3'
 						),
 						'value'       => '',
-					),
-					"_{$this->prefix}state_region" => array(
+					],
+					"_{$this->prefix}state_region" => [
 						'label'       => __( 'State/Region', 'immonex-kickstart' ),
 						'description' => __( 'State or region in which this city or village is located.', 'immonex-kickstart' ),
 						'value'       => '',
-					),
-				)
+					],
+				]
 			);
 		}
 

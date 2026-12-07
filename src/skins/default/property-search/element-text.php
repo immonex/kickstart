@@ -18,7 +18,7 @@ $inx_skin_aria_label                    = ! empty( $template_data['element']['la
 $inx_skin_type                          = ! empty( $template_data['element']['subtype'] ) ? $template_data['element']['subtype'] : '';
 
 if ( ! $inx_skin_type ) {
-	if ( in_array( $template_data['element_id'], array( 'inx-search-description', 'inx-search-title-desc' ), true ) ) {
+	if ( in_array( $template_data['element_id'], [ 'inx-search-description', 'inx-search-title-desc' ], true ) ) {
 		$inx_skin_type = 'search';
 	} elseif ( ! empty( $template_data['element']['numeric'] ) ) {
 		$inx_skin_type = 'number';

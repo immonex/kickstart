@@ -41,35 +41,36 @@ class Property_List_Hooks extends Property_Component_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_filter( 'get_the_archive_title', array( $this, 'modify_property_archive_titles' ) );
-		add_filter( 'body_class', array( $this, 'maybe_add_body_class' ) );
+		add_filter( 'get_the_archive_title', [ $this, 'modify_property_archive_titles' ] );
+		add_filter( 'body_class', [ $this, 'maybe_add_body_class' ] );
 
 		if ( ! is_admin() && $this->config['property_list_page_id'] ) {
-			add_filter( 'request', array( $this, 'internal_page_rewrite' ), 5 );
+			add_filter( 'request', [ $this, 'internal_page_rewrite' ], 5 );
 		}
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( 'inx_render_property_list', array( $this, 'render_property_list' ) );
-		add_action( 'inx_render_pagination', array( $this, 'render_pagination' ) );
+		add_action( 'inx_render_property_list', [ $this, 'render_property_list' ] );
+		add_action( 'inx_render_pagination', [ $this, 'render_pagination' ] );
 
-		add_filter( 'inx_get_properties', array( $this, 'get_properties' ), 10, 2 );
-		add_filter( 'inx_add_special_vars_from_post_meta', array( $this, 'add_special_vars_from_post_meta' ), 10, 2 );
+		add_filter( 'inx_get_properties', [ $this, 'get_properties' ], 10, 2 );
+		add_filter( 'inx_add_special_vars_from_post_meta', [ $this, 'add_special_vars_from_post_meta' ], 10, 2 );
+		add_filter( 'inxkick_property_has_archive', [ $this, 'has_archive' ] );
 
 		/**
 		 * Third Party filters
 		 */
 
-		add_filter( 'elementor/theme/need_override_location', array( $this, 'maybe_override_elementor_location' ), 10, 3 );
+		add_filter( 'elementor/theme/need_override_location', [ $this, 'maybe_override_elementor_location' ], 10, 3 );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-property-list', array( $this, 'shortcode_property_list' ) );
-		add_shortcode( 'inx-pagination', array( $this, 'shortcode_pagination' ) );
+		add_shortcode( 'inx-property-list', [ $this, 'shortcode_property_list' ] );
+		add_shortcode( 'inx-pagination', [ $this, 'shortcode_pagination' ] );
 	} // __construct
 
 	/**
@@ -79,7 +80,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 	 *
 	 * @param mixed[] $atts Rendering attributes.
 	 */
-	public function render_property_list( $atts = array() ) {
+	public function render_property_list( $atts = [] ) {
 		$template = isset( $atts['template'] ) && $atts['template'] ? $atts['template'] : Property_List::DEFAULT_TEMPLATE;
 
 		$atts = array_merge(
@@ -97,7 +98,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 	 *
 	 * @param mixed[] $atts Rendering Attributes.
 	 */
-	public function render_pagination( $atts = array() ) {
+	public function render_pagination( $atts = [] ) {
 		echo $this->property_list->get_rendered_pagination();
 	} // render_pagination
 
@@ -112,7 +113,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 	 * @return \WP_Post[]|int Matching property post objects or number
 	 *                        of posts only.
 	 */
-	public function get_properties( $properties = array(), $args = array() ) {
+	public function get_properties( $properties = [], $args = [] ) {
 		if ( ! empty( $args['count'] ) ) {
 			$count = true;
 			unset( $args['count'] );
@@ -152,7 +153,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 			return $atts;
 		}
 
-		$special_query_vars = apply_filters( 'inx_special_query_vars', array(), $this->config['public_prefix'] );
+		$special_query_vars = apply_filters( 'inx_special_query_vars', [], $this->config['public_prefix'] );
 		if ( empty( $special_query_vars ) || ! is_array( $special_query_vars ) ) {
 			return $atts;
 		}
@@ -248,9 +249,9 @@ class Property_List_Hooks extends Property_Component_Hooks {
 	 */
 	public function shortcode_property_list( $atts ) {
 		$prefix                     = $this->config['public_prefix'];
-		$query_and_search_var_names = apply_filters( 'inx_special_query_vars', array(), $prefix );
+		$query_and_search_var_names = apply_filters( 'inx_special_query_vars', [], $prefix );
 		if ( empty( $query_and_search_var_names ) || ! is_array( $query_and_search_var_names ) ) {
-			$query_and_search_var_names = array();
+			$query_and_search_var_names = [];
 		}
 
 		$property_search      = new Property_Search( $this->config, $this->utils );
@@ -269,20 +270,20 @@ class Property_List_Hooks extends Property_Component_Hooks {
 		 * search form elements (names) as well as special query parameters.
 		 * (Default values are not required here.)
 		 */
-		$supported_atts = array(
+		$supported_atts = [
 			'cid'                 => '',
 			'template'            => Property_List::DEFAULT_TEMPLATE,
 			'pagination_template' => Property_List::DEFAULT_PAGINATION_TEMPLATE,
 			'disable_links'       => '',
 			'no_results_text'     => '-',
 			'is_preview'          => false,
-		);
+		];
 		foreach ( $query_and_search_var_names as $var_name ) {
 			$supported_atts[ $var_name ] = '';
 		}
 
 		// Add prefixes to user shortcode attributes (except specific tags above).
-		$prefixed_atts = array();
+		$prefixed_atts = [];
 		if ( is_array( $atts ) && count( $atts ) > 0 ) {
 			foreach ( $atts as $key => $value ) {
 				if ( isset( $supported_atts[ $key ] ) ) {
@@ -325,7 +326,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 		$default_att_keys = array_keys( $this->property_list->get_pagination_default_atts() );
 		$supported_atts   = array_merge(
 			array_fill_keys( $default_att_keys, null ),
-			array(
+			[
 				'is_preview'                  => false,
 				'style'                       => '',
 				'class'                       => null,
@@ -340,7 +341,7 @@ class Property_List_Hooks extends Property_Component_Hooks {
 				'after_page_number'           => null,
 				'no_top_margin'               => null,
 				'no_standard_container_class' => null,
-			)
+			]
 		);
 
 		$shortcode_atts = $this->utils['string']->decode_special_chars(
@@ -407,5 +408,19 @@ class Property_List_Hooks extends Property_Component_Hooks {
 
 		return $need_override_location;
 	} // maybe_override_elementor_location
+
+	/**
+	 * Return property post type archive status option value
+	 * (filter callback).
+	 *
+	 * @since 1.19.3-beta
+	 *
+	 * @param bool $has_archive Current value.
+	 *
+	 * @return bool Option value.
+	 */
+	public function has_archive( $has_archive ) {
+		return $this->config['enable_property_archive'];
+	} // has_archive
 
 } // Property_List_Hooks

@@ -34,12 +34,6 @@ Detaillierte Infos zur Anpassung vorhandener und Entwicklung eigener Skins sind 
 
 Firma und Adresse können in bestimmten Mail-Vorlagen verwendet werden (z. B. Widerrufs-Eingangsbestätigung).
 
-##### Formular-Spamschutz
-
-Die Spamschutz-Einstellungen dieser Optionsseite beziehen sich aktuell nur auf das [Widerrufsformular](/komponenten/widerrufsformular), der Rahmen wird zukünftig aber auf weitere Formulare ausgeweitet (bspw. die [Kontaktformulare des Team-Add-ons](https://docs.immonex.de/kickstart-team/#/komponenten/kontaktformular)).
-
-Voraussetzung für den Einsatz von *Cloudflare Turnstile* ist, dass im [gleichnamigen Abschnitt](#cloudflare-turnstile) des Tabs *Integrationen* passende Site- und Secret-Keys hinterlegt sind.
-
 #### E-Mail
 
 Wie die Spamschutz-Optionen sind auch die Standardvorgaben für die plugin-interne Generierung und den Versand von E-Mails zunächst nur für die Eingangsbestätigungen und Admin-Benachrichtigungen beim Eingang neuer Widerrufserklärungen relevant.
@@ -93,16 +87,20 @@ Für den Einsatz sind ein [Cloudflare-Benutzerkonto](https://developers.cloudfla
 
 Im Rahmen der Widget-Erstellung werden auch die für die Plugin-Optionen benötigten *Site- und Secret Keys* generiert.
 
-Für jedes der betreffenden Kickstart-Frontend-Formulare – bspw. das [Kontakt- und Anfrageformular des Team-Add-ons](https://docs.immonex.de/kickstart-team/#/komponenten/kontaktformular) – ist eine **separate Aktivierung** im Optionstab des jeweiligen Add-ons erforderlich.
+Der Einsatz von Turnstile wird in der Praxis datenschutzrechtlich meist auf das berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO) gestützt, um Websites vor Bots, Spam und automatisierten Angriffen zu schützen. Eine „automatische“ Rechtssicherheit kann man hieraus allerdings nicht ableiten, d. h. Website-Betreiber müssen die Voraussetzungen im vorab prüfen und dokumentieren.
+
+Hierzu gehört ein entsprechender Abschnitt in der **Datenschutzerklärung** der Website ([Details und Mustertext bei eRecht24](https://www.e-recht24.de/dsg/13110-cloudflare-turnstile.html)).
+
+Zudem wird ein entsprechender – in den Plugin-Optionen anpassbarer – Hinweis an die allgemeinen Datenschutz-Informationen angehängt, die in u. a. in allen Kontaktformularen enthalten sein müssen.
+
+?> Bei den Kickstart-Formularen werden die Turnstile-Widgets erst **nach dem Klick auf den Absende-Button** eingebunden und aktiviert, d. h. es werden keinerlei Daten übertragen, bevor der Formularnutzer hierüber informiert wurde.
+
+Für jedes Formular mit entsprechender Unterstüzung ist eine separate Aktivierung erforderlich:
+
+- [Widerrufsformular](/komponenten/widerrufsformular): ***immonex → Einstellungen → Widerruf → (Tab) Formular/Allgemein → (Abschnitt) Formular-Spamschutz***
+- [Kontakt- und Anfrageformulare](https://docs.immonex.de/kickstart-team/#/komponenten/kontaktformular) des Team-Add-ons: ***immonex → Team → (Tab) Kontaktformular → (Abschnitt) Spamschutz***
 
 ![Screenshot: Turnstile-Aktivierung für Kontaktformulare des Team-Add-ons](../assets/scst-turnstile-aktivierung-add-on-tab.webp)
-
-In diesem Fall wird **vor** der Laden der Turnstile-API bzw. der Einbindung des Widgets eine Einwilligungserklärung des Formularnutzers per Klick eingeholt. Der entsprechende Hinweistext kann individuell angepasst werden.
-
-![Screenshot: Turnstile-Hinweis zur Bestätigung in Frontend-Formularen](../assets/scst-turnstile-hinweis-frontend.webp)
-
-!> Beim Einsatz von Turnstile muss ein ein entsprechender Abschnitt in der **Datenschutzerklärung** der Website ergänzt werden ([Details und Mustertext bei eRecht24](https://www.e-recht24.de/dsg/13110-cloudflare-turnstile.html)).
-
 
 #### Performance
 
@@ -116,13 +114,17 @@ Voraussetzungen für die Nutzung eines Objekt-Caches sind die entsprechende Unte
 
 ##### Immobilien-Übersicht
 
-Als **primäre Übersichtsseite** und Ausgabeziel für zugehörige Suchergebnisse fungiert das sog. [*Standard-Archiv* für Immobilienbeiträge](/beitragsarten-taxonomien#immobilien-beiträge).
+Als **primäre Übersichtsseite** und Ausgabeziel für zugehörige Suchergebnisse fungiert – sofern aktiviert – das sog. [*Standard-Archiv* für Immobilienbeiträge](/beitragsarten-taxonomien#immobilien-beiträge).
 
 Soll stattdessen eine bestimmte **Seite** aufgerufen werden, die den [Listen-Shortcode `[inx-property-list]`](/komponenten/liste) enthält, kann diese entweder hier ausgewählt oder in Form der ID über das [Suchformular-Shortcode-Attribut `results-page-id`](/komponenten/suchformular#attribute) festgelegt werden.
 
 Neben einer regulären Seite kann auch ein *alternatives Archiv* für Immobilienbeiträge verwendet werden, das vom Theme oder einem anderen Plugin (bspw. Page/Site Builder) bereitgestellt wird. Die passende Auswahloption ist in diesem Fall `keine (Theme-Template verwenden)`.
 
 ?> Enthält die Seite, in die das [Suchformular](/komponenten/suchformular) eingebunden ist, auch eine [Listenansicht](/komponenten/liste), wird diese automatisch für die Ausgabe der Ergebnisse beim Klick auf den Suchbutton verwendet, sofern keine alternative Zielseite per Shortcode-Attribut `results-page-id` definiert wurde.
+
+##### Archiv
+
+Die o. g. [*Standard-Archivseite* für Immobilienbeiträge](/beitragsarten-taxonomien?id=immobilien-beiträge) kann auch deaktiviert werden. In diesem Fall sind auch die Archive der [zugehörigen Taxonomien](/beitragsarten-taxonomien?id=taxonomie-archive) nicht mehr verfügbar.
 
 #### Seitennavigation
 
@@ -164,6 +166,14 @@ Kartenmittelpunkt und Zoom werden normalerweise anhand der enthaltenen Immobilie
 Wird die betr. Option (***Auto-Kartengrenzen***) deaktiviert, kann alternativ mit den im gleichen Optionstab angegebenen Koordinaten des Zentrums und einem Zoomwert auch ein fixer Kartenausschnitt definiert werden.
 
 Weitere Infos hier: [Immobilien-Übersichtskarten](/komponenten/karte)
+
+##### Clustering
+
+Die in den Übersichtskarten enthaltenen Immobilien-Standortmarker werden – abhängig von der aktuellen Zoomstufe der Karte – zusammengefasst, wenn deren Abstand zueinander kleiner oder gleich dem hierfür in den Plugin-Optionen festgelegten Wert in Pixeln ist (Standard: *50*).
+
+In der Praxis ist der Fall relativ selten, aber sind in einer Region sehr viele Angebote vorhanden, kann es mitunter vorkommen, dass sich mehrere *Cluster-Marker-Icons* an einer bestimmten Stelle überlagern. Hierfür kann optional ein Mindestabstand eingestellt werden (ebenfalls in Pixeln). Die betreffenden Marker werden dann entsprechend verschoben, auch wenn die Position dann nicht mehr exakt mit dem Zentrum aller enthaltenen Einzelmarker übereinstimmt.
+
+Optional besteht auch die Möglichkeit, das Clustering zu deaktivieren, was aber nur in Ausnahmefällen sinnvoll ist.
 
 ### Detailansicht
 
@@ -292,9 +302,19 @@ Die Umkreissuche kann generell deaktiviert werden, indem bei *Autovervollständi
 
 ### Widerruf
 
-Soll die plugin-interne Widerrufsverarbeitung gem. [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html) (inkl. individuellem Beitragstyp für die Speicherung der Widerrufserklärungen) eingesetzt werden, muss diese unter ***Widerruf → Formular/Allgemein*** aktiviert werden.
+#### Formular/Allgemein
 
-Wird *Cloudflare Turnstile* für den Spamschutz eingesetzt, wird der – ebenfalls im genannten Tab anpassbare – Datenschutz-Hinweis bei der Ausgabe des [Widerrufsformulars](/komponenten/widerrufsformular) automatisch um einen entsprechenden Abschnitt ergänzt (***Einwilligungshinweis*** unter [***Allgemein → Integrationen [Cloudflare Turnstile]***](#cloudflare-turnstile).
+Soll die plugin-interne Widerrufsverarbeitung gem. [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html) (inkl. individuellem Beitragstyp für die Speicherung der Widerrufserklärungen) eingesetzt werden, muss diese im Subtab ***Formular/Allgemein*** aktiviert werden.
+
+##### Formular-Spamschutz
+
+Zum Schutz des Formulars vor Spam und Bots kann neben den klassischen Honeypot-Feldern und einer Zeitschwelle auch die Integration von [Cloudflare Turnstile](https://www.cloudflare.com/de-de/products/turnstile/) eingesetzt werden.
+
+Voraussetzung hierfür ist, dass im [gleichnamigen Abschnitt](/schnellstart/einrichtung?id=cloudflare-turnstile) des Subtabs *Allgemein → Integrationen* passende Site- und Secret-Keys hinterlegt sind.
+
+Hier kann auch der zugehörige Hinweistext angepasst werden, der automatisch an den Datenschutz-Hinweis des Widerrufsformulars angehängt wird.
+
+#### Admin-Benachrichtigung/Eingangsbestätigung
 
 Der Versand von Eingangsbestätigungen und Admin-Benachrichtigungen bei Eingang neuer Widerrufserklärungen ist beim *digitalen Widerrufsprozess* obligatorisch. Die Inhalte dieser Mails können in den gleichnamigen Untertabs angepasst werden, die erweiterte Mail-Konfiguration erfolgt anhand der Standardvorgaben unter [***Allgemein → E-Mail***](#e-mail).
 

@@ -60,7 +60,7 @@ class Withdrawal {
 	 * @param mixed[] $form_data Form data to save.
 	 */
 	public function set_form_data( $form_data ) {
-		$field_keys = apply_filters( 'inxkick_get_withdrawal_form_field_keys', array() );
+		$field_keys = apply_filters( 'inxkick_get_withdrawal_form_field_keys', [] );
 
 		if ( ! empty( $field_keys ) ) {
 			foreach ( $field_keys as $key ) {

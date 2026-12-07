@@ -25,7 +25,7 @@ class Property {
 	/**
 	 * Location map types
 	 */
-	const LOCATION_MAP_TYPES = array(
+	const LOCATION_MAP_TYPES = [
 		'ol_osm_map_marker',
 		'ol_osm_map_german',
 		'ol_osm_map_otm',
@@ -34,22 +34,22 @@ class Property {
 		'gmap_hybrid',
 		'gmap_embed',
 		'gmap_embed_sat',
-	);
+	];
 
 	/**
 	 * Google Maps JS API map type IDs (first element = default)
 	 */
-	const GOOGLE_MAP_TYPES = array( 'roadmap', 'terrain', 'hybrid', 'satellite' );
+	const GOOGLE_MAP_TYPES = [ 'roadmap', 'terrain', 'hybrid', 'satellite' ];
 
 	/**
 	 * Google Maps Embed API map type IDs (first element = default)
 	 */
-	const GOOGLE_EMBED_MAP_TYPES = array( 'roadmap', 'satellite' );
+	const GOOGLE_EMBED_MAP_TYPES = [ 'roadmap', 'satellite' ];
 
 	/**
 	 * Location map zoom (min, max, default)
 	 */
-	const LOCATION_MAP_ZOOM = array( 8, 18, 12 );
+	const LOCATION_MAP_ZOOM = [ 8, 18, 12 ];
 
 	/**
 	 * Location map default marker fill color
@@ -89,7 +89,7 @@ class Property {
 	/**
 	 * Default inter post navigation icon size ratios (normal, first/last)
 	 */
-	const DEFAULT_POST_NAV_ICON_SIZES = array( 2, 1.5 );
+	const DEFAULT_POST_NAV_ICON_SIZES = [ 2, 1.5 ];
 
 	/**
 	 * Default inter post navigation tooltip enable flag
@@ -177,7 +177,7 @@ class Property {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		global $wp;
 
 		if ( ! is_a( $this->post, 'WP_Post' ) && empty( $atts['is_preview'] ) ) {
@@ -248,12 +248,12 @@ class Property {
 	 *
 	 * @return mixed[] Property and related meta data.
 	 */
-	public function get_property_template_data( $atts = array() ) {
+	public function get_property_template_data( $atts = [] ) {
 		global $wp;
 		global $wp_query;
 
 		if ( empty( $atts['is_preview'] ) && ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$config        = $this->config;
@@ -286,13 +286,13 @@ class Property {
 		 */
 		$uncached_data = array_merge(
 			$config,
-			array(
+			[
 				'instance'       => $this,
 				'permalink_url'  => $permalink_url,
 				'url'            => $url,
 				'overview_url'   => preg_replace( '/&inx-ipn-disable-pgn=1(?=&|$)|inx-ipn-disable-pgn=1(&|$)/', '', $backlink_url ),
 				'inter_post_nav' => $this->get_inter_post_nav( $atts, $backlink_url ),
-			),
+			],
 			$atts
 		);
 
@@ -335,7 +335,7 @@ class Property {
 
 		$flags           = $this->get_flags();
 		$excerpt_content = trim( $post->post_excerpt ) ? $post->post_excerpt : $post->post_content;
-		$element_atts    = ! empty( $atts['element_atts'] ) ? $atts['element_atts'] : array();
+		$element_atts    = ! empty( $atts['element_atts'] ) ? $atts['element_atts'] : [];
 		$oi_xml_source   = $this->get_openimmo_xml_source();
 		$links           = get_post_meta( $post->ID, "_{$prefix}links", true );
 
@@ -345,7 +345,7 @@ class Property {
 			$this->get_openimmo_data(),
 			$this->get_tax_data(),
 			$this->get_virtual_tour_data(),
-			array(
+			[
 				'oi_xml_source'           => $oi_xml_source,
 				'details'                 => $this->get_details( $flags ),
 				'post_id'                 => $post->ID,
@@ -358,13 +358,13 @@ class Property {
 				'video'                   => ! empty( $videos ) ? $videos[0] : false,
 				'videos'                  => $videos,
 				'file_attachments'        => $this->get_file_attachments(),
-				'links'                   => ! empty( $links ) ? $links : array(),
+				'links'                   => ! empty( $links ) ? $links : [],
 				'detail_page_elements'    => $this->get_detail_page_elements( $element_atts, $flags ),
 				'flags'                   => $flags,
 				'disable_link'            => $this->get_disable_link_state( $atts, $flags ),
 				'currency'                => $this->get_currency( $oi_xml_source ),
 				'tabbed_content_elements' => $this->get_tabbed_content_elements( $flags ),
-			)
+			]
 		);
 
 		if (
@@ -414,52 +414,52 @@ class Property {
 	 *
 	 * @return mixed[] Element structure including meta data (tab titles etc.).
 	 */
-	public function get_tabbed_content_elements( $flags = array() ) {
+	public function get_tabbed_content_elements( $flags = [] ) {
 		$include_prices = empty( $flags['is_reference'] ) || $this->config['show_reference_prices'];
 
-		$before_tabs = array( 'head', 'gallery' );
-		$after_tabs  = array( 'floor_plans', 'contact_person', 'footer' );
+		$before_tabs = [ 'head', 'gallery' ];
+		$after_tabs  = [ 'floor_plans', 'contact_person', 'footer' ];
 
-		$tabs = array(
-			'main_description' => array(
+		$tabs = [
+			'main_description' => [
 				'title'    => __( 'The Property', 'immonex-kickstart' ),
-				'elements' => array( 'main_description' ),
-			),
-			'details'          => array(
+				'elements' => [ 'main_description' ],
+			],
+			'details'          => [
 				'title'    => __( 'Details', 'immonex-kickstart' ),
-				'elements' => array( 'areas', 'condition', 'misc' ),
-			),
-			'features'         => array(
+				'elements' => [ 'areas', 'condition', 'misc' ],
+			],
+			'features'         => [
 				'title'    => __( 'Features', 'immonex-kickstart' ),
-				'elements' => array( 'features' ),
-			),
-			'epass'            => array(
+				'elements' => [ 'features' ],
+			],
+			'epass'            => [
 				'title'    => __( 'Energy Pass', 'immonex-kickstart' ),
-				'elements' => array( 'epass', 'epass_energy_scale', 'epass_images' ),
-			),
-			'location'         => array(
+				'elements' => [ 'epass', 'epass_energy_scale', 'epass_images' ],
+			],
+			'location'         => [
 				'title'    => __( 'Location & Infrastructure', 'immonex-kickstart' ),
-				'elements' => array( 'location_map', 'location_description' ),
-			),
+				'elements' => [ 'location_map', 'location_description' ],
+			],
 			'prices'           => $include_prices ?
-				array(
+				[
 					'title'    => __( 'Prices', 'immonex-kickstart' ),
-					'elements' => array( 'prices' ),
-				) :
+					'elements' => [ 'prices' ],
+				] :
 				null,
-			'downloads_links'  => array(
+			'downloads_links'  => [
 				'title'    => __( 'Downloads & Links', 'immonex-kickstart' ),
-				'elements' => array( 'downloads_links' ),
-			),
-		);
+				'elements' => [ 'downloads_links' ],
+			],
+		];
 
 		return apply_filters(
 			'inx_tabbed_content_elements',
-			array(
+			[
 				'before_tabs' => $before_tabs,
 				'tabs'        => array_filter( $tabs ),
 				'after_tabs'  => $after_tabs,
-			)
+			]
 		);
 	} // get_tabbed_content_elements
 
@@ -480,21 +480,21 @@ class Property {
 		$types = array_map( 'trim', explode( ',', $source ) );
 
 		if ( empty( array_filter( $types ) ) ) {
-			$types = array( 'gallery' );
+			$types = [ 'gallery' ];
 		}
 
-		$attachment_ids = array();
+		$attachment_ids = [];
 
 		foreach ( $types as $type ) {
 			if ( '_' === $type[0] ) {
 				// Custom field name.
 				$custom_field_name = $type;
 			} else {
-				$field_mapping = array(
+				$field_mapping = [
 					'gallery'      => '_inx_gallery_images',
 					'floor_plans'  => '_inx_floor_plans',
 					'epass_images' => '_inx_epass_images',
-				);
+				];
 
 				$custom_field_name = isset( $field_mapping[ $type ] ) ?
 					$field_mapping[ $type ] :
@@ -554,7 +554,7 @@ class Property {
 			return $attachment_ids;
 		}
 
-		$images = array();
+		$images = [];
 		if ( ! empty( $attachment_ids ) > 0 ) {
 			foreach ( $attachment_ids as $id ) {
 				if ( 'urls' === $return_value ) {
@@ -600,9 +600,9 @@ class Property {
 	 *
 	 * @return mixed[] Property core data.
 	 */
-	public function get_core_data( $context = '', $context_atts = array() ) {
+	public function get_core_data( $context = '', $context_atts = [] ) {
 		if ( empty( $context_atts['is_preview'] ) && ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$prefix       = $this->config['plugin_prefix'];
@@ -611,7 +611,7 @@ class Property {
 
 		$custom_fields  = apply_filters(
 			'inx_property_core_data_custom_fields',
-			array(
+			[
 				'property_id',
 				'build_year',
 				'primary_area',
@@ -641,9 +641,9 @@ class Property {
 				'zipcode',
 				'city',
 				'state',
-			)
+			]
 		);
-		$preview_values = array(
+		$preview_values = [
 			'property_id'   => '123',
 			'build_year'    => '1982',
 			'primary_area'  => 140,
@@ -652,8 +652,8 @@ class Property {
 			'primary_price' => 340000,
 			'zipcode'       => '99123',
 			'city'          => __( 'Demotown', 'immonex-kickstart' ),
-		);
-		$core_data      = array();
+		];
+		$core_data      = [];
 
 		foreach ( $custom_fields as $field_name ) {
 			$field_meta_key = "_{$prefix}{$field_name}";
@@ -661,7 +661,7 @@ class Property {
 			if ( ! empty( $context_atts['is_preview'] ) ) {
 				$value           = ! empty( $preview_values[ $field_name ] ) ?
 					$preview_values[ $field_name ] : 0;
-				$field_meta_data = array();
+				$field_meta_data = [];
 			} else {
 				$value           = get_post_meta( $this->post->ID, $field_meta_key, true );
 				$field_meta_data = get_post_meta( $this->post->ID, '_' . $field_meta_key, true );
@@ -706,20 +706,20 @@ class Property {
 					$value_formatted = $value;
 			}
 
-			$core_data[ $field_name ] = array(
+			$core_data[ $field_name ] = [
 				'value'           => $value,
 				'value_formatted' => $value_formatted,
 				'meta'            => $field_meta_data,
 				'title'           => $field_meta_data && isset( $field_meta_data['mapping_parent'] ) ? $field_meta_data['mapping_parent'] : '',
-			);
+			];
 		}
 
 		$meta      = array_merge(
 			$context_atts,
-			array(
+			[
 				'property_id' => empty( $context_atts['is_preview'] ) ? $this->post->ID : 0,
 				'context'     => $context,
-			)
+			]
 		);
 		$core_data = apply_filters( 'inx_property_core_data', $core_data, $meta );
 
@@ -736,15 +736,15 @@ class Property {
 	 */
 	public function get_openimmo_data() {
 		if ( ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$prefix         = $this->config['public_prefix'];
-		$no_data_return = array(
-			'oi_nutzungsart'     => array(),
-			'oi_vermarktungsart' => array(),
-			'oi_css_classes'     => array(),
-		);
+		$no_data_return = [
+			'oi_nutzungsart'     => [],
+			'oi_vermarktungsart' => [],
+			'oi_css_classes'     => [],
+		];
 
 		$immobilie = $this->get_immobilie();
 
@@ -753,59 +753,59 @@ class Property {
 		}
 
 		// Initiate OpenImmo CSS classes.
-		$oi_css_classes = array();
+		$oi_css_classes = [];
 
 		/**
 		 * Nutzungsart
 		 */
 		if ( isset( $immobilie->objektkategorie->nutzungsart ) ) {
-			$oi_nutzungsart_attributes = array(
+			$oi_nutzungsart_attributes = [
 				'WOHNEN',
 				'GEWERBE',
 				'ANLAGE',
 				'WAZ',
-			);
+			];
 
-			$oi_nutzungsart = array();
+			$oi_nutzungsart = [];
 			foreach ( $oi_nutzungsart_attributes as $attr ) {
-				if ( in_array( (string) $immobilie->objektkategorie->nutzungsart[ $attr ], array( 'true', '1' ), true ) ) {
+				if ( in_array( (string) $immobilie->objektkategorie->nutzungsart[ $attr ], [ 'true', '1' ], true ) ) {
 					$oi_nutzungsart[] = strtolower( $attr );
 					$oi_css_classes[] = $prefix . 'oi--nutzungsart--' . strtolower( $attr );
 				}
 			}
 		} else {
-			$oi_nutzungsart = array();
+			$oi_nutzungsart = [];
 		}
 
 		/**
 		 * Vermarktungsart
 		 */
 		if ( isset( $immobilie->objektkategorie->vermarktungsart ) ) {
-			$oi_vermarktungsart_attributes = array(
+			$oi_vermarktungsart_attributes = [
 				'KAUF',
 				'MIETE',
 				'MIETE_PACHT',
 				'ERBPACHT',
 				'LEASING',
-			);
+			];
 
-			$oi_vermarktungsart = array();
+			$oi_vermarktungsart = [];
 			foreach ( $oi_vermarktungsart_attributes as $attr ) {
-				if ( in_array( (string) $immobilie->objektkategorie->vermarktungsart[ $attr ], array( 'true', '1' ), true ) ) {
+				if ( in_array( (string) $immobilie->objektkategorie->vermarktungsart[ $attr ], [ 'true', '1' ], true ) ) {
 					$oi_vermarktungsart[] = strtolower( $attr );
 					$css_class            = $prefix . 'oi--vermarktungsart--' . str_replace( '_', '-', $this->utils['string']->slugify( $attr ) );
 					$oi_css_classes[]     = $css_class;
 				}
 			}
 		} else {
-			$oi_vermarktungsart = array();
+			$oi_vermarktungsart = [];
 		}
 
-		return array(
+		return [
 			'oi_nutzungsart'     => $oi_nutzungsart,
 			'oi_vermarktungsart' => $oi_vermarktungsart,
 			'oi_css_classes'     => $oi_css_classes,
-		);
+		];
 	} // get_openimmo_data
 
 	/**
@@ -880,57 +880,57 @@ class Property {
 	public function get_map_options( $map_type, $option_string = '' ) {
 		$defaults = apply_filters(
 			'inx_property_location_map_options',
-			array(
-				'ol_osm_map_marker' => array(
+			[
+				'ol_osm_map_marker' => [
 					'crossOrigin' => 'anonymous',
 					'maxZoom'     => self::LOCATION_MAP_ZOOM[1],
 					'opaque'      => true,
-				),
-				'ol_osm_map_german' => array(
+				],
+				'ol_osm_map_german' => [
 					'crossOrigin'  => 'anonymous',
 					'maxZoom'      => self::LOCATION_MAP_ZOOM[1],
 					'opaque'       => true,
 					'url'          => 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
 					'attributions' => __( 'Data from <a href="https://www.openstreetmap.org/">OpenStreetMap</a> - Published under <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>', 'immonex-kickstart' ),
-				),
-				'ol_osm_map_otm'    => array(
+				],
+				'ol_osm_map_otm'    => [
 					'crossOrigin'  => 'anonymous',
 					'maxZoom'      => 15,
 					'opaque'       => true,
 					'url'          => 'https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png',
 					'attributions' => __( 'map data: © <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors, <a href="https://viewfinderpanoramas.org/" target="_blank">SRTM</a> | map style: © <a href="https://opentopomap.org" target="_blank">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/"">CC-BY-SA</a>)', 'immonex-kickstart' ),
-				),
-				'gmap_marker'       => array(
+				],
+				'gmap_marker'       => [
 					'mapTypeId'        => self::GOOGLE_MAP_TYPES[0],
 					'disableDefaultUI' => true,
 					'zoomControl'      => true,
-				),
-				'gmap_terrain'      => array(
+				],
+				'gmap_terrain'      => [
 					'mapTypeId'        => 'terrain',
 					'disableDefaultUI' => true,
 					'zoomControl'      => true,
-				),
-				'gmap_hybrid'       => array(
+				],
+				'gmap_hybrid'       => [
 					'mapTypeId'        => 'hybrid',
 					'disableDefaultUI' => true,
 					'zoomControl'      => true,
-				),
-				'gmap_embed'        => array(
+				],
+				'gmap_embed'        => [
 					'mapType' => 'roadmap',
-				),
-				'gmap_embed_sat'    => array(
+				],
+				'gmap_embed_sat'    => [
 					'mapType' => 'satellite',
-				),
-			)
+				],
+			]
 		);
 
 		if ( ! isset( $defaults[ $map_type ] ) ) {
-			return array();
+			return [];
 		}
 
 		$map_options = $defaults[ $map_type ];
 		$filter_func = function ( $value ) {
-			return ! in_array( $value, array( '', null ), true );
+			return ! in_array( $value, [ '', null ], true );
 		};
 
 		if ( ! trim( $option_string ) ) {
@@ -969,12 +969,12 @@ class Property {
 	 */
 	public function get_file_attachments() {
 		if ( ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$attachment_ids = get_post_meta( $this->post->ID, '_' . $this->config['plugin_prefix'] . 'file_attachments', true );
 		if ( ! $attachment_ids ) {
-			return array();
+			return [];
 		}
 
 		if ( ! is_numeric( $attachment_ids[ key( $attachment_ids ) ] ) ) {
@@ -982,7 +982,7 @@ class Property {
 			$attachment_ids = array_keys( $attachment_ids );
 		}
 
-		$attachments = array();
+		$attachments = [];
 
 		foreach ( $attachment_ids as $id ) {
 			$attachments[] = wp_prepare_attachment_for_js( $id );
@@ -1002,7 +1002,7 @@ class Property {
 	 *
 	 * @return string Backlink URL.
 	 */
-	public function extend_url( $permalink_url, $backlink_url = false, $atts = array() ) {
+	public function extend_url( $permalink_url, $backlink_url = false, $atts = [] ) {
 		$public_prefix      = $this->config['public_prefix'];
 		$url                = $permalink_url;
 		$disable_pagination = $backlink_url && false !== strpos( $backlink_url, 'inx-ipn-disable-pgn=1' );
@@ -1052,14 +1052,14 @@ class Property {
 	 */
 	private function get_details( $flags = false ) {
 		if ( ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		if ( ! $flags ) {
 			$flags = $this->get_flags();
 		}
 
-		$exclude = array();
+		$exclude = [];
 		if ( ! $this->config['show_seller_commission'] ) {
 			$exclude[] = 'preise->innen_courtage*';
 		}
@@ -1082,13 +1082,13 @@ class Property {
 	private function get_tax_data() {
 		$post     = $this->post;
 		$prefix   = $this->config['plugin_prefix'];
-		$tax_data = array(
+		$tax_data = [
 			'type_of_use'   => '',
 			'property_type' => '',
 			'location'      => '',
-			'locations'     => array(),
-			'features'      => array(),
-		);
+			'locations'     => [],
+			'features'      => [],
+		];
 
 		if ( ! is_a( $post, 'WP_Post' ) ) {
 			return $tax_data;
@@ -1121,7 +1121,7 @@ class Property {
 		$locations = get_the_terms( $post->ID, $prefix . 'location' );
 		if ( ! empty( $locations ) && ! is_wp_error( $locations ) ) {
 			$tax_data['locations'] = $locations;
-			$location_names        = array();
+			$location_names        = [];
 
 			foreach ( $locations as $location_term ) {
 				$term_name = $location_term->name;
@@ -1147,7 +1147,7 @@ class Property {
 		$tax_data['features'] = get_the_terms( $post->ID, $prefix . 'feature' );
 
 		if ( empty( $tax_data['features'] ) || is_wp_error( $tax_data['features'] ) ) {
-			$tax_data['features'] = array();
+			$tax_data['features'] = [];
 		}
 
 		return $tax_data;
@@ -1162,17 +1162,17 @@ class Property {
 	 */
 	private function get_labels() {
 		if ( ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$post             = $this->post;
 		$prefix           = $this->config['plugin_prefix'];
 		$public_prefix    = $this->config['public_prefix'];
-		$labels           = array();
-		$label_taxonomies = array(
+		$labels           = [];
+		$label_taxonomies = [
 			"{$prefix}marketing_type",
 			"{$prefix}label",
-		);
+		];
 
 		$sold_label_exists = false;
 
@@ -1180,7 +1180,7 @@ class Property {
 			$label_terms = get_the_terms( $post->ID, $tax );
 			if ( ! empty( $label_terms ) && ! is_wp_error( $label_terms ) ) {
 				foreach ( $label_terms as $term ) {
-					$css_classes = array( "{$public_prefix}property-label" );
+					$css_classes = [ "{$public_prefix}property-label" ];
 
 					$is_for_sale_or_rent        = false;
 					$term_meta                  = get_term_meta( $term->term_id, '_' . $prefix . 'term_meta', true );
@@ -1220,10 +1220,10 @@ class Property {
 						if (
 							in_array(
 								$term_meta['mapping']['source'],
-								array(
+								[
 									'zustand_angaben->verkaufstatus:stand:VERKAUFT',
 									'zustand_angaben->verkaufstatus:stand:RESERVIERT',
-								),
+								],
 								true
 							)
 						) {
@@ -1234,11 +1234,11 @@ class Property {
 							$prefix . 'marketing_type' === $tax &&
 							in_array(
 								$term_meta['mapping']['source'],
-								array(
+								[
 									'objektkategorie->vermarktungsart:KAUF',
 									'objektkategorie->vermarktungsart:MIETE',
 									'objektkategorie->vermarktungsart:MIETE_PACHT',
-								),
+								],
 								true
 							)
 						) {
@@ -1254,12 +1254,12 @@ class Property {
 						$css_classes[] = "{$public_prefix}property-label--{$term->slug}";
 					}
 
-					$labels[] = array(
+					$labels[] = [
 						'name'                => $term->name,
 						'css_classes'         => $css_classes,
 						'is_for_sale_or_rent' => $is_for_sale_or_rent,
 						'show'                => true,
-					);
+					];
 				}
 
 				if ( count( $labels ) > 0 ) {
@@ -1272,7 +1272,7 @@ class Property {
 						}
 					}
 
-					$label_names = array();
+					$label_names = [];
 					foreach ( $labels as $i => $label ) {
 						if ( false === $label['show'] ) {
 							continue;
@@ -1301,18 +1301,18 @@ class Property {
 	 */
 	private function get_virtual_tour_data() {
 		if ( ! is_a( $this->post, 'WP_Post' ) ) {
-			return array();
+			return [];
 		}
 
 		$prefix        = $this->config['plugin_prefix'];
 		$virtual_tours = get_post_meta( $this->post->ID, "_{$prefix}virtual_tours", true );
 
 		if ( ! empty( $virtual_tours ) ) {
-			return array(
+			return [
 				'virtual_tours'           => $virtual_tours,
 				'virtual_tour_embed_code' => $virtual_tours[0]['embed_html'],
 				'virtual_tour_url'        => $virtual_tours[0]['url'],
-			);
+			];
 		}
 
 		$virtual_tours = $this->extract_virtual_tour_data_from_xml();
@@ -1320,11 +1320,11 @@ class Property {
 		if ( ! empty( $virtual_tours ) ) {
 			add_post_meta( $this->post->ID, "_{$prefix}virtual_tours", $virtual_tours );
 
-			return array(
+			return [
 				'virtual_tours'           => $virtual_tours,
 				'virtual_tour_embed_code' => $virtual_tours[0]['embed_html'],
 				'virtual_tour_url'        => $virtual_tours[0]['url'],
-			);
+			];
 		}
 
 		$virtual_tour_embed_code = get_post_meta( $this->post->ID, "_{$prefix}virtual_tour_embed_code", true );
@@ -1337,20 +1337,20 @@ class Property {
 		}
 
 		if ( empty( $virtual_tours ) && ! empty( $virtual_tour_embed_code ) ) {
-			$virtual_tours = array(
-				array(
+			$virtual_tours = [
+				[
 					'title'      => '',
 					'url'        => $virtual_tour_url,
 					'embed_html' => $virtual_tour_embed_code,
-				),
-			);
+				],
+			];
 		}
 
-		return array(
+		return [
 			'virtual_tours'           => $virtual_tours,
 			'virtual_tour_embed_code' => $virtual_tour_embed_code,
 			'virtual_tour_url'        => $virtual_tour_url,
-		);
+		];
 	} // get_virtual_tour_data
 
 	/**
@@ -1368,12 +1368,12 @@ class Property {
 			return false;
 		}
 
-		$virtual_tours = array();
+		$virtual_tours = [];
 
 		foreach ( $immobilie->anhaenge->anhang as $anhang ) {
 			if (
 				empty( $anhang['gruppe'] )
-				|| ! in_array( (string) $anhang['gruppe'], array( 'FILMLINK', 'LINKS', 'PANORAMA' ), true )
+				|| ! in_array( (string) $anhang['gruppe'], [ 'FILMLINK', 'LINKS', 'PANORAMA' ], true )
 			) {
 				continue;
 			}
@@ -1397,18 +1397,18 @@ class Property {
 
 			if ( $this->utils['string']->is_virtual_tour_url(
 				$url,
-				apply_filters( 'immonex_oi2wp_additional_virtual_tour_url_parts', array() )
+				apply_filters( 'immonex_oi2wp_additional_virtual_tour_url_parts', [] )
 			) ) {
 				// An OpenImmo2WP hook is used for filtering the embed code variables instead of a Kickstart hook.
-				$vars       = apply_filters( 'immonex_oi2wp_virtual_tour_embed_code_args', array( 'url' => $url ) );
+				$vars       = apply_filters( 'immonex_oi2wp_virtual_tour_embed_code_args', [ 'url' => $url ] );
 				$embed_html = $this->get_virtual_tour_embed_code( $vars );
 
 				if ( $embed_html ) {
-					$virtual_tours[] = array(
+					$virtual_tours[] = [
 						'title'      => $title,
 						'url'        => $url,
 						'embed_html' => $embed_html,
-					);
+					];
 				}
 			}
 		}
@@ -1461,10 +1461,10 @@ class Property {
 			$thumbnail_alt = wp_sprintf( '%s (%d)', __( 'Property Photo', 'immonex-kickstart' ), $thumbnail_id );
 		}
 
-		$thumbnail_atts = array(
+		$thumbnail_atts = [
 			'alt'   => $thumbnail_alt,
 			'sizes' => '(max-width: 680px) 100vw, (max-width: 970px) 50vw, 800px',
-		);
+		];
 
 		return get_the_post_thumbnail( $this->post->ID, 'large', $thumbnail_atts );
 	} // get_thumbnail_tag
@@ -1617,7 +1617,7 @@ class Property {
 
 		if (
 			$immobilie
-			&& in_array( (string) $immobilie->preise->heizkosten_enthalten, array( '1', 'true' ), true )
+			&& in_array( (string) $immobilie->preise->heizkosten_enthalten, [ '1', 'true' ], true )
 		) {
 			$title_suffix           = __( 'incl. heating costs', 'immonex-kickstart' );
 			$heating_costs_incl_key = key(
@@ -1649,62 +1649,62 @@ class Property {
 	 *
 	 * @return mixed[] Property detail elements.
 	 */
-	public function get_detail_page_elements( $element_atts = array(), $flags = array() ) {
-		$elements = array(
-			'head'                 => array(
+	public function get_detail_page_elements( $element_atts = [], $flags = [] ) {
+		$elements = [
+			'head'                 => [
 				'template' => 'head',
-			),
-			'gallery'              => array(
+			],
+			'gallery'              => [
 				'template'                 => 'gallery',
 				'animation_type'           => 'push',
-				'animation_type_valid'     => array( 'push', 'pull', 'slide', 'fade', 'scale' ),
+				'animation_type_valid'     => [ 'push', 'pull', 'slide', 'fade', 'scale' ],
 				'enable_caption_display'   => true,
 				'enable_video'             => true,
 				'enable_virtual_tour'      => true,
 				'lightbox_animation'       => $this->config['lightbox_animation'],
-				'lightbox_animation_valid' => array( 'slide', 'fade', 'scale' ),
+				'lightbox_animation_valid' => [ 'slide', 'fade', 'scale' ],
 				'lightbox_nav'             => $this->config['lightbox_nav'],
-				'lightbox_nav_valid'       => array( 'thumbnav', 'dotnav', 'false' ),
+				'lightbox_nav_valid'       => [ 'thumbnav', 'dotnav', 'false' ],
 				'enable_lightbox_counter'  => $this->config['enable_lightbox_counter'],
 				'enable_lightbox_caption'  => $this->config['enable_lightbox_caption'],
 				'enable_ken_burns_effect'  => $this->config['enable_ken_burns_effect'],
-			),
-			'main_description'     => array(
+			],
+			'main_description'     => [
 				'template' => 'description-text',
-			),
-			'prices'               => array(
+			],
+			'prices'               => [
 				'template' => 'details',
 				'groups'   => 'preise',
 				'headline' => __( 'Prices', 'immonex-kickstart' ),
-			),
-			'areas'                => array(
+			],
+			'areas'                => [
 				'template' => 'details',
 				'groups'   => 'flaechen',
 				'headline' => __( 'Areas', 'immonex-kickstart' ),
-			),
-			'condition'            => array(
+			],
+			'condition'            => [
 				'template' => 'details',
 				'groups'   => 'zustand',
 				'headline' => __( 'Condition & Development', 'immonex-kickstart' ),
-			),
-			'epass'                => array(
+			],
+			'epass'                => [
 				'template' => 'details',
 				'groups'   => 'epass',
 				'headline' => '',
-			),
-			'epass_images'         => array(
+			],
+			'epass_images'         => [
 				'template'                     => 'gallery',
 				'image_selection_custom_field' => '_inx_epass_images',
 				'headline'                     => '',
 				'animation_type'               => 'scale',
 				'enable_caption_display'       => false,
 				'enable_ken_burns_effect'      => false,
-			),
-			'epass_energy_scale'   => array(
+			],
+			'epass_energy_scale'   => [
 				'template'   => 'shortcodes',
-				'shortcodes' => array( '[immonex-energy-scale]' ),
-			),
-			'location'             => array(
+				'shortcodes' => [ '[immonex-energy-scale]' ],
+			],
+			'location'             => [
 				'template'            => 'location-info',
 				'type'                => $this->config['property_details_map_type'],
 				'zoom'                => $this->config['property_details_map_zoom'],
@@ -1717,12 +1717,12 @@ class Property {
 				'options'             => '',
 				'google_api_key'      => '',
 				'optional'            => true,
-			),
-			'location_description' => array(
+			],
+			'location_description' => [
 				'template'            => 'location-description',
 				'no_headline_in_tabs' => true,
-			),
-			'location_map'         => array(
+			],
+			'location_map'         => [
 				'template'            => 'location-map',
 				'type'                => $this->config['property_details_map_type'],
 				'zoom'                => $this->config['property_details_map_zoom'],
@@ -1735,54 +1735,54 @@ class Property {
 				'no_headline_in_tabs' => true,
 				'options'             => '',
 				'google_api_key'      => '',
-			),
-			'features'             => array(
+			],
+			'features'             => [
 				'template' => 'features',
 				'groups'   => 'ausstattung',
 				'headline' => __( 'Features', 'immonex-kickstart' ),
-			),
-			'floor_plans'          => array(
+			],
+			'floor_plans'          => [
 				'template'                     => 'gallery',
 				'image_selection_custom_field' => '_inx_floor_plans',
 				'headline'                     => __( 'Floor Plans', 'immonex-kickstart' ),
 				'animation_type'               => 'scale',
 				'enable_caption_display'       => true,
 				'enable_ken_burns_effect'      => false,
-			),
-			'misc'                 => array(
+			],
+			'misc'                 => [
 				'template'               => 'details',
 				'description_text_field' => 'freitexte.sonstige_angaben',
 				'groups'                 => 'sonstiges',
 				'headline'               => __( 'Miscellaneous', 'immonex-kickstart' ),
-			),
-			'downloads_links'      => array(
+			],
+			'downloads_links'      => [
 				'template' => 'downloads-and-links',
 				'headline' => __( 'Downloads & Links', 'immonex-kickstart' ),
-			),
-			'video'                => array(
+			],
+			'video'                => [
 				'template' => 'video',
 				'optional' => true,
-			),
-			'video_gallery'        => array(
+			],
+			'video_gallery'        => [
 				'template'               => 'video-gallery',
 				'animation_type'         => 'scale',
 				'enable_caption_display' => true,
 				'headline'               => __( 'Videos', 'immonex-kickstart' ),
 				'optional'               => true,
-			),
-			'virtual_tour'         => array(
+			],
+			'virtual_tour'         => [
 				'template' => 'virtual-tour',
 				'optional' => true,
-			),
-			'contact_person'       => array(
+			],
+			'contact_person'       => [
 				'template' => 'contact-person',
 				'groups'   => 'kontakt',
 				'headline' => __( 'Your contact person with us', 'immonex-kickstart' ),
-			),
-			'footer'               => array(
+			],
+			'footer'               => [
 				'template' => 'footer',
-			),
-		);
+			],
+		];
 
 		if ( count( $element_atts ) > 0 ) {
 			/**
@@ -1833,7 +1833,7 @@ class Property {
 			return $elements;
 		}
 
-		foreach ( array( 'location', 'location_map' ) as $element_key ) {
+		foreach ( [ 'location', 'location_map' ] as $element_key ) {
 			if (
 				! empty( $elements[ $element_key ]['type'] )
 				&& ! in_array( $elements[ $element_key ]['type'], self::LOCATION_MAP_TYPES, true )
@@ -1893,18 +1893,18 @@ class Property {
 	 *
 	 * @return mixed[]|bool Property video data or false if no videos are available.
 	 */
-	private function get_video_data( $atts = array() ) {
-		$videos = $this->post ? get_post_meta( $this->post->ID, "_{$this->config['plugin_prefix']}videos", true ) : array();
+	private function get_video_data( $atts = [] ) {
+		$videos = $this->post ? get_post_meta( $this->post->ID, "_{$this->config['plugin_prefix']}videos", true ) : [];
 
 		if ( empty( $videos ) && ! empty( $atts['is_preview'] ) ) {
 			if ( ! empty( $atts['video_urls'] ) ) {
 				$video_urls = explode( '|', $atts['video_urls'] );
 			} elseif ( ! empty( $atts['video_url'] ) ) {
-				$video_urls = array( $atts['video_url'] );
+				$video_urls = [ $atts['video_url'] ];
 			}
 
 			if ( ! empty( $video_urls ) ) {
-				$videos = array();
+				$videos = [];
 
 				foreach ( $video_urls as $video_url ) {
 					$video_split = $this->utils['video']->split_video_url( $video_url );
@@ -1920,9 +1920,9 @@ class Property {
 			return false;
 		}
 
-		$autoplay       = isset( $atts['autoplay'] ) && in_array( (string) $atts['autoplay'], array( '1', 'true' ), true );
-		$automute       = ! isset( $atts['automute'] ) || in_array( (string) $atts['automute'], array( '1', 'true' ), true );
-		$youtube_domain = ! isset( $atts['youtube-nocookie'] ) || in_array( (string) $atts['youtube-nocookie'], array( '1', 'true' ), true )
+		$autoplay       = isset( $atts['autoplay'] ) && in_array( (string) $atts['autoplay'], [ '1', 'true' ], true );
+		$automute       = ! isset( $atts['automute'] ) || in_array( (string) $atts['automute'], [ '1', 'true' ], true );
+		$youtube_domain = ! isset( $atts['youtube-nocookie'] ) || in_array( (string) $atts['youtube-nocookie'], [ '1', 'true' ], true )
 			? 'www.youtube-nocookie.com' : 'www.youtube.com';
 
 		if ( isset( $atts['youtube-allow'] ) ) {
@@ -1937,7 +1937,7 @@ class Property {
 		foreach ( $videos as $i => $video ) {
 			$videos[ $i ] = array_merge(
 				$video,
-				array(
+				[
 					'type'           => $video['provider'],
 					'embed_url'      => ! empty( $video['url'] ) ? $this->utils['video']->get_embed_url( $video['url'] ) : '',
 					'title'          => ! empty( $video['title'] ) ? $video['title'] : '',
@@ -1946,11 +1946,11 @@ class Property {
 					'automute'       => $automute,
 					'youtube_domain' => $youtube_domain,
 					'allow'          => $allow,
-				)
+				]
 			);
 
 			if ( empty( $videos[ $i ]['oembed'] ) ) {
-				$videos[ $i ]['oembed'] = array();
+				$videos[ $i ]['oembed'] = [];
 			}
 
 			if (
@@ -2002,7 +2002,7 @@ class Property {
 			 */
 			$args = apply_filters(
 				'inx_video_embed_args',
-				array(
+				[
 					'src'      => $video['url'],
 					'width'    => ! empty( $atts['width'] ) ? $atts['width'] : 640,
 					'height'   => ! empty( $atts['height'] ) ? $atts['height'] : 360,
@@ -2013,7 +2013,7 @@ class Property {
 					'preload'  => 'metadata',
 					// Add class mejs-container to DISABLE a possible MediaElement.js video player conversion in this case.
 					'class'    => 'wp-video-shortcode mejs-container',
-				)
+				]
 			);
 
 			return wp_video_shortcode( $args );
@@ -2028,7 +2028,7 @@ class Property {
 			);
 
 			return str_replace(
-				array(
+				[
 					'{id}',
 					'{url}',
 					'{width_attr}',
@@ -2038,8 +2038,8 @@ class Property {
 					'{allow}',
 					'{autoplay}',
 					'{automute}',
-				),
-				array(
+				],
+				[
 					$video['id'],
 					$video['embed_url'],
 					! empty( $video['oembed']['width'] ) ? "width={$video['oembed']['width']} " : '',
@@ -2049,7 +2049,7 @@ class Property {
 					$video['allow'],
 					$video['autoplay'] ? 'true' : 'false',
 					$video['automute'] ? 'true' : 'false',
-				),
+				],
 				$iframe_template
 			);
 		}
@@ -2065,20 +2065,20 @@ class Property {
 	private function get_flags() {
 		$prefix = '_' . $this->config['plugin_prefix'];
 
-		$flag_mapping = array(
+		$flag_mapping = [
 			'is_sale'      => "{$prefix}is_sale",
 			'is_reference' => '_immonex_is_reference',
 			'is_sold'      => '_immonex_is_sold',
 			'is_reserved'  => '_immonex_is_reserved',
 			'is_available' => '_immonex_is_available',
 			'is_demo'      => '_immonex_is_demo',
-		);
+		];
 
-		$flags = array();
+		$flags = [];
 		foreach ( $flag_mapping as $key => $cpt_name ) {
 			$flags[ $key ] = in_array(
 				strtolower( (string) get_post_meta( $this->post->ID, $cpt_name, true ) ),
-				array( '1', 'on', 'yes' ),
+				[ '1', 'on', 'yes' ],
 				true
 			);
 		}
@@ -2099,117 +2099,117 @@ class Property {
 	private function get_preview_template_data( $config, $atts, $core_data, $videos ) {
 		$public_prefix = $this->config['public_prefix'];
 
-		$labels = array(
-			array(
+		$labels = [
+			[
 				'name'                => __( 'for sale', 'immonex-kickstart' ),
-				'css_classes'         => array(
+				'css_classes'         => [
 					"{$public_prefix}property-label",
 					"{$public_prefix}property-label--vermarktungsart--kauf",
-				),
+				],
 				'is_for_sale_or_rent' => true,
 				'show'                => true,
-			),
-			array(
+			],
+			[
 				'name'                => __( 'Demo', 'immonex-kickstart' ),
-				'css_classes'         => array(
+				'css_classes'         => [
 					"{$public_prefix}property-label",
 					"{$public_prefix}property-label--feldname--immonex-is-demo",
-				),
+				],
 				'is_for_sale_or_rent' => true,
 				'show'                => true,
-			),
-		);
+			],
+		];
 
 		if ( ! empty( $atts['virtual_tour_embed_code'] ) ) {
 			$atts['virtual_tour_embed_code'] = htmlspecialchars_decode( $atts['virtual_tour_embed_code'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
 		}
 
-		$file_attachments = array(
-			array(
+		$file_attachments = [
+			[
 				'title'   => __( 'Information Brochure', 'immonex-kickstart' ),
 				'url'     => '#',
 				'subtype' => 'pdf',
-			),
-		);
+			],
+		];
 
-		$contact_details = array(
+		$contact_details = [
 			'ungruppiert' => [
-				array(
+				[
 					'name'  => 'kontaktperson.ansprechpartner',
 					'value' => _x( 'Elena Example', 'sample data', 'immonex-kickstart' ),
-				),
-				array(
+				],
+				[
 					'name'  => 'kontaktperson.freitextfeld',
 					'value' => _x( 'I am a demo contact person for this property.', 'sample data', 'immonex-kickstart' ),
-				),
-				array(
+				],
+				[
 					'name'  => 'kontaktperson.firma',
 					'value' => _x( 'immonex ONE Demo Immobilien', 'sample data', 'immonex-kickstart' ),
-				),
-				array(
+				],
+				[
 					'name'  => 'kontaktperson.adresse',
 					'value' => _x( 'Demo Alley 1, 99999 Demotown', 'sample data', 'immonex-kickstart' ),
-				),
+				],
 			],
-			'kontakt'     => array(
-				array(
+			'kontakt'     => [
+				[
 					'title' => __( 'E-Mail', 'immonex-kickstart' ),
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.email_direkt',
 					'value' => 'elena.example@immonex.one',
-				),
-				array(
+				],
+				[
 					'title' => __( 'E-Mail', 'immonex-kickstart' )
 						. ' (' . __( 'Head Office', 'immonex-kickstart' ) . ')',
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.email_zentrale',
 					'value' => 'info@immonex.one',
-				),
-				array(
+				],
+				[
 					'title' => __( 'Phone', 'immonex-kickstart' ),
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.tel_durchw',
 					'value' => '+49 9999 1234568',
-				),
-				array(
+				],
+				[
 					'title' => __( 'Mobile', 'immonex-kickstart' ),
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.tel_handy',
 					'value' => '+49 12345 987654321',
-				),
-				array(
+				],
+				[
 					'title' => __( 'Phone', 'immonex-kickstart' )
 						. ' (' . __( 'Head Office', 'immonex-kickstart' ) . ')',
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.tel_zentrale',
 					'value' => '+49 9999 1234567',
-				),
-				array(
+				],
+				[
 					'title' => __( 'Fax', 'immonex-kickstart' ),
 					'group' => 'kontakt',
 					'name'  => 'kontaktperson.tel_fax',
 					'value' => '+49 9999 1234569',
-				),
-			),
-		);
+				],
+			],
+		];
 
 		return array_merge(
 			$config,
 			$core_data,
-			array(
+			[
 				'title'                => _x( 'Spacious house in an excellent location', 'sample data', 'immonex-kickstart' ),
 				'full_address'         => _x( '123 Fake Street, 99123 Demotown', 'sample data', 'immonex-kickstart' ),
 				'type_of_use'          => __( 'Residential Property', 'immonex-kickstart' ),
 				'property_type'        => __( 'Houses', 'immonex-kickstart' ) . ' &gt; ' . __( 'Single-family Home', 'immonex-kickstart' ),
 				'labels'               => $labels,
-				'detail_page_elements' => $this->get_detail_page_elements( ! empty( $atts['element_atts'] ) ? $atts['element_atts'] : array() ),
+				'detail_page_elements' => $this->get_detail_page_elements( ! empty( $atts['element_atts'] ) ? $atts['element_atts'] : [] ),
 				'videos'               => $videos,
 				'file_attachments'     => $file_attachments,
-				'links'                => array(),
+				'links'                => [],
 				'overview_url'         => '#',
 				'details'              => $contact_details,
 				'inter_post_nav'       => $this->get_inter_post_nav( $atts, '#' ),
-			),
+			],
 			$atts
 		);
 	} // get_preview_template_data
@@ -2255,7 +2255,7 @@ class Property {
 		$post          = $this->post;
 		$public_prefix = $this->config['public_prefix'];
 		$post_nav      = empty( $atts['is_preview'] ) ?
-			array(
+			[
 				'prev_id'               => 0,
 				'prev_url'              => '',
 				'prev_title'            => '',
@@ -2276,8 +2276,8 @@ class Property {
 				'icon_ratio_first_last' => self::DEFAULT_POST_NAV_ICON_SIZES[1],
 				'enable_tooltips'       => self::DEFAULT_ENABLE_POST_NAV_TOOLTIPS,
 				'overview_link_text'    => __( 'Back to overview', 'immonex-kickstart' ),
-			) :
-			array(
+			] :
+			[
 				'prev_id'               => 100,
 				'prev_url'              => '#',
 				'prev_title'            => _x( 'Great House in a quiet, secluded Location', 'sample data', 'immonex-kickstart' ),
@@ -2298,27 +2298,27 @@ class Property {
 				'icon_ratio_first_last' => self::DEFAULT_POST_NAV_ICON_SIZES[1],
 				'enable_tooltips'       => self::DEFAULT_ENABLE_POST_NAV_TOOLTIPS,
 				'overview_link_text'    => __( 'Back to overview', 'immonex-kickstart' ),
-			);
+			];
 
-		$valid = array(
-			'never'                     => array( '', '' ),
-			'selection'                 => array( 'selection', 'prev_next' ),
-			'selection_incl_first_last' => array( 'selection', 'full' ),
-			'always'                    => array( 'always', 'prev_next' ),
-			'always_incl_first_last'    => array( 'always', 'full' ),
-		);
+		$valid = [
+			'never'                     => [ '', '' ],
+			'selection'                 => [ 'selection', 'prev_next' ],
+			'selection_incl_first_last' => [ 'selection', 'full' ],
+			'always'                    => [ 'always', 'prev_next' ],
+			'always_incl_first_last'    => [ 'always', 'full' ],
+		];
 
 		list( $post_nav_display, $post_nav_scope ) = ! empty( $atts['post_nav'] ) && isset( $valid[ $atts['post_nav'] ] ) ?
 			$valid[ $atts['post_nav'] ] : $valid[ $this->config['post_nav'] ];
 
-		foreach ( array( 'icon_ratio', 'icon_ratio_first_last' ) as $key ) {
+		foreach ( [ 'icon_ratio', 'icon_ratio_first_last' ] as $key ) {
 			if ( ! empty( $atts[ $key ] ) && (float) $atts[ $key ] >= 0.5 && (float) $atts[ $key ] <= 5 ) {
 				$post_nav[ $key ] = (float) $atts[ $key ];
 			}
 		}
 
 		if ( isset( $atts['enable_tooltips'] ) ) {
-			$post_nav['enable_tooltips'] = in_array( (string) $atts['enable_tooltips'], array( '1', 'true', 'yes' ), true );
+			$post_nav['enable_tooltips'] = in_array( (string) $atts['enable_tooltips'], [ '1', 'true', 'yes' ], true );
 		}
 
 		if ( ! empty( $atts['overview_link_text'] ) ) {
@@ -2351,7 +2351,7 @@ class Property {
 
 		if ( empty( $atts['is_preview'] ) ) {
 			$bl_parts = wp_parse_url( $backlink_url );
-			$bl_args  = ! empty( $bl_parts['query'] ) ? wp_parse_args( $bl_parts['query'] ) : array();
+			$bl_args  = ! empty( $bl_parts['query'] ) ? wp_parse_args( $bl_parts['query'] ) : [];
 
 			unset( $bl_args['page_id'] );
 
@@ -2375,33 +2375,33 @@ class Property {
 			}
 
 			if ( ! isset( $atts['list_query_atts'] ) ) {
-				$atts['list_query_atts']                                      = array();
+				$atts['list_query_atts']                                      = [];
 				$atts['list_query_atts'][ "{$public_prefix}list-limit-page" ] = $properties_per_page;
 			}
 
-			$post_nav_ids = array(
+			$post_nav_ids = [
 				'prev'  => 0,
 				'next'  => 0,
 				'first' => 0,
 				'last'  => 0,
-			);
+			];
 
-			$post_nav_page_numbers = array(
+			$post_nav_page_numbers = [
 				'prev'  => 0,
 				'next'  => 0,
 				'first' => 0,
 				'last'  => 0,
-			);
+			];
 
 			$args = array_merge(
 				$bl_args,
-				array(
+				[
 					'numberposts' => -1,
 					'fields'      => 'ids',
-				)
+				]
 			);
 
-			$properties = apply_filters( 'inx_get_properties', array(), $args );
+			$properties = apply_filters( 'inx_get_properties', [], $args );
 
 			if ( ! empty( $properties ) && $properties_per_page ) {
 				$current_property_index = array_search( $post->ID, $properties, true );
@@ -2463,15 +2463,15 @@ class Property {
 	 *
 	 * @return string Backlink URL.
 	 */
-	private function get_backlink_url( $permalink_url, $base_url = false, $atts = array() ) {
+	private function get_backlink_url( $permalink_url, $base_url = false, $atts = [] ) {
 		global $wp;
 
 		$public_prefix         = $this->config['public_prefix'];
 		$backlink_url          = $this->validate_backlink_url( $this->utils['data']->get_query_var_value( "{$public_prefix}backlink-url", false, false, false ) );
-		$exclude_backlink_vars = array(
+		$exclude_backlink_vars = [
 			"{$public_prefix}list-limit-page",
 			"{$public_prefix}ipn-disable-pgn",
-		);
+		];
 
 		if ( $backlink_url ) {
 			$backlink_url = rawurldecode( str_replace( '&amp;', '&', $backlink_url ) );
@@ -2488,7 +2488,7 @@ class Property {
 		} else {
 			$path           = $wp->request;
 			$is_api_request = 'wp-json' === substr( $path, 0, 7 );
-			$backlink_url   = home_url( ! $is_api_request ? add_query_arg( array(), $path ) : null );
+			$backlink_url   = home_url( ! $is_api_request ? add_query_arg( [], $path ) : null );
 		}
 
 		if ( false === strpos( $backlink_url, '?' ) ) {
@@ -2531,27 +2531,27 @@ class Property {
 			// Exclude limit query variables from backlink in this case.
 			$exclude_backlink_vars = array_merge(
 				$exclude_backlink_vars,
-				array(
+				[
 					"{$public_prefix}limit",
 					"{$public_prefix}limit-page",
 					$this->config['property_post_type_name'],
-				)
+				]
 			);
 		}
 
-		$auto_applied_rendering_atts = apply_filters( 'inx_auto_applied_rendering_atts', array(), $public_prefix );
+		$auto_applied_rendering_atts = apply_filters( 'inx_auto_applied_rendering_atts', [], $public_prefix );
 		$exclude_backlink_vars       = apply_filters(
 			'inx_exclude_backlink_vars',
 			array_merge(
 				$auto_applied_rendering_atts,
 				$exclude_backlink_vars,
-				array( "{$public_prefix}property-id" )
+				[ "{$public_prefix}property-id" ]
 			)
 		);
 
 		if ( ! empty( $_GET ) ) {
-			$query_vars        = array();
-			$existing_get_vars = array();
+			$query_vars        = [];
+			$existing_get_vars = [];
 
 			// phpcs:ignore
 			if ( $details_page_id && isset( $_GET['page_id'] ) && (int) $_GET['page_id'] === (int) $details_page_id ) {
@@ -2589,7 +2589,7 @@ class Property {
 				$query_params = preg_replace( '/%5B[0-9]+%5D=/', '%5B%5D=', http_build_query( $query_vars ) );
 
 				// Convert double encoded square brackets (edge cases).
-				$query_params = str_replace( array( '%255B', '%255D' ), array( '%5B', '%5D' ), $query_params );
+				$query_params = str_replace( [ '%255B', '%255D' ], [ '%5B', '%5D' ], $query_params );
 
 				$backlink_url = $backlink_url . ( false === strpos( $backlink_url, '?' ) ? '?' : '&' ) . $query_params;
 			}
@@ -2663,7 +2663,7 @@ class Property {
 		// Internal filter.
 		$att_keys = apply_filters(
 			'inxkick_cache_key_include_query_vars',
-			array(
+			[
 				'autoplay',
 				'automute',
 				'youtube-nocookie',
@@ -2672,7 +2672,7 @@ class Property {
 				'ken_burns_effect_display_mode',
 				'element_atts',
 				'disable_links',
-			),
+			],
 			'property_atts',
 			$atts
 		);
@@ -2689,7 +2689,7 @@ class Property {
 		// Internal filter.
 		$config_keys = apply_filters(
 			'inxkick_cache_key_include_query_vars',
-			array(
+			[
 				'area_unit',
 				'show_seller_commission',
 				'show_reference_prices',
@@ -2698,7 +2698,7 @@ class Property {
 				'enable_ken_burns_effect',
 				'property_details_map_type',
 				'property_details_map_zoom',
-			),
+			],
 			'property_config',
 			array_merge( $atts, $config )
 		);

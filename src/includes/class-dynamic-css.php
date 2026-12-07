@@ -13,10 +13,10 @@ namespace immonex\Kickstart;
 class Dynamic_CSS {
 
 	const FILENAME = 'inx-dynamic.css';
-	const SCOPES   = array(
+	const SCOPES   = [
 		'global',
 		'property_details',
-	);
+	];
 
 	/**
 	 * Plugin slug
@@ -62,12 +62,12 @@ class Dynamic_CSS {
 	 * @since 1.9.53-beta
 	 */
 	public function init() {
-		add_action( 'inx_dynamic_css_delete_file', array( $this, 'delete_css_file' ) );
+		add_action( 'inx_dynamic_css_delete_file', [ $this, 'delete_css_file' ] );
 
-		add_filter( 'inx_dynamic_css_scopes', array( $this, 'get_scopes' ) );
-		add_filter( 'inx_dynamic_css_file_url', array( $this, 'get_css_file_url' ) );
-		add_filter( 'inx_dynamic_css_global', array( $this, 'get_global_props' ) );
-		add_filter( 'inx_dynamic_css_property_details', array( $this, 'get_property_details_props' ) );
+		add_filter( 'inx_dynamic_css_scopes', [ $this, 'get_scopes' ] );
+		add_filter( 'inx_dynamic_css_file_url', [ $this, 'get_css_file_url' ] );
+		add_filter( 'inx_dynamic_css_global', [ $this, 'get_global_props' ] );
+		add_filter( 'inx_dynamic_css_property_details', [ $this, 'get_property_details_props' ] );
 	} // init
 
 	/**
@@ -119,7 +119,7 @@ class Dynamic_CSS {
 			number_format( $muted_color_opacity_pct, 2 )
 		);
 
-		$defaults = array(
+		$defaults = [
 			'--inx-standard-container-max-width'  => $standard_container_max_width,
 			'--inx-color-label-default'           => $this->plugin_options['color_label_default'],
 			'--inx-color-marketing-type-sale'     => $this->plugin_options['color_marketing_type_sale'],
@@ -133,23 +133,23 @@ class Dynamic_CSS {
 			// The following properties NOT available in the plugin options yet.
 			'--inx-border-radius-subtle'          => '4px',
 			'--inx-signature-border-radius'       => '0 0 8px 0',
-		);
+		];
 
-		$add_gradients_for = array(
+		$add_gradients_for = [
 			'label-default',
 			'marketing-type-sale',
 			'marketing-type-rent',
 			'marketing-type-leasing',
 			'action-element',
 			'demo',
-		);
+		];
 
-		$add_transparency_for = array(
+		$add_transparency_for = [
 			'action-element',
 			'action-element-inverted',
-		);
+		];
 
-		$opacity_levels = array( 25, 50, 75 );
+		$opacity_levels = [ 25, 50, 75 ];
 
 		foreach ( $defaults as $property => $value ) {
 			if ( '--inx-color-' !== substr( $property, 0, 12 ) ) {
@@ -159,7 +159,7 @@ class Dynamic_CSS {
 			$opacity = false;
 			if ( 'rgba' === strtolower( substr( $value, 0, 4 ) ) ) {
 				if ( preg_match( '/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([0-9.]+)\)/i', $value, $matches ) ) {
-					$value   = $this->utils['color']->rgb2hex( array( $matches[1], $matches[2], $matches[3] ) );
+					$value   = $this->utils['color']->rgb2hex( [ $matches[1], $matches[2], $matches[3] ] );
 					$opacity = $matches[4];
 				}
 			}
@@ -217,7 +217,7 @@ class Dynamic_CSS {
 			}
 		}
 
-		$properties = array( ':root' => $defaults );
+		$properties = [ ':root' => $defaults ];
 
 		if ( ! empty( $props ) && is_array( $props ) ) {
 			$properties = array_merge( $properties, $props );
@@ -252,8 +252,8 @@ class Dynamic_CSS {
 				$this->plugin_options['gallery_image_max_height'] . 'px' : 'initial';
 		}
 
-		$defaults = array(
-			'.inx-gallery' => array(
+		$defaults = [
+			'.inx-gallery' => [
 				'--inx-gallery-image-slider-bg-color'   => $this->plugin_options['gallery_image_slider_bg_color'] ?
 					$this->plugin_options['gallery_image_slider_bg_color'] : 'transparent',
 				'--inx-gallery-image-slider-min-height' => $this->plugin_options['gallery_image_slider_min_height'] ?
@@ -261,8 +261,8 @@ class Dynamic_CSS {
 				// The following default values are "read-only" - CSS-based changes have no effect.
 				'--inx-gallery-ken-burns-effect-min-image-width' => $ken_burns_effect_min_image_width,
 				'--inx-gallery-image-max-height'        => $gallery_image_max_height,
-			),
-		);
+			],
+		];
 
 		if ( ! empty( $props ) && is_array( $props ) ) {
 			return array_merge( $defaults, $props );
@@ -334,7 +334,7 @@ class Dynamic_CSS {
 		$css = '';
 
 		foreach ( $scopes as $scope ) {
-			$prop_blocks = apply_filters( "inx_dynamic_css_{$scope}", array() );
+			$prop_blocks = apply_filters( "inx_dynamic_css_{$scope}", [] );
 			if ( empty( $prop_blocks ) ) {
 				continue;
 			}

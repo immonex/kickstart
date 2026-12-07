@@ -77,7 +77,7 @@ class Data_Access_Helper {
 		}
 
 		if (
-			in_array( $type, array( 'name', 'auto_name' ), true )
+			in_array( $type, [ 'name', 'auto_name' ], true )
 			&& isset( $this->property_data_cache[ $post_id ]['by_mapping_name'][ $key_or_name ] )
 		) {
 			return $value_only ?
@@ -85,7 +85,7 @@ class Data_Access_Helper {
 				$this->property_data_cache[ $post_id ]['by_mapping_name'][ $key_or_name ];
 		}
 
-		$meta_key = in_array( $type, array( 'name', 'auto_name' ), true ) ?
+		$meta_key = in_array( $type, [ 'name', 'auto_name' ], true ) ?
 			get_post_meta( $post_id, $key_or_name, true ) :
 			$key_or_name;
 
@@ -99,7 +99,7 @@ class Data_Access_Helper {
 		}
 
 		if (
-			in_array( $type, array( 'meta_key', 'auto_meta_key', 'key' ), true )
+			in_array( $type, [ 'meta_key', 'auto_meta_key', 'key' ], true )
 			&& isset( $this->property_data_cache[ $post_id ]['by_meta_key'][ $meta_key ] )
 		) {
 			return $value_only ?
@@ -127,20 +127,20 @@ class Data_Access_Helper {
 
 		$meta = get_post_meta( $post_id, '_' . $meta_key, true );
 		if ( ! is_array( $meta ) && ! is_wp_error( $meta ) ) {
-			$meta = array( 'meta' => $meta );
+			$meta = [ 'meta' => $meta ];
 		}
 
 		$cf_data = array_merge(
-			array(
+			[
 				'value' => $value,
 				'name'  => ! empty( $meta['meta_name'] ) ? $meta['meta_name'] : '',
 				'title' => ! empty( $meta['mapping_parent'] ) ? $meta['mapping_parent'] : '',
 				'group' => ! empty( $meta['meta_group'] ) ? $meta['meta_group'] : '',
-			),
+			],
 			$meta
 		);
 
-		$cache_type = in_array( $type, array( 'name', 'auto_name' ), true ) ?
+		$cache_type = in_array( $type, [ 'name', 'auto_name' ], true ) ?
 			'by_mapping_name' :
 			'by_meta_key';
 
@@ -165,7 +165,7 @@ class Data_Access_Helper {
 
 		$search = $this->get_value_for_serialized_query( $element_name, $query );
 		if ( empty( $search ) ) {
-			return array();
+			return [];
 		}
 
 		// phpcs:disable
@@ -179,10 +179,10 @@ class Data_Access_Helper {
 		// phpcs:enable
 
 		if ( empty( $results ) ) {
-			return array();
+			return [];
 		}
 
-		$cf_data = array();
+		$cf_data = [];
 
 		foreach ( $results as $result ) {
 			if ( empty( $result['meta_value'] ) ) {
@@ -196,12 +196,12 @@ class Data_Access_Helper {
 			}
 
 			$cf_data[] = array_merge(
-				array(
+				[
 					'value' => ! empty( $meta['meta_value'] ) ? $meta['meta_value'] : '',
 					'name'  => ! empty( $meta['meta_name'] ) ? $meta['meta_name'] : '',
 					'title' => ! empty( $meta['mapping_parent'] ) ? $meta['mapping_parent'] : '',
 					'group' => ! empty( $meta['meta_group'] ) ? $meta['meta_group'] : '',
-				),
+				],
 				$meta
 			);
 		}
@@ -239,7 +239,7 @@ class Data_Access_Helper {
 	 *
 	 * @return mixed[] Property details.
 	 */
-	public function fetch_property_details( $post_id, $exclude = array(), $grouped = true ) {
+	public function fetch_property_details( $post_id, $exclude = [], $grouped = true ) {
 		if ( isset( $this->property_data_cache[ $post_id ]['details'] ) ) {
 			$details = $this->property_data_cache[ $post_id ]['details'];
 		} else {
@@ -248,11 +248,11 @@ class Data_Access_Helper {
 		}
 
 		if ( empty( $details ) ) {
-			return array();
+			return [];
 		}
 
 		if ( ! empty( $exclude ) ) {
-			$exclude_ext = array( 'exclude' => array() );
+			$exclude_ext = [ 'exclude' => [] ];
 
 			foreach ( $exclude as $exclude_string ) {
 				$exclude_string = str_replace( '*', '\*', $exclude_string );
@@ -260,17 +260,17 @@ class Data_Access_Helper {
 				$exclude_ext['exclude'][]['regex_value'] = "/{$exclude_string}/";
 			}
 
-			$details = $this->filter_detail_items( $details, $exclude_ext, array( 'name', 'source' ) );
+			$details = $this->filter_detail_items( $details, $exclude_ext, [ 'name', 'source' ] );
 		}
 
 		if ( ! $grouped ) {
 			return $details;
 		}
 
-		$grouped_details = array();
+		$grouped_details = [];
 		foreach ( $details as $title => $detail ) {
 			$grouped_details[ ! empty( $detail['group'] ) ? $detail['group'] : 'ungruppiert' ][] = array_merge(
-				array( 'title' => $title ),
+				[ 'title' => $title ],
 				$detail
 			);
 		}
@@ -298,11 +298,11 @@ class Data_Access_Helper {
 	 */
 	public function get_flex_items( $items, $queries, $scope = false, $post_id = false ) {
 		if ( empty( $queries ) ) {
-			return array();
+			return [];
 		}
 
 		if ( ! empty( $scope ) && ! is_array( $scope ) ) {
-			$scope = array( $scope );
+			$scope = [ $scope ];
 		}
 
 		if ( ! $post_id ) {
@@ -310,14 +310,14 @@ class Data_Access_Helper {
 		}
 
 		if ( ! $post_id ) {
-			return array();
+			return [];
 		}
 
-		$items         = array();
+		$items         = [];
 		$split_queries = $this->split_detail_query_strings( $queries );
 
 		// Fetch grouped property details (custom field _inx_details) first.
-		$property_details = $this->fetch_property_details( $post_id, array(), false );
+		$property_details = $this->fetch_property_details( $post_id, [], false );
 
 		foreach ( $split_queries['include'] as $query ) {
 			if ( ! empty( $property_details ) ) {
@@ -326,7 +326,7 @@ class Data_Access_Helper {
 				 */
 
 				$property_details_part = $this->extend_and_format_detail_items(
-					$this->filter_detail_items( $property_details, array( 'include' => array( $query ) ), $scope ),
+					$this->filter_detail_items( $property_details, [ 'include' => [ $query ] ], $scope ),
 					$query['props']
 				);
 
@@ -343,15 +343,15 @@ class Data_Access_Helper {
 
 				$meta = $this->get_custom_field_by( false, $query['value'], $post_id );
 				if ( ! empty( $meta ) ) {
-					$meta  = $this->extend_and_format_detail_items( array( $meta ), $query['props'] );
+					$meta  = $this->extend_and_format_detail_items( [ $meta ], $query['props'] );
 					$items = array_merge( $items, $meta );
 				}
 			}
 
-			$search_elements = array();
+			$search_elements = [];
 
 			if ( empty( $scope ) ) {
-				$search_elements = array( 'meta_name', 'meta_group', 'mapping_source' );
+				$search_elements = [ 'meta_name', 'meta_group', 'mapping_source' ];
 			} else {
 				if ( in_array( 'name', $scope, true ) ) {
 					$search_elements[] = 'meta_name';
@@ -414,13 +414,13 @@ class Data_Access_Helper {
 	 *
 	 * @return mixed[] Filtered array of detail items.
 	 */
-	public function filter_detail_items( $items, $queries, $scope = array( 'name', 'group', 'source' ) ) {
+	public function filter_detail_items( $items, $queries, $scope = [ 'name', 'group', 'source' ] ) {
 		if ( empty( $items ) || ! is_array( $items ) ) {
-			return array();
+			return [];
 		}
 
 		if ( empty( $scope ) ) {
-			$scope = array( 'name', 'group', 'source' );
+			$scope = [ 'name', 'group', 'source' ];
 		}
 
 		if ( empty( $queries ) ) {
@@ -435,7 +435,7 @@ class Data_Access_Helper {
 			$scope = array_map( 'trim', explode( ',', (string) $scope ) );
 		}
 
-		$filtered_items = array();
+		$filtered_items = [];
 
 		foreach ( $items as $item ) {
 			if ( empty( $item['value'] ) ) {
@@ -563,16 +563,16 @@ class Data_Access_Helper {
 	 *
 	 * @return mixed[] Group items.
 	 */
-	public function get_group_items( $details, $groups = array( 'ungruppiert' ) ) {
+	public function get_group_items( $details, $groups = [ 'ungruppiert' ] ) {
 		if ( ! is_array( $groups ) || empty( $groups ) ) {
-			$groups = array( 'ungruppiert' );
+			$groups = [ 'ungruppiert' ];
 		}
 
 		if ( empty( $details ) ) {
 			$details = $this->fetch_property_details( apply_filters( 'inx_current_property_post_id', 0 ) );
 		}
 
-		$items = array();
+		$items = [];
 
 		foreach ( $groups as $group ) {
 			if ( ! empty( $details[ $group ] ) ) {
@@ -651,7 +651,7 @@ class Data_Access_Helper {
 			$temp_value = get_post_meta( get_the_ID(), $var_name, true );
 		}
 
-		if ( ! isset( $temp_value ) || in_array( $temp_value, array( '', false, array() ), true ) ) {
+		if ( ! isset( $temp_value ) || in_array( $temp_value, [ '', false, [] ], true ) ) {
 			$temp_value = get_query_var( $var_name, false );
 		}
 
@@ -740,7 +740,7 @@ class Data_Access_Helper {
 			ARRAY_A
 		);
 
-		$property_terms = array();
+		$property_terms = [];
 
 		if ( ! empty( $result ) ) {
 			foreach ( $result as $property_term ) {
@@ -752,11 +752,11 @@ class Data_Access_Helper {
 							$property_terms[ $property_term['post_id'] ][] = $property_term[ $return_type ];
 							break;
 						default:
-							$property_terms[ $property_term['post_id'] ][] = array(
+							$property_terms[ $property_term['post_id'] ][] = [
 								'id'   => $property_term['id'],
 								'name' => $property_term['name'],
 								'slug' => $property_term['slug'],
-							);
+							];
 					}
 				}
 			}
@@ -873,10 +873,10 @@ class Data_Access_Helper {
 			$query['value']
 		);
 
-		return array(
+		return [
 			'value'   => $query['is_regex'] ? $query_value : "%{$query_value}%",
 			'compare' => $query['is_regex'] ? 'REGEXP' : 'LIKE',
-		);
+		];
 	} // get_value_for_serialized_query
 
 	/**
@@ -891,28 +891,28 @@ class Data_Access_Helper {
 	 */
 	private function split_detail_query_strings( $queries ) {
 		if ( empty( $queries ) ) {
-			return array();
+			return [];
 		}
 
 		if ( ! is_array( $queries ) ) {
 			$queries = array_filter( array_map( 'trim', preg_split( '/,(?![^(]+\))/', (string) $queries ) ) );
 		}
 
-		$split = array(
-			'all'     => array(),
-			'include' => array(),
-			'exclude' => array(),
-		);
+		$split = [
+			'all'     => [],
+			'include' => [],
+			'exclude' => [],
+		];
 
 		foreach ( $queries as $query_string ) {
-			$current = array(
+			$current = [
 				'value'       => $query_string,
 				'regex_value' => $query_string,
 				'org_value'   => $query_string,
 				'exclude'     => false,
 				'is_regex'    => false,
-				'props'       => array(),
-			);
+				'props'       => [],
+			];
 
 			$props_start_pos = strpos( $query_string, '|' );
 			if ( false !== $props_start_pos ) {
@@ -971,11 +971,11 @@ class Data_Access_Helper {
 	 * @return mixed[] Split property/argument data.
 	 */
 	private function split_detail_query_string_props( $chain_string ) {
-		$props = array();
+		$props = [];
 		$raw   = array_map( 'trim', explode( '|', $chain_string ) );
 
 		if ( empty( $raw ) ) {
-			return array();
+			return [];
 		}
 
 		foreach ( $raw as $prop_string ) {
@@ -1001,7 +1001,7 @@ class Data_Access_Helper {
 	 */
 	private function extend_and_format_detail_items( $items, $query_props ) {
 		if ( empty( $items ) ) {
-			return array();
+			return [];
 		}
 
 		foreach ( $items as $i => $item ) {
@@ -1051,10 +1051,10 @@ class Data_Access_Helper {
 	 */
 	private function unique_detail_items( $items ) {
 		if ( empty( $items ) ) {
-			return array();
+			return [];
 		}
 
-		$unique_items = array( $items[0] );
+		$unique_items = [ $items[0] ];
 
 		foreach ( $items as $i => $item ) {
 			if ( 0 === $i ) {

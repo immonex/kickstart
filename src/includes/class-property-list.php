@@ -73,11 +73,11 @@ class Property_List {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		global $wp_query;
 
 		if ( empty( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		if ( empty( $template ) ) {
@@ -133,7 +133,7 @@ class Property_List {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function get_rendered_pagination( $atts = array() ) {
+	public function get_rendered_pagination( $atts = [] ) {
 		global $wp_query;
 
 		if ( ! empty( $atts['is_preview'] ) ) {
@@ -179,9 +179,9 @@ class Property_List {
 	 * @return mixed[] Default pagination attributes.
 	 */
 	public function get_pagination_default_atts() {
-		$defaults = array(
+		$defaults = [
 			'pagination_template' => self::DEFAULT_PAGINATION_TEMPLATE,
-		);
+		];
 
 		foreach ( $this->config as $key => $value ) {
 			if ( 0 === strpos( $key, 'pagination_' ) ) {
@@ -216,13 +216,13 @@ class Property_List {
 	 *
 	 * @return \WP_Post[] Matching property post objects (if any).
 	 */
-	public function get_properties( $args = array() ) {
-		$default_args  = array(
+	public function get_properties( $args = [] ) {
+		$default_args  = [
 			'post_type'                     => $this->config['property_post_type_name'],
-			'post_status'                   => array( 'publish' ),
+			'post_status'                   => [ 'publish' ],
 			'posts_per_page'                => -1,
 			'suppress_pre_get_posts_filter' => empty( $args['execute_pre_get_posts_filter'] ),
-		);
+		];
 		$args          = array_merge( $default_args, $args );
 		$cache_enabled = ! $this->utils['data']->get_query_var_value( "{$this->config['public_prefix']}disable-cache" )
 			&& empty( $args[ "{$this->config['public_prefix']}disable-cache" ] )
@@ -256,19 +256,19 @@ class Property_List {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	private function render_pagination( $atts = array() ) {
+	private function render_pagination( $atts = [] ) {
 		$atts = array_filter(
 			array_merge(
 				$this->get_pagination_default_atts(),
 				$atts
 			),
 			function ( $value ) {
-				return is_bool( $value ) || ! in_array( $value, array( 0, '0', '', null ), true );
+				return is_bool( $value ) || ! in_array( $value, [ 0, '0', '', null ], true );
 			}
 		);
 
 		foreach ( $atts as $key => $value ) {
-			if ( in_array( $key, array( 'show_all', 'prev_next' ), true ) ) {
+			if ( in_array( $key, [ 'show_all', 'prev_next' ], true ) ) {
 				$atts[ $key ] = filter_var( $atts[ $key ], FILTER_VALIDATE_BOOLEAN );
 				continue;
 			}
@@ -334,7 +334,7 @@ class Property_List {
 
 		global $wp_query;
 
-		$query_vars = array();
+		$query_vars = [];
 
 		if ( is_archive() ) {
 			/**
@@ -344,10 +344,10 @@ class Property_List {
 				function ( $tax_name ) {
 					return preg_replace( '/^' . $this->config['plugin_prefix'] . '/', '', $tax_name );
 				},
-				array_keys( apply_filters( 'inx_get_taxonomies', array() ) )
+				array_keys( apply_filters( 'inx_get_taxonomies', [] ) )
 			);
 
-			$archive_mapping = array();
+			$archive_mapping = [];
 			if ( count( $inx_taxonomies ) > 0 ) {
 				foreach ( $inx_taxonomies as $tax_base_name ) {
 					if ( 'location' === $tax_base_name ) {
@@ -395,12 +395,12 @@ class Property_List {
 		}
 
 		$args = array_merge(
-			array(
+			[
 				'post_type'                    => $this->config['property_post_type_name'],
-				'post_status'                  => array( 'publish' ),
+				'post_status'                  => [ 'publish' ],
 				'paged'                        => $paged,
 				'execute_pre_get_posts_filter' => false,
-			),
+			],
 			$query_vars
 		);
 
@@ -441,10 +441,10 @@ class Property_List {
 	 *
 	 * @return string Cache key.
 	 */
-	private function get_cache_key( $args = array() ) {
+	private function get_cache_key( $args = [] ) {
 		global $wp_query;
 
-		$query_vars = ! empty( $wp_query ) ? $wp_query->query_vars : array();
+		$query_vars = ! empty( $wp_query ) ? $wp_query->query_vars : [];
 		$query_vars = array_merge( $query_vars, $args );
 		if ( ! empty( $_GET ) ) {
 			$query_vars = array_merge( $query_vars, $_GET );
@@ -453,7 +453,7 @@ class Property_List {
 		// Internal filters.
 		$include = apply_filters(
 			'inxkick_cache_key_include_query_vars',
-			array(
+			[
 				'author',
 				'fields',
 				'tax_query',
@@ -464,11 +464,11 @@ class Property_List {
 				'orderby',
 				'suppress_pre_get_posts_filter',
 				'execute_pre_get_posts_filter',
-			),
+			],
 			'property_list',
 			$args
 		);
-		$exclude = apply_filters( 'inxkick_cache_key_exclude_query_vars', array(), 'property_list', $args );
+		$exclude = apply_filters( 'inxkick_cache_key_exclude_query_vars', [], 'property_list', $args );
 
 		$query_vars = array_filter(
 			$query_vars,

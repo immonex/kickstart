@@ -51,24 +51,24 @@ class API_Hooks {
 		 * Internal Hooks
 		 */
 
-		add_filter( 'inx_get_author_query', array( $this->api, 'get_author_query' ) );
-		add_filter( 'inx_merge_queries', array( $this->api, 'merge_queries' ), 10, 3 );
-		add_filter( 'inx_list_string_to_array', array( $this, 'list_string_to_array' ), 10, 2 );
+		add_filter( 'inx_get_author_query', [ $this->api, 'get_author_query' ] );
+		add_filter( 'inx_merge_queries', [ $this->api, 'merge_queries' ], 10, 3 );
+		add_filter( 'inx_list_string_to_array', [ $this, 'list_string_to_array' ], 10, 2 );
 
 		/**
 		 * Public Hooks
 		 */
 
-		add_filter( 'inx_get_custom_field_value_by_name', array( $this->api, 'get_custom_field_value_by_name' ), 10, 3 );
-		add_filter( 'inx_get_query_var_value', array( $this->api, 'get_query_var_value' ), 10, 3 );
-		add_filter( 'inx_get_group_items', array( $this, 'get_group_items' ), 10, 3 );
-		add_filter( 'inx_get_flex_items', array( $this, 'get_flex_items' ), 10, 4 );
-		add_filter( 'inx_is_property_list_page', array( $this->api, 'is_property_list_page' ) );
-		add_filter( 'inx_is_property_details_page', array( $this->api, 'is_property_details_page' ) );
-		add_filter( 'inx_is_property_tax_archive', array( $this->api, 'is_property_tax_archive' ) );
-		add_filter( 'inx_get_option_value', array( $this->api, 'get_option_value' ), 10, 2 );
+		add_filter( 'inx_get_custom_field_value_by_name', [ $this->api, 'get_custom_field_value_by_name' ], 10, 3 );
+		add_filter( 'inx_get_query_var_value', [ $this->api, 'get_query_var_value' ], 10, 3 );
+		add_filter( 'inx_get_group_items', [ $this, 'get_group_items' ], 10, 3 );
+		add_filter( 'inx_get_flex_items', [ $this, 'get_flex_items' ], 10, 4 );
+		add_filter( 'inx_is_property_list_page', [ $this->api, 'is_property_list_page' ] );
+		add_filter( 'inx_is_property_details_page', [ $this->api, 'is_property_details_page' ] );
+		add_filter( 'inx_is_property_tax_archive', [ $this->api, 'is_property_tax_archive' ] );
+		add_filter( 'inx_get_option_value', [ $this->api, 'get_option_value' ], 10, 2 );
 
-		add_filter( 'inx_format', array( $this, 'format' ), 10, 3 );
+		add_filter( 'inx_format', [ $this, 'format' ], 10, 3 );
 	} // __construct
 
 	/**
@@ -101,7 +101,7 @@ class API_Hooks {
 	 *
 	 * @return mixed[] Group items.
 	 */
-	public function get_group_items( $items, $details, $groups = array( 'ungruppiert' ) ) {
+	public function get_group_items( $items, $details, $groups = [ 'ungruppiert' ] ) {
 		return $this->utils['data']->get_group_items( $details, $groups );
 	} // get_group_items
 
@@ -135,14 +135,14 @@ class API_Hooks {
 	 *
 	 * @return mixed Formatted value.
 	 */
-	public function format( $value, $type, $args = array() ) {
+	public function format( $value, $type, $args = [] ) {
 		if ( ! is_scalar( $value ) ) {
 			return $value;
 		}
 
 		if (
 			! is_numeric( $value )
-			&& in_array( $type, array( 'price', 'area', 'number' ), true )
+			&& in_array( $type, [ 'price', 'area', 'number' ], true )
 		) {
 			return $value;
 		}
@@ -191,10 +191,10 @@ class API_Hooks {
 					$zerodash = isset( $args['zerodash'] ) ? $args['zerodash'] : '';
 				}
 
-				$format_args = array(
+				$format_args = [
 					'if_zero'  => $if_zero,
 					'zerodash' => $zerodash,
-				);
+				];
 
 				return $this->utils['string']->format_number( $value, $decimals, $unit, $format_args );
 			case 'link':

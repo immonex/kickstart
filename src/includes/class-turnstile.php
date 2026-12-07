@@ -68,7 +68,8 @@ class Turnstile {
 			);
 		}
 
-		$consent_text .= ( $consent_text ? PHP_EOL : '' ) . "<p>{$turnstile_note}</p>";
+		$consent_text  = trim( $consent_text );
+		$consent_text .= ( $consent_text ? PHP_EOL . PHP_EOL : '' ) . $turnstile_note;
 	} // add_consent_note
 
 } // Turnstile

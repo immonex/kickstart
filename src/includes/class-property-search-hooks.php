@@ -41,23 +41,23 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_action( 'pre_get_posts', array( $this, 'adjust_property_frontend_query' ), 11 );
+		add_action( 'pre_get_posts', [ $this, 'adjust_property_frontend_query' ], 11 );
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( 'inx_render_property_search_form', array( $this, 'render_property_search_form' ), 10, 2 );
-		add_action( 'inx_render_property_search_form_element', array( $this, 'render_property_search_form_element' ), 10, 3 );
+		add_action( 'inx_render_property_search_form', [ $this, 'render_property_search_form' ], 10, 2 );
+		add_action( 'inx_render_property_search_form_element', [ $this, 'render_property_search_form_element' ], 10, 3 );
 
 		// Internal hook.
-		add_filter( 'inx_get_search_form_elements', array( $this, 'get_search_form_elements' ) );
+		add_filter( 'inx_get_search_form_elements', [ $this, 'get_search_form_elements' ] );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-search-form', array( $this, 'shortcode_search_form' ) );
+		add_shortcode( 'inx-search-form', [ $this, 'shortcode_search_form' ] );
 	} // __construct
 
 	/**
@@ -122,7 +122,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 		 * Compile names of query variables to check.
 		 */
 
-		$var_names = array();
+		$var_names = [];
 
 		// Search form elements.
 		foreach ( $form_elements as $id => $element ) {
@@ -130,7 +130,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 		}
 
 		// Special variables (e.g. reference flag).
-		$special_query_vars = apply_filters( 'inx_special_query_vars', array(), $prefix );
+		$special_query_vars = apply_filters( 'inx_special_query_vars', [], $prefix );
 		if ( is_array( $special_query_vars ) && ! empty( $special_query_vars ) ) {
 			$var_names = array_merge( $var_names, $special_query_vars );
 		}
@@ -141,7 +141,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 		 * Retrieve query variable values.
 		 */
 
-		$search_query_vars = array();
+		$search_query_vars = [];
 
 		if ( count( $var_names ) > 0 ) {
 			foreach ( $var_names as $var_name ) {
@@ -210,7 +210,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 	 *
 	 * @return mixed[] Search form elements.
 	 */
-	public function get_search_form_elements( $elements = array() ) {
+	public function get_search_form_elements( $elements = [] ) {
 		return $this->property_search->get_search_form_elements();
 	} // get_search_form_elements
 
@@ -222,7 +222,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 	 * @param string  $template Template file name (without suffix).
 	 * @param mixed[] $atts Rendering Attributes.
 	 */
-	public function render_property_search_form( $template = 'property-search', $atts = array() ) {
+	public function render_property_search_form( $template = 'property-search', $atts = [] ) {
 		if ( ! $template ) {
 			$template = 'property-search';
 		}
@@ -244,7 +244,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 	 * @param mixed[] $element Element definition/configuration.
 	 * @param mixed[] $atts Rendering Attributes.
 	 */
-	public function render_property_search_form_element( $id, $element, $atts = array() ) {
+	public function render_property_search_form_element( $id, $element, $atts = [] ) {
 		echo $this->property_search->render_element( $id, $element, $atts );
 	} // render_property_search_form_element
 
@@ -260,14 +260,14 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 	 */
 	public function shortcode_search_form( $atts ) {
 		if ( empty( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		$prefix                     = $this->config['public_prefix'];
 		$search_form_elements       = $this->property_search->get_search_form_elements();
-		$query_and_search_var_names = apply_filters( 'inx_special_query_vars', array(), $prefix );
+		$query_and_search_var_names = apply_filters( 'inx_special_query_vars', [], $prefix );
 		if ( empty( $query_and_search_var_names ) || ! is_array( $query_and_search_var_names ) ) {
-			$query_and_search_var_names = array();
+			$query_and_search_var_names = [];
 		}
 
 		if ( count( $search_form_elements ) > 0 ) {
@@ -283,7 +283,7 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 		 * search form elements (names) as well as special query parameters.
 		 * (Default values are not required here.)
 		 */
-		$supported_atts = array(
+		$supported_atts = [
 			'cid'                         => '',
 			'template'                    => Property_Search::DEFAULT_TEMPLATE,
 			'dynamic-update'              => '',
@@ -298,14 +298,14 @@ class Property_Search_Hooks extends Property_Component_Hooks {
 			'top-level-only'              => false,
 			'autocomplete-countries'      => '',
 			'autocomplete-osm-place-tags' => '',
-		);
+		];
 
 		foreach ( $query_and_search_var_names as $var_name ) {
 			$supported_atts[ $var_name ] = '';
 		}
 
 		// Add prefixes to user shortcode attributes NOT defined above.
-		$prefixed_atts = array();
+		$prefixed_atts = [];
 		if ( is_array( $atts ) && count( $atts ) > 0 ) {
 			foreach ( $atts as $key => $value ) {
 				if ( isset( $supported_atts[ $key ] ) ) {
