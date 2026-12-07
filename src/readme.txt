@@ -3,7 +3,7 @@ Contributors: immonex
 Tags: openimmo, import, realestate, immobilien, immomakler
 Requires at least: 6.5
 Tested up to: 7.2
-Stable Tag: 1.20.0
+Stable Tag: 1.20.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,10 @@ immonex Kickstart is free software. Sources, development docs/support and issue 
 
 == Changelog ==
 
+= 1.20.1 =
+* Release date: 2026-12-07
+* Fixed formatting errors in plugin option description and changelog.
+
 = 1.20.0 =
 * Release date: 2026-12-07
 * Added an option for enabling/disabling the standard archive page for properties and related taxonomies.
@@ -149,17 +153,5 @@ immonex Kickstart is free software. Sources, development docs/support and issue 
 = 1.19.1 =
 * Release date: 2026-11-07
 * Fixed a property detail embedding issue (duplicate display of units).
-
-= 1.19.0 =
-* Release date: 2026-11-07
-* Reworked password protected property post handling.
-* Added the ability to define mandatory taxonomy terms for queries.
-* Fixed a minor list item output bug.
-* Adjusted UIkit loading.
-* Optimized iFrame embedding (videos, virtual tours etc.) in elements that are initially not visible.
-* Added object number as column to the backend property lists.
-* Improved WPML 5 compatibility.
-* Fixed a vulnerability.
-* Updated dependencies.
 
 See changelog.txt for the complete version history.

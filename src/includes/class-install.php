@@ -74,7 +74,7 @@ class Install {
 			'tax_project_slug_rewrite'                 => _x( 'properties/project', 'Custom Taxonomy Slug', 'immonex-kickstart' ),
 			'turnstile_consent_note'                   => wp_sprintf(
 				/* translators: %s = Cloudflare Turnstile privacy policy URL */
-				__( '<em>Cloudflare Turnstile<em> is used to protect this form from spam and bots. <a href="%s" target="_blank">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy].', 'immonex-kickstart' ),
+				__( '<em>Cloudflare Turnstile</em> is used to protect this form from spam and bots. <a href="%s" target="_blank">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy].', 'immonex-kickstart' ),
 				__( 'https://www.cloudflare.com/privacypolicy/', 'immonex-kickstart' )
 			),
 			'pagination_screen_reader_text'            => __( 'Property Posts Pagination', 'immonex-kickstart' ),
